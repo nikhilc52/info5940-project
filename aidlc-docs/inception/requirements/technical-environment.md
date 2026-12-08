@@ -164,7 +164,7 @@ Only these local components and external endpoints may be used without approval.
 - **Data Management**: Fixtures in `tests/fixtures/` hold recorded roster responses, CU Reviews responses, and sample program requirements. Fixtures are version-controlled, contain only public data, and are refreshed deliberately, not automatically. Tests do not share mutable state.
 
 ### End-to-End Testing Standards
-- **Scope**: The three MVP journeys only (first-year plan, upperclassman requirement check, course lookup with out-of-scope handoff).
+- **Scope**: The three MVP journeys only: first-year planning; upperclassman requirement checking, including the Economics major-change and ORIE graduation-preparation scenarios; and course exploration with an advising handoff, including supportive general guidance when a student reports struggling. These are scenarios within the three journeys, not additional top-level journeys.
 - **Environment**: Streamlit `AppTest` with the fake Ollama client for automated runs. 
 - **Data-testid Requirements**: Not applicable.
 

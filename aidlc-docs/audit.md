@@ -354,3 +354,112 @@ No need to change anything except the audit"
 **Context**: State-document consistency correction only. Appended this correction to audit.md. No new workflow stage was started.
 
 ---
+
+## Pre-Construction Requirements Clarifications
+**Timestamp**: 2026-12-08T19:29:41Z
+**User Input**: "We need to make a few changes before proceeding to Construction. First, can you update the requirements questions to include things beyond setup and extensions? Before you do this, let us know which documents you will change."
+**AI Response**: "Identified requirement-verification-questions.md as the questionnaire to revise and audit.md as the required append-only record. Proposed keeping requirements.md, aidlc-state.md, and Construction artifacts unchanged; after approval, the questionnaire would add open product questions while preserving the completed setup and extension answers."
+**Context**: Initial document identification only. No files were changed before the user approved the proposed document list.
+
+---
+
+## Pre-Construction Requirements Clarifications - Approval and Update
+**Timestamp**: 2026-12-08T19:29:41Z
+**User Input**: "Sure, this sounds good to us. You may proceed, and append this previous chat to the audit.md file."
+**AI Response**: "Updated requirement-verification-questions.md with three unanswered clarifications drawn from open decisions in requirements.md: planning detail beyond the current/upcoming term, balancing career goals against program requirements, and support when a student reports struggling. Preserved all prior setup and extension questions and answers. Appended this chat to audit.md. Construction remains unstarted."
+**Context**: User approved the two-document scope and explicitly requested that the prior chat be appended to audit.md. Security Baseline is limited to prototype-standard practices; Resiliency Baseline is disabled; Property-Based Testing is partially enabled and not applicable to this documentation-only update. Validated Markdown structure, question options, and answer tags. No requirements, state, design, code, or test files were changed.
+
+---
+
+## Pre-Construction Requirements Answers
+**Timestamp**: 2026-12-08T19:39:25Z
+**User Input**: "Ok, let's go with the following answers to the requirements questions:
+
+Open question 1: B. Since current or upcoming semesters have confirmed course and instructor setups/timings, you can be certain of information presented about it. For future semesters, mark any assumptions as such, and try to only make assumptions where there is a reasonable explanation (i.e. if a course has been offered in the Spring for the last 5 years, it's safe to assume that it will be offered next Spring as well).&#x20; 
+
+Open question 2: A. Since advising a student away from graduation requirements could have dire consequences, we'd want to focus on their goal of graduation first. If they can find career-aligned alternatives along the way, that would be great. If a significant conflict of interest exists, then the assistant should prompt the student to talk to an actual advisor.
+
+Open question 3: A. This is likely what the student wants: advice on possible alternative paths, but since this is a difficult question for a chatbot to answer without a large amount of context, it is best tackled by a human advisor."
+**AI Response**: "Recorded all three answers in the requirements questionnaire and updated requirements.md to reflect them: distinguish confirmed current/upcoming course information from labeled, reasoned future assumptions; prioritize graduation requirements while surfacing career-aligned alternatives and advising handoff for significant conflicts; and provide supportive general options to struggling students with a human-advisor handoff for individualized guidance."
+**Context**: Pre-Construction clarification. The answers are mutually consistent with the local informational prototype, graduation-planning focus, and existing advisor handoff boundary. Updated only requirement-verification-questions.md, requirements.md, and this audit entry. Construction remains unstarted; aidlc-state.md and Construction artifacts were not changed. Security Baseline (limited prototype scope) remains relevant to the product boundaries; Resiliency Baseline is disabled; partial Property-Based Testing is not applicable to this documentation change. Validated Markdown structure, headings, list syntax, FR numbering, and completed [Answer] tags. No tests were run.
+
+---
+
+## Requirements Questionnaire Coverage Review
+**Timestamp**: 2026-12-08T20:16:09Z
+**User Input**: "Without updating any documents (besides audit.md), based on the AI-DLC instructions what should be in the requirements questionnaire document? We'd like to see if we have all grounds covered."
+**AI Response**: "Reviewed the current requirements questionnaire and the AI-DLC Requirements Analysis and Question Format rules against the Vision, Requirements, and Technical Environment documents. The rules require targeted questions for unclear or missing functional requirements, non-functional requirements, user scenarios (including edge/error cases), business context (goals, constraints, success criteria, stakeholders), technical context (integrations, data, boundaries), and quality attributes (reliability, maintainability, testability, accessibility). Include each loaded extension's opt-in prompt; use clear mutually exclusive choices, an Other choice, and [Answer]: tags; validate answers and ask follow-up questions for unresolved ambiguity or contradictions. There is no mandatory fixed number or exhaustive topic checklist.
+
+The current three additional questions cover the three explicit Vision open decisions: planning horizon detail, career goals versus requirements, and response to a struggling student. Their answers are recorded, and requirements.md now reflects those decisions. The original setup and extension questions are retained with answers; the security, resiliency, and property-based-testing extension decisions are present. As a result, the questionnaire appears to cover the documented unresolved product decisions and extension opt-ins.
+
+The remaining AI-DLC areas are broad completeness checks, not all necessarily missing from this project: confirm edge cases and failure handling, accessibility/usability, reliability/maintainability, business success criteria and stakeholder needs, and integration/data/system boundaries. Most are already addressed in requirements.md or technical-environment.md, so a questionnaire item is needed only if the team's intent remains unclear. One important process distinction: the questionnaire is now a completed historical record, not an active answer gate; all current [Answer]: tags have answers. No documents besides audit.md were changed."
+**Context**: Read-only coverage review, with the requested audit append. Verified the questionnaire, requirements-analysis rules, question-format guide, Vision, Requirements, and Technical Environment. Security Baseline is enabled at limited prototype scope; Resiliency Baseline is disabled; Property-Based Testing is partial and not applicable to this documentation review. No approval gate or workflow stage was advanced; Construction remains unstarted. No tests were run.
+
+---
+
+## FR-23 User Story Traceability
+**Timestamp**: 2026-12-08T20:47:57Z
+**User Input**: "It looks like you added a new requirement into the document (FR-23). Make sure this requirement is accounted for in a user story."
+**AI Response**: "Added J3-S4, 'Get supportive guidance when struggling in a course,' to stories.md with Given/When/Then criteria for supportive general options, limits on individualized advice, human-advisor referral, and source-grounded course alternatives. Mapped J3-S4 to FR-23, FR-20, and FR-22, added it to the story-to-unit map for Units 3 and 4, and updated the map's story count from 15 to 16."
+**Context**: FR-23 was not explicitly covered by any existing story; J3-S3 covered unsupported and official decisions but not a student reporting difficulty. Updated stories.md and unit-of-work-story-map.md. The story set was previously approved, so this additive traceability correction is recorded without inferring renewed approval. aidlc-state.md, requirements.md, and Construction artifacts were not changed; Construction remains unstarted. Security Baseline (limited prototype scope) is respected through grounded information and explicit limits; Resiliency Baseline is disabled; partial Property-Based Testing is not applicable to story documentation. Validated story numbering, requirement references, Given/When/Then criteria, and map count. No tests were run.
+
+---
+
+## Placement Quiz Design Change - Scope Identified
+**Timestamp**: 2026-12-08T20:50:55Z
+**User Input**: "We also noticed that a Must Have feature (the placement quiz) is missing from the design. Can you add it to those components? Before you do, let us know which documents you will edit."
+**AI Response**: "Inspected the approved application-design artifacts. Placement quiz is present in FR-04 and story J1-S2, and the unit-of-work story map assigns it to Units 2, 3, and 4, but the component-level design does not define an explicit placement assessment capability or its interfaces. Proposed editing components.md, component-methods.md, services.md, component-dependency.md, and application-design.md to define the capability consistently across the planning service, agent, and chat UI, plus audit.md to record this request and the approved edit scope. No design artifacts have been changed yet."
+**Context**: Pre-edit scope report. Construction has not started. The user asked to identify the documents before editing. Security Baseline (limited prototype scope) applies to keeping the quiz local and its inputs bounded; Resiliency Baseline is disabled; partial Property-Based Testing is not applicable to this design-scope proposal.
+
+---
+
+## Placement Quiz Added to Application Design
+**Timestamp**: 2026-12-08T20:54:33Z
+**User Input**: "Alright. Add the placement quiz feature to the application design."
+**AI Response**: "Added placement quiz responsibilities and typed interfaces across the application design: Streamlit presents the 10–15 question multiple-choice quiz and keeps answers in active session memory; the agent coordinates the multi-turn interaction and routes answers to a placement assessment capability; the capability returns a suggested starting course, rationale, and uncertainty. Declining or insufficient evidence leaves the recommendation unresolved. Updated the component dependency matrix, Mermaid data flow and text alternative, services, and consolidated design summary. Detailed question selection and scoring remain for Functional Design."
+**Context**: Executed the previously reported scope: components.md, component-methods.md, services.md, component-dependency.md, and application-design.md. The placement feature remains informational and local, consistent with FR-04 and J1-S2; no external service or persistence was added. Security Baseline (limited prototype scope) is compliant; Resiliency Baseline is disabled; partial Property-Based Testing is deferred to applicable construction design. Checked cross-document naming, interface and dependency references, Mermaid flow syntax by inspection, text alternative consistency, and git diff --check. Construction has not started. No tests were run.
+
+---
+
+## Inception Artifact Consistency Review and Corrections
+**Timestamp**: 2026-12-08T21:14:50Z
+**User Input**: "Can you resolve these inconsistencies? If there are decision points, ask follow-ups before proceeding."
+**AI Response**: "Resolved the identified inception artifact inconsistencies using decisions already recorded in the approved requirements and design answers. Clarified that Economics major-change, ORIE graduation-preparation, and struggling-student handling are scenarios within the three approved MVP journeys; aligned FR-21, end-to-end test scope, persona/story mapping, and unit coverage. Added the explicitly approved all-undergraduate-program catalog coverage target and its missing-coverage disclosure to FR-11. Corrected completed inception-stage statuses in the execution plan. No unresolved decision point remained, so no follow-up was needed."
+**Context**: Read-only review findings were reconciled in requirements.md, technical-environment.md, story-generation-plan.md, personas.md, unit-of-work.md, and execution-plan.md. Existing story IDs and count remain 16, and Construction remains unstarted. Security Baseline (limited prototype scope) is compliant; Resiliency Baseline is disabled; partial Property-Based Testing is not applicable to this documentation update. Validated cross-references, Markdown text, Mermaid workflow syntax and completed-stage styling by inspection, and searched for stale three-journey, story-range, and stage-status wording. `git diff --check` reported only a pre-existing trailing whitespace line in the requirements clarification answer recorded earlier; no tests were run.
+
+---
+
+## Initial Cross-Artifact Consistency Review
+**Timestamp**: 2026-12-08T21:25:50Z
+**User Input**: "Review the previous steps, specifically user stories and requirements, to ensure there are no inconsistencies across design, plans, requirements, and stories."
+**AI Response**: "Reviewed the approved requirements, stories, personas, execution and stage plans, application design, and unit maps. Reported inconsistencies around the three named MVP journeys versus expanded story scenarios, five-persona coverage claims, catalog coverage scope, J3-S4 unit coverage wording, and stale execution-plan checkboxes. This initial review was read-only; no files were changed during that review."
+**Context**: This entry was appended after the user noticed the initial prompt had not been separately recorded. It documents the first user request and the review response before the subsequent correction task. Construction remained unstarted. No tests were run.
+
+---
+
+
+## Inception Requirements, Stories, Design, and Plans Consistency Review
+**Timestamp**: 2026-12-08T21:28:31Z
+**User Input**: "Review the current inception setup, specifically user stories and requirements, to ensure there are no inconsistencies across design, plans, requirements, and stories. Made sure to update audit.md when you're done, but don't change other files."
+**AI Response**: "Reviewed inception requirements, stories/personas, story-generation and execution plans, application design, unit-of-work artifacts, and state/audit. Core product traceability is consistent: FR-23 is covered by J3-S4 and mapped to Units 3 and 4; all 16 stories are mapped; FR-21 and the three-journey framing now include the major-change, graduation-preparation, and struggling-student scenarios; the five student personas each have a mapped story; placement quiz, catalog coverage/refresh, derived sentiment, privacy, and handoff boundaries appear consistently in requirements and design. No further substantive requirements-to-design gap was confirmed.
+
+Two residual documentation inconsistencies remain: (1) personas.md and stories.md still label the generated deliverables as 'awaiting review and explicit approval', although aidlc-state.md and the audit history say they were explicitly approved on 2026-11-21, and the execution plan marks the story stage complete; (2) story-generation-plan.md Question 3 retains the selected answer C while option A is marked recommended and materially overlaps the intended supplemental-reader decision. This is misleading decision-record wording, not a mismatch in implemented scope. No files other than audit.md were changed."
+**Context**: Review only; no inception artifacts were edited. Compared requirements, stories, personas, vision, technical environment, application-design components/contracts/services/dependencies, unit definitions and story map, inception plans, aidlc-state.md, and relevant AI-DLC rules. Extension configuration: Security Baseline limited prototype scope applies and appears consistent; Resiliency Baseline is disabled; partial Property-Based Testing is not applicable to this documentation review. Construction remains unstarted. No tests were run.
+
+---
+
+## User Stories and Personas Approval Status Correction
+**Timestamp**: 2026-12-08T21:29:00Z
+**User Input**: "Can you fix the personas.md and stories.md inconsistency? Leave the other question on C, since everything else aligns correctly."
+**AI Response**: "Updated the status line in personas.md and stories.md to state that the stories and personas were explicitly approved on 2026-11-21, consistent with aidlc-state.md and the approval history. Left Question 3's answer C unchanged."
+**Context**: Edited only the two requested story/persona files and appended this audit entry. No other inception artifacts were changed. No tests were run.
+
+---
+
+## Persona Journey Label Alignment
+**Timestamp**: 2026-12-08T21:30:00Z
+**User Input**: "One thing we noticed -- we think the personas.md should have persona 4 and 5 within the same Journey label 2 (right now, the text is a bit different). This should be a quick change."
+**AI Response**: "Aligned Persona 4 and Persona 5's Journey labels and persona-to-journey table entries to the exact Journey 2 title, 'Upperclassman Checks Requirements and Finishes a Minor.' Added a brief note in each persona description explaining the Economics major-change and ORIE graduation-preparation scenario coverage within that journey."
+**Context**: Changed only personas.md and appended this audit entry. User-stories stories.md and other artifacts were not changed. No tests were run.
+
+---

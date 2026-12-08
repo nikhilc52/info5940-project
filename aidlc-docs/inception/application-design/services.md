@@ -39,6 +39,10 @@ Independently check represented requirement coverage, known prerequisite orderin
 6. Agent explains results with citations and uncertainty; UI renders the answer.
 7. Refinement repeats affected retrieval, mapping, and validation; student state stays in session memory.
 
+## Placement Assessment Service
+
+When the student's prior knowledge is unclear for a course sequence, the agent may offer the placement quiz through the chat UI. The UI presents a 10–15 question multiple-choice assessment designed to take about 10 minutes for someone experienced with the subject and holds answers only in active session memory. The agent submits the answers through a typed `PlacementAssessmentRequest` to the placement assessment capability, which returns a suggested starting course, rationale based on the answers and available course-sequence evidence, and any uncertainty. The agent explains that result without presenting it as verified or official placement. If the student declines or the answers/evidence do not support a clear suggestion, the result remains uncertain and the agent asks for relevant background or states the limitation. Detailed question selection and scoring belong in Functional Design.
+
 ## Failure and Uncertainty
 
 - Adapters return typed source issues for timeouts, malformed records, missing fields, and unavailable sources.

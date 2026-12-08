@@ -15,6 +15,7 @@ Course AIdvisor is a local Streamlit chat application backed by a local Ollama a
 7. Trust and validation: Validate tool arguments and source data; use deterministic mapping and validation; attach citations to factual claims; disclose unavailable and uncertain data; never claim official audit or advising authority.
 8. Direct calls: Use explicit dependency injection and typed Python interfaces, with no message broker or network service layer. This may be revisited if timeline constraints change.
 9. Review sentiment: Provide a locally derived sentiment score from available CU Reviews text, with citations and review count. Keep it distinct from CU Reviews' source ratings; define the score scale and aggregation during Functional Design.
+10. Placement quiz: When prior knowledge is unclear for a course sequence, the chat may offer a 10–15 question multiple-choice assessment designed to take about 10 minutes for someone experienced with the subject. The UI holds answers in active session memory, the agent routes them through a typed placement assessment interface, and the result is an explainable suggested starting point with uncertainty. Declining or insufficient evidence leaves placement unresolved; this is not an official placement decision. Detailed question selection and scoring belong in Functional Design.
 
 ## Main Request Path
 
@@ -24,6 +25,10 @@ Course AIdvisor is a local Streamlit chat application backed by a local Ollama a
 4. The orchestrator fetches approved public data, computes review sentiment locally, reads curated program records, maps requirements, and validates plans.
 5. Typed results return to the agent with provenance and issues. The agent explains without changing deterministic findings.
 6. Streamlit renders the response, citations, uncertainty, and plan findings. Session state remains in memory.
+
+## Placement Assessment Path
+
+When prior knowledge is unclear for a course sequence, the agent may offer the quiz through the chat UI. The UI presents multiple-choice questions and keeps answers in active session memory. A typed request passes the answers to the placement assessment capability, which returns a suggested starting point, rationale, and uncertainty. The agent explains the result; if the student declines or evidence is insufficient, it asks for relevant background or states the limitation. Quiz answers are not persisted or sent to external data services.
 
 ## Catalog Maintenance Path
 

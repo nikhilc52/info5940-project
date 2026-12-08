@@ -1,6 +1,6 @@
 # Course AIdvisor Personas
 
-> **Status:** Generated from the explicitly approved story-generation plan; awaiting review and explicit approval.
+> **Status:** Generated from the explicitly approved story-generation plan; stories and personas explicitly approved on 2026-11-21.
 
 These personas represent student archetypes. They are identified by class standing or major rather than personal names to reduce identity-based bias. Academic advisors are supplemental stakeholders who may read the same journey outputs; they do not have a distinct workflow or persona in this story set.
 
@@ -34,7 +34,7 @@ These personas represent student archetypes. They are identified by class standi
 - **Goals**: Understand what changing to Economics may involve, whether a feasible course path can be outlined from available information, and what steps to take to evaluate the change.
 - **Needs**: A clear explanation of represented Economics requirements, questions about completed and planned courses, a comparison of current progress with possible Economics coursework, and guidance on whom to contact for official change-of-major decisions.
 - **Constraints**: Has not settled on the major change; feasibility depends on accurate course history, catalog requirements, course availability, and individual college or department rules that may not be represented in the product.
-- **Journey**: Explores Courses and Requirements Before Deciding on a Major. The assistant can outline an informational path from represented data, label unknowns, and direct official eligibility or approval questions to Cornell academic advising; it does not decide or guarantee whether the change is possible.
+- **Journey**: Upperclassman Checks Requirements and Finishes a Minor. The sophomore considering an Economics major change is covered within this journey; the assistant can outline an informational path from represented data, label unknowns, and direct official eligibility or approval questions to Cornell academic advising; it does not decide or guarantee whether the change is possible.
 
 ## Persona 5: Senior — ORIE Major Checking Graduation Requirements
 
@@ -42,7 +42,7 @@ These personas represent student archetypes. They are identified by class standi
 - **Goals**: Identify which represented ORIE requirements appear satisfied or remaining, surface potential gaps or course-matching uncertainties, and prepare focused questions for an academic advisor.
 - **Needs**: Manual entry of completed courses, cited mapping to curated ORIE requirements, prerequisite and overlap checks for remaining course options, and a clear summary of what still needs official confirmation.
 - **Constraints**: Has limited semesters remaining; requirement substitutions, exceptions, college-specific rules, and official degree-audit determinations may not be available to the assistant.
-- **Journey**: Checks ORIE Requirement Coverage and Plans Next Steps Before Graduation. The assistant provides an informational comparison, labels unverified matches, and directs official graduation clearance to Cornell academic advising; it does not issue an official degree audit.
+- **Journey**: Upperclassman Checks Requirements and Finishes a Minor. The ORIE senior preparing for graduation is covered within this journey; the assistant provides an informational comparison, labels unverified matches, and directs official graduation clearance to Cornell academic advising; it does not issue an official degree audit.
 
 ## Persona-to-Journey Coverage
 
@@ -50,6 +50,6 @@ These personas represent student archetypes. They are identified by class standi
 |---|---|---|
 | Incoming Freshman — Information Science, Coding Background | First-Year Student Builds a Two-Year Plan | J1-S1 through J1-S6 |
 | Junior — Statistics Major Considering an Economics Minor | Upperclassman Checks Requirements and Finishes a Minor | J2-S1 through J2-S4 |
-| Undergraduate — Information Science Major and Cognitive Science Minor Exploring Career Direction | Student Explores a Course and Hits the Edge of the Product | J3-S1 through J3-S3 |
-| Sophomore — Non-Technical, Considering Economics | Explores Courses and Requirements Before Deciding on a Major | J2-S5 |
-| Senior — ORIE Major Checking Graduation Requirements | Checks ORIE Requirement Coverage and Plans Next Steps Before Graduation | J2-S6 |
+| Undergraduate — Information Science Major and Cognitive Science Minor Exploring Career Direction | Student Explores a Course and Hits the Edge of the Product | J3-S1 through J3-S4 |
+| Sophomore — Non-Technical, Considering Economics | Upperclassman Checks Requirements and Finishes a Minor | J2-S5 |
+| Senior — ORIE Major Checking Graduation Requirements | Upperclassman Checks Requirements and Finishes a Minor | J2-S6 |

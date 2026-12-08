@@ -38,11 +38,11 @@ Course AIdvisor is a locally run conversational academic planning assistant for 
 
 ### Requirements and Planning
 
-- **FR-11** The system shall use Cornell undergraduate major and minor requirements from the Cornell Programs Catalog, represented as curated requirement data where needed, to map courses to program requirements.
+- **FR-11** The system shall use Cornell undergraduate major and minor requirements from the Cornell Programs Catalog, represented as curated requirement data for every undergraduate program listed in the catalog, to map courses to program requirements. It shall report missing or uncertain program coverage and shall not imply the catalog is complete when it is not.
 - **FR-12** The system shall compare a student's entered completed courses and proposed courses with the selected program requirements and identify requirements represented as satisfied and remaining.
-- **FR-13** The system shall generate a semester-by-semester plan for up to four semesters (two years) for one or more majors and several minors, subject to available source data and the student's constraints.
+- **FR-13** The system shall generate a semester-by-semester plan for up to four semesters (two years) for one or more majors and several minors, subject to available source data and the student's constraints. For the current or upcoming semester, it shall distinguish confirmed course offerings, instructors, and meeting times retrieved for that semester from uncertain information. For future semesters, it may make an offering assumption only when there is a reasonable basis, such as a consistent recent offering pattern; it shall label the assumption and explain its basis. It shall not present an assumed future offering, instructor, or meeting time as confirmed.
 - **FR-14** The system shall flag prerequisite problems and forbidden course overlaps and shall not represent a plan as validated when such issues remain unresolved.
-- **FR-15** The system shall explain the rationale for each recommendation, including relevant student goals, constraints, requirement coverage, course information, and review data when available.
+- **FR-15** The system shall explain the rationale for each recommendation, including relevant student goals, constraints, requirement coverage, course information, and review data when available. When career goals compete with major or minor graduation requirements, it shall prioritize graduation progress, show career-aligned alternatives when feasible, and prompt the student to consult an academic advisor when a significant conflict exists.
 - **FR-16** The system shall allow conversational plan refinement, including swapping a course, changing a constraint, and asking why a course was recommended, and shall re-check the revised plan.
 - **FR-17** The system may extend planning beyond four semesters, up to eight semesters, only if feasible; the four-semester plan is the defined MVP baseline.
 
@@ -51,7 +51,8 @@ Course AIdvisor is a locally run conversational academic planning assistant for 
 - **FR-18** Every factual claim about a course, requirement, or rating shall be tied to retrieved or curated source data and include a source citation.
 - **FR-19** The system shall label information it cannot verify as unverified.
 - **FR-20** For out-of-scope requests, including official exception decisions or unavailable syllabi, the system shall state that it cannot answer and provide a link to Cornell academic advising.
-- **FR-21** The system shall provide a local web chat interface through which a student can complete the three MVP journeys: first-year planning, upperclassman requirement checking, and course exploration with an advising handoff.
+- **FR-23** When a student reports struggling in a course, the system shall respond supportively and may present general planning alternatives, such as reviewing workload or considering available course alternatives. It shall explain that it lacks the context to make difficult individualized academic judgments and recommend that the student consult a human academic advisor.
+- **FR-21** The system shall provide a local web chat interface supporting three MVP journeys: first-year planning, upperclassman requirement checking (including possible major-change and graduation-preparation scenarios), and course exploration with an advising handoff (including supportive general guidance when a student reports struggling in a course).
 - **FR-22** The system shall not enroll students, check real-time seat availability, provide an official degree audit, or claim to make official advising decisions.
 
 ## Non-Functional Requirements
@@ -97,11 +98,11 @@ Out of scope: Cornell login, transcript import, credentials, enrollment, registr
 
 ## Open Decisions and Assumptions
 
-The Vision document identifies the following product questions as unresolved; this requirements draft does not invent decisions for them:
+The team resolved the pre-Construction clarification questions as follows:
 
-1. **Planning horizon detail**: Whether semesters beyond the current/upcoming term should receive equally detailed plans or more tentative recommendations. The MVP baseline is four semesters, with offering and catalog data limits disclosed.
-2. **Career goals versus requirements**: How to balance a student's desired job trajectory against completion of major and minor requirements. The MVP shall use career goals as a personalization signal while clearly showing requirement coverage; the team has not specified a priority rule for conflicts.
-3. **Student struggling in a course**: How to respond when a student reports poor performance. The product shall avoid making unsupported academic judgments and shall hand off to a human advisor for decisions requiring individualized official guidance; the precise advising policy remains to be decided.
+1. **Planning horizon detail**: Present current or upcoming offerings, instructors, and timings as confirmed when retrieved for that semester. For future semesters, label assumptions and use them only with a reasonable explanation, such as a course's consistent offering in the same season over the last five years.
+2. **Career goals versus requirements**: Prioritize progress toward graduation requirements. Show career-aligned alternatives when feasible, and prompt the student to consult an actual academic advisor when a significant conflict exists.
+3. **Student struggling in a course**: Respond supportively and offer general alternative paths, while acknowledging that the assistant lacks the context for difficult individualized advice and recommending consultation with a human academic advisor.
 
 The four-semester limit is the MVP requirement; extension to eight semesters is optional and feasibility-dependent. Source availability and accuracy may limit requirement mapping or future-term offerings, so the application must expose those limits rather than imply official or guaranteed outcomes.
 

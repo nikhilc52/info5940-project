@@ -6,8 +6,10 @@ Method signatures below are high-level contracts. Detailed matching algorithms, 
 
 - SourceCitation: source_name, validated source URL, retrieval time, optional source excerpt.
 - SourceResult[T]: optional data, citations, issues, and completeness indicator.
-- SessionSnapshot: student profile, optional plan, and conversation turns.
-- AssistantResponse: message, citations, uncertainty explanations, and optional plan findings.
+- SessionSnapshot: student profile, optional plan, and conversation turns; quiz answers remain in active session state only as needed for the interaction.
+- PlacementAssessmentRequest: relevant course-sequence context and the student's submitted answers, with only the minimum student context needed for assessment.
+- PlacementAssessmentResult: suggested starting course, rationale tied to submitted answers and available course-sequence evidence, and uncertainty or insufficiency issues.
+- AssistantResponse: message, citations, uncertainty explanations, and optional plan findings or placement result.
 
 Source URL validation is constrained to approved hosts in implementation. SessionSnapshot must not be serialized to persistent storage or logs.
 
@@ -48,6 +50,15 @@ The repository exposes structured curated records and coverage status only. Refr
 - map_progress(request: RequirementMappingRequest) -> RequirementMappingResult: report apparent requirement status, evidence, citations, unmatched items, and uncertainty.
 - validate_plan(request: PlanValidationRequest) -> PlanValidationResult: return known violations and status; unresolved issues prevent a validated status.
 - build_or_refine_plan(request: PlanningRequest) -> PlanningResult: orchestrate approved adapters/repositories, mapping, and validation for a new or revised plan.
+- assess_placement(request: PlacementAssessmentRequest) -> PlacementAssessmentResult: evaluate placement quiz answers for a course sequence and return an explainable suggested starting point with uncertainty; this is informational, not an official placement decision.
+
+## Placement Quiz Interaction
+
+- begin_placement_assessment(context: PlacementContext) -> PlacementQuiz: prepare a 10–15 question multiple-choice quiz when prior knowledge is unclear; the quiz is designed to take about 10 minutes for someone experienced with the subject.
+- submit_placement_answers(quiz_id: QuizId, answers: Sequence[PlacementAnswer]) -> PlacementAssessmentResult: pass the student's answers to the placement assessment capability and return its suggested starting point, rationale, and uncertainty.
+- decline_placement_assessment(quiz_id: QuizId) -> PlacementOutcome: return an unresolved/uncertain outcome so the agent can ask for relevant background or explain the limitation instead of claiming verified placement.
+
+Quiz state and answers are held only in active local session memory and are not logged, persisted, or sent to external data services. Detailed question generation, scoring, and course-sequence logic are deferred to Functional Design.
 
 Results are informational, not official academic determinations.
 

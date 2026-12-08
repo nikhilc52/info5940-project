@@ -18,7 +18,7 @@ All runtime modules remain inside one Streamlit application process, with local 
 - Support a lightweight human review for every candidate catalog re-scrape before replacement of the active curated snapshot.
 - Keep student data out of adapters and persistent catalog records.
 
-**Story coverage:** Provides grounded facts and types needed by every story; directly supports course and requirement facts in J1-S3, J1-S4, J2-S1 through J2-S6, and J3-S1 through J3-S3.
+**Story coverage:** Provides grounded facts and types needed by every story; directly supports course and requirement facts in J1-S3, J1-S4, J2-S1 through J2-S6, and J3-S1 through J3-S4. J3-S4 uses sourced course alternatives only when they are available.
 
 **Boundary:** Public source access and public curated program data only. No mapping decisions, plan validation, UI, agent orchestration, or student persistence.
 
@@ -49,7 +49,7 @@ All runtime modules remain inside one Streamlit application process, with local 
 - Preserve deterministic findings, source issues, and uncertainty when explaining results; do not invent facts or claim official advising authority.
 - Treat user messages and retrieved review text as untrusted input and keep endpoints outside model control.
 
-**Story coverage:** Supports conversational intake, follow-up, explanation, refinement, and advising handoff across all three journeys, especially J1-S1, J1-S5, J2-S4, J2-S5, J2-S6, J3-S2, and J3-S3.
+**Story coverage:** Supports conversational intake, follow-up, explanation, refinement, and advising handoff across all three journeys, especially J1-S1, J1-S5, J2-S4, J2-S5, J2-S6, J3-S2, J3-S3, and J3-S4.
 
 **Boundary:** Calls local Ollama and in-process application interfaces only. Does not own session persistence, source adapters, mapping algorithms, or UI rendering.
 
