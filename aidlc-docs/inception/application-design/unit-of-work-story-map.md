@@ -33,10 +33,11 @@ Every story is supported by the full dependency chain for the capabilities it us
 | J3-S1 | Explore a course with cited details and reviews | Units 1, 2, 3, 4 | Course/review adapters and sentiment scoring return sourced facts and explicit missing-data signals. |
 | J3-S2 | Connect course options to interests and career direction | Units 3, 4 | Agent asks follow-ups and explains options without unsupported career claims. |
 | J3-S3 | Hand off unsupported or official decisions | Units 3, 4 | Agent identifies scope limits and UI shows the advising handoff and citations. |
+| J3-S4 | Respond supportively when a student reports struggling | Units 3, 4 | Agent provides bounded general options and recommends a human advisor for individualized guidance; UI presents the response and handoff. |
 
 ## Coverage Check
 
-- **Story count:** 15 stories mapped (J1-S1 through J1-S6; J2-S1 through J2-S6; J3-S1 through J3-S3).
+- **Story count:** 16 stories mapped (J1-S1 through J1-S6; J2-S1 through J2-S6; J3-S1 through J3-S4).
 - **No unmapped stories:** Every approved story ID in `stories.md` appears exactly once in the map.
 - **Shared capability coverage:** Unit 1 contracts, provenance, and public records support relevant downstream paths; Unit 3 and Unit 4 provide the conversational and presentation layer across the product.
 - **Trust and privacy:** Citation, uncertainty, validation, and local-session requirements are represented in the affected unit boundaries and integration chain.

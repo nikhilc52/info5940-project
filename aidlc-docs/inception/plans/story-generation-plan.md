@@ -27,7 +27,7 @@ Use a journey-led hybrid: group stories under the three approved user journeys, 
 - [x] Generate `stories.md` with INVEST-oriented stories and acceptance criteria; revise it after persona updates to add specific, testable Economics major-change and ORIE graduation-requirement stories.
 - [x] Generate `personas.md` with user archetypes and characteristics.
 - [x] Map personas to relevant stories and map stories to approved requirements, including explicit mappings for the sophomore and senior personas.
-- [x] Check that stories cover the three MVP journeys and distinguish in-scope from out-of-scope behavior.
+- [x] Check that stories cover all five personas within the three MVP journeys, including the sophomore major-change, senior graduation-preparation, and struggling-student scenarios, and distinguish in-scope from out-of-scope behavior.
 - [x] Validate Markdown structure, traceability, and consistency with approved requirements.
 
 ## Questions for the Team

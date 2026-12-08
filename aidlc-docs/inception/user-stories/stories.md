@@ -1,6 +1,6 @@
 # Course AIdvisor User Stories
 
-> **Status:** Generated from the explicitly approved story-generation plan; awaiting review and explicit approval.
+> **Status:** Generated from the explicitly approved story-generation plan; stories and personas explicitly approved on 2026-11-21.
 
 Stories are grouped by the three approved MVP journeys and labeled with a primary student persona. The sophomore considering Economics and the ORIE senior now have explicit story coverage within the requirement-checking journey. Each story describes a small student outcome, uses Given/When/Then acceptance scenarios, and traces to approved requirements. Thresholds are retained when the requirements define them. Course, rating, and requirement facts must remain grounded in retrieved or curated sources.
 
@@ -194,6 +194,18 @@ As a student, I want the assistant to identify questions outside its reliable sc
 - **Given** the student asks about enrollment, real-time seats, or an official degree audit, **when** the assistant responds, **then** it identifies that capability as out of scope and does not imply it performed the action or made an official decision.
 - **Given** an advisor reads the student-facing journey, **when** they review the response, **then** the same citations, uncertainty labels, and handoff are visible; no separate advisor-only workflow is implied.
 
+### J3-S4 — Get supportive guidance when struggling in a course
+
+As a student who is struggling in a course, I want supportive general options and a clear recommendation to consult an academic advisor so that I can consider possible paths without relying on individualized advice from a chatbot.
+
+**Requirements:** FR-23, FR-20, FR-22.
+
+**Acceptance criteria:**
+
+- **Given** the student says they are struggling in a course, **when** the assistant responds, **then** it acknowledges the concern supportively and may offer general planning options such as reviewing workload or considering available course alternatives.
+- **Given** the student asks the assistant to decide what they personally should do about the difficulty, **when** the decision requires individualized academic context, **then** the assistant explains that it cannot make that judgment and recommends consulting a human academic advisor.
+- **Given** the assistant mentions a course alternative or other factual course information, **when** that information is presented, **then** it is grounded in available sources and cited; missing or uncertain information is identified rather than guessed.
+
 ## Cross-Journey Quality Targets
 
 These targets apply to evaluating the product across the journey stories; they are approved requirement targets, not per-response promises unless stated.
@@ -210,6 +222,6 @@ These targets apply to evaluating the product across the journey stories; they a
 
 ## Scope Boundary
 
-These stories cover conversational profiling, placement support, course and review exploration, requirement tracking, plans up to four semesters, plan refinement, citations, privacy, and advising handoff for freshman planning, minor planning, career exploration, a possible Economics major change, and ORIE graduation preparation. They do not add transcript import, enrollment, seat availability, official degree audits or decisions, cloud hosting, or persistent student accounts.
+These stories cover conversational profiling, placement support, course and review exploration, requirement tracking, plans up to four semesters, plan refinement, citations, privacy, and advising handoff for freshman planning, minor planning, career exploration, a possible Economics major change, ORIE graduation preparation, and supportive handling when a student reports struggling in a course. They do not add transcript import, enrollment, seat availability, official degree audits or decisions, cloud hosting, or persistent student accounts.
 
 

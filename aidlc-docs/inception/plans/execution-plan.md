@@ -28,10 +28,10 @@ flowchart TD
     WD["Workspace Detection<br/>COMPLETED"]
     RE["Reverse Engineering<br/>SKIP: greenfield"]
     RA["Requirements Analysis<br/>COMPLETED"]
-    US["User Stories<br/>EXECUTE"]
-    WP["Workflow Planning<br/>IN PROGRESS"]
-    AD["Application Design<br/>EXECUTE"]
-    UG["Units Generation<br/>EXECUTE"]
+    US["User Stories<br/>COMPLETED"]
+    WP["Workflow Planning<br/>COMPLETED"]
+    AD["Application Design<br/>COMPLETED"]
+    UG["Units Generation<br/>COMPLETED"]
     FD["Functional Design<br/>EXECUTE"]
     NR["NFR Requirements<br/>EXECUTE"]
     ND["NFR Design<br/>EXECUTE"]
@@ -48,10 +48,10 @@ flowchart TD
     style WD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
     style RE fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
     style RA fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style US fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
-    style WP fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
-    style AD fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
-    style UG fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
+    style US fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
+    style WP fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
+    style AD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
+    style UG fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
     style FD fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
     style NR fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
     style ND fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
@@ -63,7 +63,7 @@ flowchart TD
 ```
 
 ### Text Alternative
-1. INCEPTION: workspace detection and requirements analysis completed; reverse engineering skipped because this is greenfield. Execute User Stories, Workflow Planning, Application Design, and Units Generation.
+1. INCEPTION: workspace detection, requirements analysis, user stories, workflow planning, application design, and units generation completed; reverse engineering skipped because this is greenfield.
 2. CONSTRUCTION: execute Functional Design, NFR Requirements, NFR Design, Code Generation, and Build and Test. Skip Infrastructure Design because deployment is local and no infrastructure changes are required.
 3. OPERATIONS: placeholder only; no deployment or monitoring stage is planned.
 
@@ -75,8 +75,8 @@ flowchart TD
 - [x] Requirements Analysis (completed with explicit approval)
 - [x] User Stories — **COMPLETED**. Personas and stories, including revised Economics major-change and ORIE graduation-preparation outcomes, explicitly approved on 2026-11-21.
 - [x] Workflow Planning — **COMPLETED**. This execution plan was explicitly approved on 2026-11-21.
-- [ ] Application Design — **EXECUTE**. New UI, orchestration, data access, and planning components and their contracts need definition.
-- [ ] Units Generation — **EXECUTE**. Multiple modules, typed data models, tool interfaces, and plan validation warrant an explicit dependency-ordered breakdown.
+- [x] Application Design — **COMPLETED**. Approved design artifacts define the UI, orchestration, data access, planning components, and their contracts.
+- [x] Units Generation — **COMPLETED**. Approved artifacts define dependency-ordered units, story coverage, and code organization.
 
 ### CONSTRUCTION
 - [ ] Functional Design — **EXECUTE**. Requirement mapping, sequencing, conflict checks, citations, and conversational refinement contain meaningful business rules.

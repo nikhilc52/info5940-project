@@ -14,6 +14,7 @@
 | Curated repository | Validated public records | Requirement mapping and orchestrator (read-only) |
 | Requirement mapping | Curated repository; course records; typed models | Orchestrator and fixed tools |
 | Plan validation | Proposed plan; course records; curated requirements | Orchestrator and fixed tools |
+| Placement assessment | Placement context and student quiz answers; typed models; relevant course-sequence evidence | Agent service with suggested starting point, rationale, and uncertainty |
 | Shared domain models | Pydantic | All application components |
 
 ## Communication Pattern
@@ -21,6 +22,7 @@
 - Direct Python calls with typed request/response models and explicit dependency injection.
 - No message broker, separately deployed service tier, or inter-service network APIs.
 - Streamlit session state is the only holder of active student profile and plan state; service calls receive snapshots and do not retain them.
+- For placement assessment, Streamlit presents quiz questions and holds answers in active session memory; the agent routes completed answers through the typed placement interface, and the assessment result returns with rationale and uncertainty. Quiz data is not persisted or sent to external data services.
 - External adapters perform read-only HTTPS calls to fixed approved hosts. Ollama calls stay on localhost.
 
 ## Data Flow
@@ -31,6 +33,8 @@ flowchart TD
     UI --> Agent[Agent service and fixed tool registry]
     Agent --> Ollama[Local Ollama]
     Agent --> Orchestrator[Planning orchestrator]
+    Agent --> Placement[Placement assessment service]
+    Placement --> Agent
     Orchestrator --> Roster[Roster adapter]
     Orchestrator --> Reviews[CU Reviews adapter]
     Reviews --> Sentiment[Local review sentiment scorer]
@@ -49,7 +53,7 @@ flowchart TD
     UI --> Student
 ```
 
-Text alternative: Student messages enter Streamlit and are passed with an in-memory snapshot to the agent. The agent uses local Ollama and a fixed tool registry. Planning tools call the orchestrator, which obtains roster and review data through dedicated adapters, scores review sentiment locally, and reads curated structured catalog requirements. Separate mapping and validation services return typed, cited findings. A catalog ingestion flow scrapes the catalog's undergraduate program index and requirement pages, structures the requirement text, validates coverage and legacy remarks, and requests a straightforward human review for each re-scrape before updating the public curated snapshot. The final cited and uncertainty-aware response returns to Streamlit. Student profile and plan data do not enter ingestion or persistent catalog data.
+Text alternative: Student messages enter Streamlit and are passed with an in-memory snapshot to the agent. The agent uses local Ollama and a fixed tool registry. Planning tools call the orchestrator, which obtains roster and review data through dedicated adapters, scores review sentiment locally, and reads curated structured catalog requirements. Separate mapping and validation services return typed, cited findings. For placement, Streamlit presents the multiple-choice quiz and keeps answers in active session memory; the agent routes answers to the placement assessment service, which returns a suggested starting course, rationale, and uncertainty. A catalog ingestion flow scrapes the catalog's undergraduate program index and requirement pages, structures the requirement text, validates coverage and legacy remarks, and requests a straightforward human review for each re-scrape before updating the public curated snapshot. The final cited and uncertainty-aware response returns to Streamlit. Student profile, plan, and quiz answers do not enter ingestion or persistent catalog data.
 
 ## Trust and Data Boundaries
 
