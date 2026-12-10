@@ -4,7 +4,7 @@
 
 - Project: info5940-project
 - Project type: Greenfield
-- Current stage: INCEPTION complete; Construction is next and has not started
+- Current stage: CONSTRUCTION — NFR Requirements for Unit 1 (clarification questions pending)
 - Scope: Develop a locally run Course AIdvisor as defined in the approved requirements and execution plan.
 - Rule details resolved to: aidlc-rules/aws-aidlc-rule-details/ (standard paths absent).
 
@@ -29,7 +29,9 @@
 - [x] User Stories: generated personas and stories, including testable Economics major-change and ORIE graduation-requirement outcomes, explicitly approved by the user on 2026-11-21
 - [x] Application Design: plan and generated artifacts explicitly approved; includes structured catalog requirements, lightweight review on every re-scrape, and derived CU Reviews sentiment scores
 - [x] Units Generation: plan approved; three unit artifacts generated, validated, and explicitly approved by the user on 2026-11-21
-- Construction and Operations: not started.
+- [x] Functional Design — Unit 1: design artifacts explicitly approved by the user on 2026-12-10.
+- [ ] NFR Requirements — Unit 1: plan and clarification questions prepared; awaiting answers before NFR artifact generation and approval.
+- Construction is in progress. Later construction stages and Operations have not started.
 
 ## Document Setup Plan
 
@@ -60,10 +62,10 @@
 
 ## Next Step
 
-Requirements in inception/requirements/requirements.md, the Workflow Planning execution plan at inception/plans/execution-plan.md, the story-generation plan and its deliverables, the Application Design plan and artifacts, and all three Units Generation artifacts were explicitly approved on 2026-11-21. INCEPTION is complete. The next AI-DLC step is CONSTRUCTION, beginning with Functional Design for Unit 1. Construction has not started; the user previously instructed to stop before it.
+Requirements in inception/requirements/requirements.md, the Workflow Planning execution plan at inception/plans/execution-plan.md, the story-generation plan and its deliverables, the Application Design plan and artifacts, and all three Units Generation artifacts were explicitly approved on 2026-11-21. INCEPTION is complete. Unit 1 Functional Design was explicitly approved on 2026-12-10. The next stage is NFR Requirements for Unit 1; its plan and clarification questions are prepared, and artifact generation awaits answers.
 
 ## Workflow Planning Summary
 
 - **Stages recommended to execute**: User Stories, Workflow Planning, Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, Code Generation, Build and Test.
 - **Stages assessed to skip**: Reverse Engineering (greenfield, already assessed), Infrastructure Design (local prototype), Operations (placeholder).
-- **Current gate**: INCEPTION is complete. The next AI-DLC stage is CONSTRUCTION, beginning with Functional Design for Unit 1. Construction has not started; the user explicitly instructed to stop before Construction.
+- **Current gate**: Unit 1 Functional Design is complete and approved. NFR Requirements clarification answers are pending in `construction/plans/shared-contracts-and-public-data-foundations-nfr-requirements-questions.md`.

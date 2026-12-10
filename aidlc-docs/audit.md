@@ -6,6 +6,49 @@
 
 ---
 
+## Construction — Unit 1 Functional Design Approval and NFR Requirements Start
+**Timestamp**: 2026-12-10T21:29:48Z
+**User Input**: "Ok, in that case these documents look good. This is our explicit approval."
+**AI Response**: "Recorded explicit approval of Unit 1 Functional Design and marked that per-unit stage complete. Resumed the next planned stage, NFR Requirements for Unit 1. Prepared its plan and clarification questions about source request timeout/retry policy and PBT framework selection under the team's majority-approval rule."
+**Context**: User approval gate passed for `shared-contracts-and-public-data-foundations/functional-design/`. Read the NFR Requirements stage rules, approved functional design, project requirements, and technical environment. Extension applicability: limited Security Baseline applies; Resiliency Baseline is disabled; partial PBT requires a framework decision for the documented properties. Created an NFR plan and question file; NFR artifacts remain pending answers. No code or tests were created or run.
+
+---
+
+## Construction — Unit 1 Functional Design Generated
+**Timestamp**: 2026-12-10T21:22:07Z
+**User Input**: "Let's do A, since we want to provide citation records."
+**AI Response**: "Recorded Question 4 option A and generated Unit 1 Functional Design artifacts: business-logic-model.md, business-rules.md, and domain-entities.md. Updated the stage plan and workflow state to show design generation complete and explicit approval pending."
+**Context**: Functional Design for Shared Contracts and Public Data Foundations. Incorporated all four clarification answers: preserve uncertain catalog interpretation and source context; light reviewer check of catalog findings; discard malformed data points while retaining valid independent points and reporting issues; retain requirement-group citations with URL, retrieval time, and excerpt. Security Baseline limited prototype scope was assessed; Resiliency Baseline is disabled; partial PBT properties and applicable rules are documented. Validated Markdown headings, tables, relative link, question answers, domain consistency, approved Unit 1 boundaries, and plan checkboxes. `git diff --check` is run as a documentation whitespace check. No application code or tests were created or run. Explicit stage approval remains pending.
+
+---
+
+## Construction — Unit 1 Functional Design Clarification
+**Timestamp**: 2026-12-10T21:13:57Z
+**User Input**: "Ok, here are our answers for the Unit 1 FD questions:
+
+
+
+1. A. Transparency is key, so we want to mark things as uncertain if they are so.
+2. A. A reviewer should perform a light check over any issues with the catalog.
+3. A. The adapter should discard any malformed data points. Again, transparency is key and we want to prevent hallucinations.
+
+
+
+For the fourth question, could you provide some more context as to what the difference is between A and B? 
+"
+**AI Response**: "Recorded the first three answers in the question file and added a plain-language explanation comparing the citation detail, storage, and traceability tradeoffs in options A and B for Question 4. The answer to Question 4 remains pending."
+**Context**: Functional Design clarification gate. No design artifacts generated because Question 4 remains unanswered. No code or tests were created or run.
+
+---
+
+## Construction — Functional Design Resume
+**Timestamp**: 2026-12-10T21:13:57Z
+**User Input**: "Go to `aidlc-docs/aidlc-state.md`, find the first unchecked item, then go to the corresponding plan file and resume from that point."
+**AI Response**: "Inspected the state and approved execution plan. The first pending stage is Functional Design for Unit 1, Shared Contracts and Public Data Foundations. Read the required common workflow, session continuity, content validation, and question formatting rules; loaded the enabled limited Security Baseline and partial Property-Based Testing rules; confirmed Resiliency Baseline is disabled. Created the Unit 1 functional-design plan and a clarification question file, and updated state to show Construction resumed. Functional design generation is waiting on clarification answers."
+**Context**: Resume point is Unit 1 Functional Design in the approved execution plan. Relevant previous-stage artifacts loaded include requirements, user stories/personas, application design, and unit definition/dependency/story mapping. Extension compliance: Security Baseline applies to fixed-host validated public data handling and separation of student data; Resiliency Baseline is N/A because disabled; partial PBT requires relevant property identification and selectively applies configured test rules. Markdown and question formatting were checked; no diagrams were added. No code or tests were created or run.
+
+---
+
 ## Requirements Analysis - Question Gate
 **Timestamp**: 2026-11-17T17:48:52Z
 **AI Response**: "Created Vision and Technical Environment as fresh draft templates. Fill in the documents directly, or answer requirement-verification-questions.md for assisted completion. The AI-DLC requirements rule requires answers before advancing beyond this stage."
