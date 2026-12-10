@@ -10,16 +10,16 @@ Establish Unit 1 quality requirements and technology decisions using the approve
 - [x] Confirm applicable extensions: limited prototype Security Baseline applies; Resiliency Baseline is disabled; partial PBT applies selectively.
 - [x] Reuse established project-wide NFR targets and approved technologies where already specified.
 - [x] Draft focused questions for unresolved source-call policy and PBT framework approval.
-- [ ] Resolve answers and ambiguities.
-- [ ] Define Unit 1 performance, source availability/failure disclosure, bounded resource use, maintainability, and verification requirements without weakening project-wide targets.
-- [ ] Select the PBT framework and dependency path consistent with the team's majority-approval rule.
-- [ ] Validate extension compliance, consistency with Unit 1 Functional Design and project requirements, and Markdown content.
-- [ ] Generate `nfr-requirements.md` and `tech-stack-decisions.md`.
-- [ ] Present NFR Requirements artifacts for explicit review and approval before NFR Design.
+- [x] Resolve answers and ambiguities. The team selected one bounded retry for transient connection errors, HTTP 429 (respecting `Retry-After`), and HTTP 5xx; the team also approved Hypothesis as a development dependency. “Respect web scraping policies” is applied as a constraint to obey source terms and access guidance, published rate limits, and retry directives; do not bypass restrictions or continue requests where access is disallowed.
+- [x] Define Unit 1 performance, source availability/failure disclosure, bounded resource use, maintainability, and verification requirements without weakening project-wide targets.
+- [x] Select Hypothesis as the PBT framework and document its approved development-dependency path.
+- [x] Validate extension compliance, consistency with Unit 1 Functional Design and project requirements, and Markdown content.
+- [x] Generate `nfr-requirements.md` and `tech-stack-decisions.md`.
+- [x] Present NFR Requirements artifacts for explicit review and approval before NFR Design; explicitly approved by the team on 2026-12-10.
 
 ## Clarification Gate
 
-Answer each question in [shared-contracts-and-public-data-foundations-nfr-requirements-questions.md](shared-contracts-and-public-data-foundations-nfr-requirements-questions.md). NFR artifact generation awaits answers and ambiguity resolution.
+Answers are recorded in [shared-contracts-and-public-data-foundations-nfr-requirements-questions.md](shared-contracts-and-public-data-foundations-nfr-requirements-questions.md). Both selections are clear and mutually consistent.
 
 ## Extension Compliance
 

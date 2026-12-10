@@ -60,6 +60,7 @@
 |---------|---------|----------|
 | Beautiful Soup 4 (with lxml) | HTML parsing | Extracting program requirements from the Cornell catalog pages |
 | respx | Mocking httpx calls | Unit tests for API tool wrappers, so tests never call Cornell or CU Reviews |
+| Hypothesis | Property-based testing; approved development dependency alongside pytest by the team during Unit 1 NFR Requirements | Testing selected pure parsing, filtering, and catalog coverage invariants where generated inputs add value or example-based tests are difficult; retain example-based tests for known source shapes and business-critical behavior |
 
 ### Prohibited Libraries
 

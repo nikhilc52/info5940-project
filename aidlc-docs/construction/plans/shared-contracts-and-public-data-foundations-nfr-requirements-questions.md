@@ -11,7 +11,7 @@ B) Use a 10-second attempt timeout and allow one retry only for transient connec
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B. Use a 10-second attempt timeout and allow one retry only for transient connection errors, HTTP 429 (respecting `Retry-After`), or HTTP 5xx, while staying within the 30-second simple-lookup target. Respect web scraping policies.
 
 ## Question 2
 The approved Functional Design identifies invariants for selected property-based tests. Which Python framework should the team use? The Technical Environment requires majority approval before adding an unlisted library.
@@ -22,4 +22,4 @@ B) Another framework already approved by the team; name it after the answer tag.
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A. Hypothesis, with the team approving its addition as a development dependency alongside pytest.

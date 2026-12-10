@@ -4,7 +4,7 @@
 
 - Project: info5940-project
 - Project type: Greenfield
-- Current stage: CONSTRUCTION — NFR Requirements for Unit 1 (clarification questions pending)
+- Current stage: CONSTRUCTION — Code Generation for Unit 1 (plan awaiting explicit approval)
 - Scope: Develop a locally run Course AIdvisor as defined in the approved requirements and execution plan.
 - Rule details resolved to: aidlc-rules/aws-aidlc-rule-details/ (standard paths absent).
 
@@ -30,7 +30,9 @@
 - [x] Application Design: plan and generated artifacts explicitly approved; includes structured catalog requirements, lightweight review on every re-scrape, and derived CU Reviews sentiment scores
 - [x] Units Generation: plan approved; three unit artifacts generated, validated, and explicitly approved by the user on 2026-11-21
 - [x] Functional Design — Unit 1: design artifacts explicitly approved by the user on 2026-12-10.
-- [ ] NFR Requirements — Unit 1: plan and clarification questions prepared; awaiting answers before NFR artifact generation and approval.
+- [x] NFR Requirements — Unit 1: artifacts explicitly approved by the team on 2026-12-10; one bounded retry policy and Hypothesis development dependency recorded.
+- [x] NFR Design — Unit 1: artifacts and consistency-review clarification explicitly approved by the team on 2026-12-10.
+- [ ] Code Generation — Unit 1: detailed plan prepared; awaiting explicit approval before code, tests, and artifacts are generated.
 - Construction is in progress. Later construction stages and Operations have not started.
 
 ## Document Setup Plan
@@ -62,10 +64,10 @@
 
 ## Next Step
 
-Requirements in inception/requirements/requirements.md, the Workflow Planning execution plan at inception/plans/execution-plan.md, the story-generation plan and its deliverables, the Application Design plan and artifacts, and all three Units Generation artifacts were explicitly approved on 2026-11-21. INCEPTION is complete. Unit 1 Functional Design was explicitly approved on 2026-12-10. The next stage is NFR Requirements for Unit 1; its plan and clarification questions are prepared, and artifact generation awaits answers.
+Requirements in inception/requirements/requirements.md, the Workflow Planning execution plan at inception/plans/execution-plan.md, the story-generation plan and its deliverables, the Application Design plan and artifacts, and all three Units Generation artifacts were explicitly approved on 2026-11-21. INCEPTION is complete. Unit 1 Functional Design, NFR Requirements, and NFR Design were explicitly approved on 2026-12-10. Hypothesis is recorded as an approved testing library in the Technical Environment. The Unit 1 Code Generation plan is prepared and awaits explicit approval before implementation begins.
 
 ## Workflow Planning Summary
 
 - **Stages recommended to execute**: User Stories, Workflow Planning, Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, Code Generation, Build and Test.
 - **Stages assessed to skip**: Reverse Engineering (greenfield, already assessed), Infrastructure Design (local prototype), Operations (placeholder).
-- **Current gate**: Unit 1 Functional Design is complete and approved. NFR Requirements clarification answers are pending in `construction/plans/shared-contracts-and-public-data-foundations-nfr-requirements-questions.md`.
+- **Current gate**: Unit 1 NFR Design is complete and approved. The detailed Unit 1 Code Generation plan is in `construction/plans/shared-contracts-and-public-data-foundations-code-generation-plan.md`; implementation awaits explicit approval of that plan.

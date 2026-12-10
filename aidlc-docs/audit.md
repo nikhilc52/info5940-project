@@ -506,3 +506,96 @@ Two residual documentation inconsistencies remain: (1) personas.md and stories.m
 **Context**: Changed only personas.md and appended this audit entry. User-stories stories.md and other artifacts were not changed. No tests were run.
 
 ---
+
+## Unit 1 NFR Requirements Answers
+**Timestamp**: 2026-12-10T21:34:40Z
+**User Input**: "Ok, here are our answers to the Unit 1 NFR questions:
+
+
+
+1. B. Allowing a retry might be useful for some scenarios. But be sure to respect web scraping policies
+2. A. We have approved this addition."
+**AI Response**: "Recorded Question 1 as the 10-second per-attempt timeout with at most one retry for transient connection errors, HTTP 429 respecting `Retry-After`, or HTTP 5xx within the existing under-30-second lookup target, subject to the sources' published access rules, scraping guidance, rate limits, and no-bypass constraint. Recorded Question 2 as approval to add Hypothesis as a development dependency. Generated Unit 1 NFR requirements and technology decisions, updated the plan and workflow state, and left the NFR stage awaiting explicit artifact approval."
+**Context**: Unit 1 NFR Requirements, following the approved Unit 1 Functional Design. Answers are clear and consistent with the approved public-source boundaries and partial property-based-testing configuration. Generated `construction/shared-contracts-and-public-data-foundations/nfr-requirements/nfr-requirements.md` and `tech-stack-decisions.md`; filled the question file, completed plan steps through artifact generation, and updated `aidlc-state.md`. Limited Security Baseline: applicable controls are compliant or marked N/A with rationale; Resiliency Baseline is disabled; partial PBT framework selection PBT-09 is compliant, with PBT-07/PBT-08 implementation evidence deferred to testing stages. Markdown structure and references were reviewed; no tests were run. NFR Requirements awaits explicit review and approval before NFR Design.
+
+---
+
+## Unit 1 NFR Requirements Approval Prompt
+**Timestamp**: 2026-12-10T21:36:42Z
+**User Input**: ""
+**AI Response**: "Presented the completed Unit 1 NFR Requirements artifacts for review and explicit approval before NFR Design."
+**Context**: Approval prompt for the NFR Requirements stage, recorded before asking the user. No stage advancement will occur until the team explicitly chooses Request Changes or Continue to Next Stage.
+
+---
+
+## Unit 1 NFR Requirements Approval and NFR Design Start
+**Timestamp**: 2026-12-10T21:41:10Z
+**User Input**: "Ok these documents look good. This is our explicit approval of this stage."
+**AI Response**: "Recorded explicit approval of Unit 1 NFR Requirements, marked the stage complete, and added Hypothesis to the approved libraries in technical-environment.md. Began the next planned stage, NFR Design, and prepared its plan and clarification questions."
+**Context**: NFR Requirements approval received on 2026-12-10. Updated `inception/requirements/technical-environment.md` to include Hypothesis as an approved testing library for selected pure invariants, updated the NFR Requirements plan and `aidlc-state.md`, and prepared the Unit 1 NFR Design plan and five-category clarification questionnaire. Security Baseline remains limited prototype scope; Resiliency Baseline is disabled; partial PBT remains selective. NFR Design artifact generation awaits the team's answers. No code or dependency manifest was changed; no tests were run.
+
+---
+
+## Unit 1 NFR Design Answers
+**Timestamp**: 2026-12-10T21:46:09Z
+**User Input**: "Alright, here are the answers to these questions:
+
+
+
+1. A. IF there's a repeated error, it's OK to fail that current operation.&#x20;
+2. A. Let's try to avoid concurrency, since it opens up lots of potential bugs.
+3. A. We don't want to cache operations, that complicates things too much. It's OK if the operations need to be repeated.
+4. A. There are only a handful of sources that we use, and all of them allow for scraping.&#x20;
+5. B. We might want to adjust these logical components separately, so keep them independent."
+**AI Response**: "Recorded the five decisions: fail the current operation without a cooldown, make calls sequential, do not cache across operations, use manually reviewed per-source access allowlists and fail closed if policy is unclear, and keep request controls independent within each source adapter. Generated the Unit 1 NFR design patterns and logical component artifacts and updated the plan/state for review."
+**Context**: Unit 1 NFR Design. Answers are consistent with approved Unit 1 NFR Requirements: the previously approved single bounded retry remains within an operation; per-source rate limits and the under-30-second lookup budget still apply; no parallelism or cross-operation cache was added. The team confirmed the small set of approved sources permits scraping; source policy changes or uncertainty still require pausing that source pending review. Security Baseline limited scope was evaluated; Resiliency Baseline is disabled; partial PBT framework and invariants remain specified for later implementation. Created `construction/shared-contracts-and-public-data-foundations/nfr-design/nfr-design-patterns.md` and `logical-components.md`; filled all design answers and updated the NFR Design plan and workflow state. Markdown structure and flow diagram text alternative were checked; no tests were run. NFR Design awaits explicit approval before Code Generation.
+
+---
+
+## Unit 1 NFR Design Approval Prompt
+**Timestamp**: 2026-12-10T21:47:50Z
+**User Input**: ""
+**AI Response**: "Presented the completed Unit 1 NFR Design artifacts for review and explicit approval before Code Generation."
+**Context**: Approval prompt for the NFR Design stage, recorded before asking the user. No stage advancement will occur until explicit approval.
+
+---
+
+## Unit 1 NFR Design Consistency Review
+**Timestamp**: 2026-12-10T21:56:53Z
+**User Input**: "Are there any left over questions you have about this unit before proceeding? Also quickly verify if there are any major inconsistencies with our answers that we should resolve."
+**AI Response**: "Reviewed Unit 1 NFR answers and artifacts against the approved NFR Requirements, Functional Design, and Technical Environment. The five design choices are consistent: one retry remains bounded to an operation before that operation fails; requests remain sequential; no cross-operation cache is added (within-operation deduplication is allowed by the selected answer); current approved sources are treated as permitted for scraping, with fail-closed review if source policy becomes unclear; and per-source controls remain independently adjustable. Found one unresolved design detail: the under-30-second simple-lookup target spans potentially multiple sequential adapter calls, but deadline ownership/propagation is not specified. Created `construction/plans/shared-contracts-and-public-data-foundations-nfr-design-review-questions.md` with two implementation-compatible options and updated the plan/state to hold final approval until resolved. No conflict among the team's answers was identified. No tests were run."
+**Context**: Read-only consistency analysis of the design decisions and source artifacts, with the identified follow-up documented in the required question file. NFR Design remains pending explicit approval; no advancement to Code Generation.
+
+---
+
+## Unit 1 Lookup Deadline Clarification Answer
+**Timestamp**: 2026-12-10T21:59:31Z
+**User Input**: "Let's do one monotonic operation, to make things simple. Record this answer in the clarification document."
+**AI Response**: "Recorded option A in the NFR Design review clarification. Updated the NFR design artifacts to specify that the calling service creates one monotonic deadline for the complete simple lookup and passes it to each sequential adapter call; each adapter applies its own timeout, retry, and pacing within the remaining budget. Updated the design plan and workflow state."
+**Context**: The clarification resolves how the approved under-30-second lookup target is enforced without introducing a shared HTTP policy component. Per-source controls remain independent, calls remain sequential, and retry/pacing constraints remain subject to source policy. Updated `shared-contracts-and-public-data-foundations-nfr-design-review-questions.md`, `nfr-design-patterns.md`, `logical-components.md`, the NFR Design plan, and `aidlc-state.md`. NFR Design still awaits explicit approval. `git diff --check` was run; no tests were run.
+
+---
+
+## Unit 1 NFR Design Approval and Code Generation Planning
+**Timestamp**: 2026-12-10T22:01:22Z
+**User Input**: "Ok, this looks good now. This is our explicit approval of this step."
+**AI Response**: "Recorded explicit approval of Unit 1 NFR Design, marked it complete, and prepared the Unit 1 Code Generation plan for team review."
+**Context**: NFR Design artifacts, including the monotonic operation deadline clarification, were explicitly approved. Loaded Code Generation rules and reviewed Unit 1 functional design, source contracts, story mapping, dependencies, project stack, workspace, and NFR artifacts. Created the detailed 12-step Part 1 plan at `construction/plans/shared-contracts-and-public-data-foundations-code-generation-plan.md`. No application code or tests have been generated. Code Generation remains gated on explicit approval of the complete plan.
+
+---
+
+## Unit 1 Code Generation Plan Approval Prompt
+**Timestamp**: 2026-12-10T22:04:32Z
+**User Input**: ""
+**AI Response**: "Presented the complete Unit 1 Code Generation plan for explicit approval before generating application code, test files, fixtures, or code documentation."
+**Context**: Approval prompt for Code Generation Part 1, recorded before asking the user. Generation will not begin until the team explicitly approves the entire numbered plan.
+
+---
+
+## CU Reviews API Usage Question
+**Timestamp**: 2026-12-10T22:10:41Z
+**User Input**: "Quick question though, do you know how to use the API for CU Reviews?"
+**AI Response**: "Verified the CU Reviews public server repository's route definitions. The documented integration is POST `/api/courses/get-by-info` with JSON `{subject, number}`, then POST `/api/courses/get-reviews` with JSON `{courseId}` from the returned course; successful responses wrap data in `{result: ...}`. The current code also returns 404 for an unrecognized course or when reviews are not found. The project plan already models this two-step flow."
+**Context**: Read-only API-contract research while Unit 1 Code Generation plan approval remains pending. The route methods and request/response envelopes are supported by Cornell DTI's public `course.router.ts`; route mounting is in `endpoints.ts`. The project's Vision document lists the hosted endpoint URLs. Exact live response shapes should still be schema-validated against representative responses during implementation. No project files other than this audit append were changed; no tests were run.
+
+---
