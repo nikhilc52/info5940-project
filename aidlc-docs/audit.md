@@ -599,3 +599,122 @@ Two residual documentation inconsistencies remain: (1) personas.md and stories.m
 **Context**: Read-only API-contract research while Unit 1 Code Generation plan approval remains pending. The route methods and request/response envelopes are supported by Cornell DTI's public `course.router.ts`; route mounting is in `endpoints.ts`. The project's Vision document lists the hosted endpoint URLs. Exact live response shapes should still be schema-validated against representative responses during implementation. No project files other than this audit append were changed; no tests were run.
 
 ---
+
+## Unit 1 Code Generation Ambiguity Review
+**Timestamp**: 2026-12-10T22:15:22Z
+**User Input**: "Do you have any questions before we proceed? Better to resolve ambiguities before code generation."
+**AI Response**: "Reviewed Unit 1 functional/NFR artifacts and the detailed Code Generation plan. No conflict was found in the approved timeout/retry, sequential calls, cache, per-source control, or monotonic-deadline decisions. Verified the CU Reviews API code defines sequential JSON POST reads: get-by-info accepts subject/number and wraps the course in result; get-reviews accepts courseId and wraps reviews in result. One semantic ambiguity remains: both routes use HTTP 404 for a missing course or missing reviews, and the approved result contract does not specify whether those endpoint-level no-match responses are complete-empty or unavailable. Created a single clarification question and updated the Code Generation plan with the verified API contract."
+**Context**: Pre-generation ambiguity pass while the Code Generation plan is pending approval. The clarification is in `construction/plans/shared-contracts-and-public-data-foundations-code-generation-clarification-questions.md`. The plan/state now await this answer and then explicit plan approval. No application code or tests were generated; no tests were run.
+
+---
+
+## Unit 1 CU Reviews 404 Clarification Answer
+**Timestamp**: 2026-12-10T22:16:34Z
+**User Input**:
+> This is a good point.&#x20;
+>
+> B. For CU Reviews specifically, a 404 should be "unavailable". The class roster is the main "source of truth" for whether or not a course exists.
+**AI Response**: "Recorded option B in the Code Generation clarification. Updated the plan to treat either CU Reviews 404 as an unavailable CU Reviews result with a typed issue, while explicitly treating the Cornell Class Roster as authoritative for course existence. Added the case to the planned adapter tests and updated workflow state."
+**Context**: The ambiguity is resolved. Code Generation remains gated on explicit approval of the detailed plan. No application code or tests were generated; no tests were run.
+
+---
+
+## Unit 1 Code Generation Plan Approval
+**Timestamp**: 2026-12-10T22:19:39Z
+**User Input**: "Alright. This is our explicit approval of the code generation plan. You may continue."
+**AI Response**: "Recorded the explicit approval of the complete 12-step Unit 1 Code Generation plan and began Part 2 generation."
+**Context**: Approval covers the complete plan at `construction/plans/shared-contracts-and-public-data-foundations-code-generation-plan.md`, including application code, dependencies, generated tests/fixtures, and unit documentation. Updated `aidlc-state.md` and the plan status. Tests will not be executed in Code Generation. Security Baseline (limited prototype scope) and partial Property-Based Testing apply; Resiliency Baseline is disabled. No code was generated before approval.
+
+---
+
+## Unit 1 Code Generation Completion and Review Prompt
+**Timestamp**: 2026-12-10T22:34:47Z
+**User Input**: ""
+**AI Response**: "Completed the 12 approved Unit 1 Code Generation steps, generated the application package, pinned dependency lock, tests/fixtures, and unit documentation, and presented the resulting artifacts for explicit review approval."
+**Context**: All numbered plan steps and their checkboxes are complete. The package includes fixed-host source adapters, bounded immutable contracts, monotonic simple-lookup deadlines, catalog candidate/coverage/review/activation handling, and a read-only active repository. All external URLs in application source are the three approved Cornell/CU Reviews endpoints; redirects are disabled; student data is not represented in Unit 1 records or fixtures. `uv.lock` was generated and `uv lock --check` succeeded. Static Python compilation and `git diff --check` succeeded. No tests were executed, as required for Code Generation; test execution is deferred to Build and Test.
+
+Extension compliance: Security Baseline (limited prototype scope) — SECURITY-01 N/A (local catalog persistence contains public catalog facts only; no student data store), SECURITY-02 N/A (no network-facing intermediary), SECURITY-03 N/A (no deployed component or centralized logging service), SECURITY-04 N/A (this unit exposes no HTML endpoint), SECURITY-05 compliant (bounded Pydantic contracts), SECURITY-06 N/A (no IAM), SECURITY-07 compliant (fixed HTTPS hosts/paths and redirects disabled), SECURITY-08 N/A (no user-facing authorization boundary), SECURITY-09 compliant (typed failures and bounded parsing), SECURITY-10 compliant (pinned dependencies/lock plus documented `uv audit --locked` scan), SECURITY-11 compliant (source-specific pacing and misuse boundaries), SECURITY-12 N/A (public unauthenticated sources), SECURITY-13 compliant (record and candidate validation), SECURITY-14 N/A (no deployment/monitoring), SECURITY-15 compliant (fail-safe typed issues and review gate). Resiliency Baseline N/A because disabled. Partial Property-Based Testing — PBT-03/07/08 compliant for selected catalog invariants using domain strategies and Hypothesis; PBT-09 compliant through approved Hypothesis dependency; PBT-02 and PBT-04–06 N/A per design. No blocking extension findings identified.
+
+---
+
+## Unit 1 Code Generation Artifact Approval Prompt
+**Timestamp**: 2026-12-10T22:36:59Z
+**User Input**: ""
+**AI Response**: "Presented the completed Unit 1 Code Generation artifacts for explicit review approval, with the two standard choices: Request Changes or Continue to Next Stage."
+**Context**: Approval prompt logged before presentation. Final review includes `uv lock --check`, Python static compilation, and `git diff --check`; no tests were run. `Retry-After` supports delta-seconds and HTTP-date values, and adapters do not retry if the requested wait exceeds the remaining simple-lookup budget. The stage remains pending the team's explicit review approval.
+
+---
+
+---
+
+## Catalog Retrieval Diagnosis
+**Timestamp**: 2026-12-10T22:50:00Z
+**User Input**: "Catalog retrieval failed; active data was left unchanged."
+**AI Response**: "Checked the approved Cornell catalog index and a sample program page using read-only HTTPS GET requests. Both returned HTTP 202 with an empty body in this execution environment. The current adapter requires approved program links in the index, so that response yields no candidate; active data remains unchanged. No source code or documentation was changed because Unit 1 Code Generation artifacts remain pending explicit review approval."
+**Context**: Diagnosis only. Direct network access failed DNS in sandbox; approved-source requests with escalation returned HTTP 202 and zero-byte body. `.venv` is Python 3.12.4 and CLI help runs there. A focused pytest attempt was blocked during collection because the environment resolved an installed/editable package without the current `sources` module; no tests passed or were claimed.
+
+---
+
+## Catalog Transport Verification and Update
+**Timestamp**: 2026-12-10T23:10:00Z
+**User Input**: "I believe using from `curl_cffi import requests` and `impersonate="chrome120"` may solve this issue. First, test if this works, then update any documents that may require changes depending on the result."
+**AI Response**: "Tested the approved Cornell catalog index and Computer Science program page with `curl_cffi` 0.17.1 and Chrome 120 impersonation: both returned HTTP 200 with HTML (289,367 and 250,211 bytes). Integrated curl-cffi only in the Cornell catalog adapter, retaining HTTPS certificate verification, fixed host/path validation, redirects disabled, sequential pacing, retry limits, and size bounds. The live index revealed repeated identical navigation links; the parser now deduplicates exact URL repeats while flagging one identifier mapped to conflicting URLs. The current parser smoke check found 431 unique links and 40 Computer Science requirement groups. Updated pinned dependency and lockfile, catalog guidance, technology decision, code-generation summary, and plan context. `uv lock --check`, compileall, CLI help, and `git diff --check` succeeded. Focused pytest collection remains blocked by stale editable-install metadata in the current environment; tests are not reported as passing. No catalog candidate was created or activated."
+**Context**: User explicitly requested a live test and dependent implementation/documentation updates. Dependency pinned at curl-cffi 0.17.1; lock resolves cffi 2.1.1 and pycparser 3.12. Read-only live requests were limited to the approved catalog index and Computer Science page.
+
+---
+
+## Catalog Refresh Progress Output
+**Timestamp**: 2026-12-10T23:25:00Z
+**User Input**: "Can you add a quick progress bar or helpful print outs for this? It takes a while to run, and I want to make sure progress is being made."
+**AI Response**: "Added refresh progress to stderr: index retrieval status, unique page count and pacing estimate, one numbered result line per program, and cumulative success/failure/parsed-group counts every 25 pages and at completion. Updated the catalog refresh guide. Verified the output using a mocked two-page catalog; Python compilation and `git diff --check` succeeded."
+**Context**: Catalog refresh remains sequential; the active catalog and candidate behavior are unchanged. No full live refresh or candidate write was performed.
+
+---
+
+## Undergraduate Catalog Scope Filter
+**Timestamp**: 2026-12-10T23:40:00Z
+**User Input**: "Wait, this seems to be scraping all programs, not just undergraduate ones. Can you adjust it so that it only gets undergrad programs? That would save some time."
+**AI Response**: "Updated the index parser to extract only Cornell's `Undergraduate Programs` and `Undergraduate Minors` sections. Updated the catalog fixture with undergraduate, graduate, and professional sections and added assertions that non-undergraduate records are excluded. A live read-only check returned 229 selected undergraduate program/minor links and no graduate/professional-looking entries; this reduces expected page requests from 431 to 229. Updated catalog operation and code summary documentation."
+**Context**: Scope follows Cornell's explicit section labels; undergraduate minors are included because they are undergraduate catalog offerings. No live program pages were scraped and no candidate was created or activated. Compilation and fixture parsing succeeded; `git diff --check` ran with only existing line-ending warnings.
+
+---
+
+## Bulk Catalog Review Decision
+**Timestamp**: 2026-12-10T23:55:00Z
+**User Input**: "Alright. We did a quick manual review of all of the requirements. Instead of an inspection for every single one, can we just approve them all at once?"
+**AI Response**: "Added `approve-all <candidate.json>`, which creates a candidate-specific review decision assigning `explicitly_accepted` to every finding, records the manual-review note and UTC timestamp, validates completeness, and refuses to overwrite an existing decision. The command does not alter candidate findings or activate the catalog; activation remains a separate explicit command. Updated the catalog workflow guide. Verified CLI help, compilation, `git diff --check`, and a temporary end-to-end bulk-decision validation with one finding."
+**Context**: User explicitly reports that the team manually reviewed all requirements and requested bulk approval. The bulk command records approval without individual inspection actions; it does not fabricate resolution of findings. No actual candidate was approved or activated during verification.
+
+---
+
+## Test Package Import Conflict Fix
+**Timestamp**: 2026-12-11T00:05:00Z
+**User Input**: "Can you fix the import conflict, then?"
+**AI Response**: "Renamed the test package directory from `tests/shared_contracts_and_public_data_foundations/` to `tests/unit1/` so pytest no longer imports the tests package under the same top-level name as the application package. Updated generation-plan and code-summary path references. Python compilation and `git diff --check` succeeded. Full pytest execution was not run."
+**Context**: Preserved the test files, relative `.strategies` imports, and fixture paths. The package name is now distinct from `src/shared_contracts_and_public_data_foundations`.
+
+---
+
+## AI-DLC Testing Timing Clarification
+**Timestamp**: 2026-12-10T23:51:43Z
+**User Input**: "In AI-DLC, should we wait to generate tests until the Build and Test phase, or should we test intermittently? No need to update documents outside of audit.md"
+**AI Response**: "Clarified that AI-DLC generates unit tests during Code Generation for each unit, then executes those unit tests in Build and Test after all units' code generation is complete. During code generation, static checks, compilation, formatting/linting, or focused smoke checks may be run intermittently when useful, while test execution is deferred per the current project's approved Code Generation plan. Once Build and Test begins, run the full unit suite, fix failures, and rerun until passing, then execute applicable integration, performance, end-to-end, contract, or security checks."
+**Context**: Read `construction/code-generation.md`, `construction/build-and-test.md`, `aidlc-state.md`, and the relevant testing-extension configuration. Project is currently awaiting explicit review approval of Unit 1 Code Generation artifacts; generated tests exist, but have not been executed. Property-Based Testing is enabled partially; Resiliency Baseline is disabled. Only this audit entry was appended; no tests were run and no other project documents were changed.
+
+---
+
+## Unit 1 Failing Test Fixes
+**Timestamp**: 2026-12-10T23:54:25Z
+**User Input**: "Alright. In that case, there are a few failing test cases for Unit 1 that should be fixed."
+**AI Response**: "Reproduced four failures, corrected the test setup to match the current contracts and parser: supplied the required review dispositions, gave the mocked HTTP responses a `raise_for_status()` method, and scoped the duplicate-link case under Cornell's undergraduate sitemap structure. Reran Unit 1 tests: 29 passed. `git diff --check` reported only line-ending warnings."
+**Context**: Read the approved Unit 1 Code Generation plan and construction rules. These failures came from stale/incomplete test fixtures and constructors; no production source changes were needed. Test execution occurred during Code Generation because the user explicitly requested fixes for the failing Unit 1 cases, overriding the plan's default deferral to Build and Test. Changed only `tests/unit1/test_catalog_repository.py` and `tests/unit1/test_programs_catalog.py` plus this audit append. Did not change aidlc-state, generation plan, or other documents. Existing unrelated workspace modifications were present and left untouched.
+
+---
+
+## Unit 1 Code Generation Approval and Unit 2 Functional Design Review
+**Timestamp**: 2026-12-11T00:01:12Z
+**User Input**: "Ok, this is approval of Unit 1's code generation. You may move on to the next step, whatever that is."
+**AI Response**: "Recorded explicit approval of Unit 1 Code Generation and marked the stage complete. The approved Units of Work define four sequential units; after Unit 1 the next unit is Unit 2 — Deterministic Planning and Review Analysis. Generated its Functional Design plan and business-logic, business-rules, and domain-entity artifacts, then updated workflow state."
+**Context**: Unit 1 Code Generation plan has all 12 steps complete and its code/tests/fixtures/docs were reviewed in the preceding approval gate. Unit 2 depends on Unit 1 and covers deterministic requirement mapping, plan validation and assembly/refinement, and local sentiment analysis for J1-S2 through J1-S5, J2-S1 through J2-S6, and J3-S1. Build and Test remains after completion of all four units. Unit 2 Functional Design now awaits explicit approval. Security Baseline (limited prototype scope): compliant; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: selected pure invariants identified for later implementation. Content validation: Markdown and tables checked; no Mermaid or ASCII diagrams added. No tests run in this stage.
+
+---
