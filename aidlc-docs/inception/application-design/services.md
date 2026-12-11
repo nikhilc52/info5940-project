@@ -4,7 +4,7 @@ All services are in-process Python interfaces. Streamlit and local Ollama are lo
 
 ## Agent Service
 
-- Purpose: Manage conversation and select fixed application tools through local Ollama.
+- Purpose: Manage conversation and, within Unit 3, compose the task-appropriate completed Unit 1/2 capabilities as fixed application tools selected through local Ollama.
 - Inputs: Active session snapshot, current message, fixed tool definitions, and typed tool results.
 - Outputs: Assistant response with explanation, citations, uncertainty, and any plan findings.
 - Rules: Validate tool arguments with Pydantic; unknown tools fail closed; tools cannot choose hosts or arbitrary paths. Treat user messages and CU Reviews text as untrusted. The model may explain deterministic results but cannot override them.
@@ -39,9 +39,11 @@ Independently check represented requirement coverage, known prerequisite orderin
 6. Agent explains results with citations and uncertainty; UI renders the answer.
 7. Refinement repeats affected retrieval, mapping, and validation; student state stays in session memory.
 
-## Placement Assessment Service
+## Placement Quiz Generation and Assessment
 
-When the student's prior knowledge is unclear for a course sequence, the agent may offer the placement quiz through the chat UI. The UI presents a 10–15 question multiple-choice assessment designed to take about 10 minutes for someone experienced with the subject and holds answers only in active session memory. The agent submits the answers through a typed `PlacementAssessmentRequest` to the placement assessment capability, which returns a suggested starting course, rationale based on the answers and available course-sequence evidence, and any uncertainty. The agent explains that result without presenting it as verified or official placement. If the student declines or the answers/evidence do not support a clear suggestion, the result remains uncertain and the agent asks for relevant background or states the limitation. Detailed question selection and scoring belong in Functional Design.
+When prior knowledge is unclear and the student accepts placement support, the Unit 3 agent retrieves relevant course-sequence evidence through fixed Unit 1 interfaces, then uses local Ollama to generate a 10–15 question multiple-choice quiz designed to take about 10 minutes for someone experienced with the subject. It generates the answer key and score-band rubric with the questions, validates the packet against typed `PlacementQuiz`/`PlacementRubric` contracts, and ties each question to supplied sequence evidence. If the evidence cannot support grounded questions and a reviewable key, it discloses that limitation rather than inventing quiz content. The agent delivers questions through the conversation one at a time.
+
+Unit 4 renders the current question and choices and holds the quiz packet and answers in active session memory; it does not display the answer key/rubric. On completion, Unit 3 sends the generated packet, answers, and sequence evidence through `PlacementAssessmentRequest` to the Unit 2 evaluator. Unit 2 scores deterministically and returns a suggested starting course, rationale, citations, and uncertainty. Unit 3 explains the result without representing it as official placement. Declining or incomplete answers leave placement unresolved. Quiz content and answers are never persisted, logged, or sent to external data services.
 
 ## Failure and Uncertainty
 

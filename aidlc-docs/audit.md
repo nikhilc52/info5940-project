@@ -989,3 +989,272 @@ Key gaps and verification still ahead: Unit 1's catalog parser/repository has no
 **Context**: Audited approval and status language outside Unit 3. Updated `aidlc-state.md` from Unit 2 Code Generation in progress to the boundary before Unit 3 Functional Design, and corrected its current gate. Corrected stale approval language in approved project requirements, Unit 1 Functional Design plan, Unit 1 NFR Design plan, Unit 2 NFR Design plan, Unit 2 NFR design patterns/logical components, and their approved advisory-review scope statements. No approvals remain pending for completed work in Units 1 or 2. Unit 3 has not started and will have its own design/code approval gates when those stages are performed. Tests and Build and Test remain pending by sequence, not as approval blockers for completed units. A repository search after correction found no remaining stale “awaiting/pending approval” statements in the audited non-Unit-3 requirements and design documents. Markdown whitespace check passed; no tests run.
 
 ---
+
+## Functional Design Questions Plan Rename
+**Timestamp**: 2026-12-11T20:00:00Z
+**User Input**: "Ok, let's continue with AI-DLC. First -- I think the C:\Users\nikhi\OneDrive\Documents\GitHub\info5940-project\aidlc-docs\construction\plans\functional-design-questions.md should be renamed according to its unit name."
+**AI Response**: "Confirmed the file contains Unit 1 Functional Design Questions and renamed it to deterministic-planning-and-review-analysis-functional-design-questions.md to match the unit naming convention. Searched aidlc-docs for references to the old filename; none were found."
+**Context**: Renamed the Unit 1 question file in aidlc-docs/construction/plans. No other files were changed for the rename. The user then requested that this action be recorded in audit.md.
+
+---
+
+## Unit 3 Functional Design Planning
+**Timestamp**: 2026-12-11T20:44:55Z
+**User Input**: "Alright. Let's continue with Unit 3. Proceed with the next step, whatever it is."
+**AI Response**: "Resumed from aidlc-state.md, read the Functional Design rule and approved Unit 3 context/dependencies/stories, and created the Unit 3 Functional Design plan and clarification question file. Updated workflow state to show Unit 3 planning in progress."
+**Context**: Unit 3 is Agent Orchestration and Fixed Tools. The plan covers conversation flow, fixed typed tools, evidence and uncertainty propagation, the evidence-bounded Plan Evidence Review Agent, and local Ollama failure behavior. Eight clarification questions were created in the dedicated question file per the AI-DLC rule that questions are not asked in chat. Awaiting team answers; no Functional Design artifacts have been generated and no approval is implied. Resiliency Baseline is disabled; limited Security Baseline applies to trust boundaries and privacy; partial PBT applies only where useful to deterministic behavior. No tests run.
+
+---
+
+## Unit 3 Functional Design Question Answers — Partial
+**Timestamp**: 2026-12-11T20:52:01Z
+**User Input**: "Let's go with the following answers:
+
+
+
+1. A. We can be eager about tool calling -- that's what makes this product interesting!
+2. B. Ambiguities should be fully resolved before continuing. That way the tool call will be precise.&#x20;
+3. A. It's ok if results are partial, as long as they can be explained.&#x20;
+4. A. We imagine most requests should be within the allotted tool calls, but if not, then we shouldn't pretend like there is one.
+5. A. After a plan has been proposed, it should automatically be detached for another agent to review.
+6. A. We'd like the original agent to know that there might be an issue, and then the original agent can decide what to do with it.&#x20;
+7. A. Let's keep the Review Agent's task simple. Giving the full context is overkill.
+
+
+
+For question 8, would A also terminate the conversation after the response?"
+**AI Response**: "Recorded answers 1–7 in the Unit 3 question file. Clarified that option 8A reports the Ollama/reviewer failure but does not end the active conversation; session end/reset remains Unit 4 behavior. Left question 8 unanswered pending the team's choice."
+**Context**: Answers 1–7 recorded with the team's explanations. Question 8 option A does not specify session termination; the clarification added to the question file states the active conversation can continue, be retried, or handle another request, and ends only through normal Unit 4 session end/reset behavior. This answer is a clarification of option 8A, not an assumption that the team selected A; question 8 remains unanswered. No Functional Design artifacts generated and no approval implied. No tests run.
+
+---
+
+## Unit 3 Functional Design Answers — Clarifications Needed
+**Timestamp**: 2026-12-11T20:54:27Z
+**User Input**: "Ah, okay. Then let's do option A, a student retry is valid behavior after a failure. Let us know if there are any other unresolved ambiguities."
+**AI Response**: "Recorded question 8 option A and checked all answers against approved Unit 3 boundaries and requirements. Found two unresolved details and added a dedicated clarification file: whether the original agent should only relay advisory reviewer concerns or automatically attempt a revision, and whether ordinary tool calls have a fixed per-request cap."
+**Context**: Option 8A is recorded: the conversation remains active and a student retry is valid after an Ollama/reviewer failure. Two ambiguities remain. For Q6, the user wants the original agent to know of possible issues and decide what to do, while approved FR-24 requires separate advisory findings and forbids overriding deterministic status; this does not establish whether the agent should only explain the concern or automatically attempt a plan revision. For Q4, “allotted tool calls” suggests a possible call limit, but no fixed maximum is in approved artifacts. The clarification file offers bounded choices. The approved unit definition resolves “detached for another agent” as the logical Plan Evidence Review Agent role within the existing process, called through local Ollama, not a separately deployed service. Functional Design generation is held until the two clarifications are answered. No tests run.
+
+---
+
+## Unit 3 Functional Design Clarification Answers
+**Timestamp**: 2026-12-11T20:58:07Z
+**User Input**: "I don't think you updated question 8 in the document. But to answer the two new ones:
+
+
+
+1. A. Let the student decide, and make them aware of the potential issue. If the student agrees, then the agent can retry the plan generation.
+2. A. No fixed numeric cap -- any number of tool calls is fine, as long as it's reported when the agent's task cannot be completed."
+**AI Response**: "Confirmed question 8 had remained blank, corrected it to option A, recorded both clarification answers, and found no remaining open functional design decisions in the approved scope. Proceeding with Functional Design artifact generation."
+**Context**: Clarification 1 means advisory reviewer findings are surfaced to the student; the agent does not silently alter the plan. If the student agrees to address a concern, a new plan-generation/refinement attempt is made and receives fresh deterministic validation and reviewer evaluation. Clarification 2 establishes no fixed numeric tool-call cap; the agent should use necessary fixed tools and disclose when it cannot complete the task. Question 8A is explicitly recorded: after a local Ollama/reviewer failure, the response identifies unavailability and permits student retry while keeping the conversation active. All eight primary questions and both clarifications are now answered. No remaining ambiguity identified. No tests run.
+
+---
+
+## Unit 3 Functional Design Artifacts Generated
+**Timestamp**: 2026-12-11T21:03:08Z
+**User Input**: "I don't think you updated question 8 in the document. But to answer the two new ones:
+
+
+
+1. A. Let the student decide, and make them aware of the potential issue. If the student agrees, then the agent can retry the plan generation.
+2. A. No fixed numeric cap -- any number of tool calls is fine, as long as it's reported when the agent's task cannot be completed."
+**AI Response**: "Corrected question 8 to record option A; cleanly rewrote both question files after detecting duplicated answer text; generated Unit 3 Functional Design artifacts and updated state and plan tracking."
+**Context**: Created `business-logic-model.md`, `business-rules.md`, and `domain-entities.md` under `aidlc-docs/construction/agent-orchestration-and-fixed-tools/functional-design/`. Incorporated eager fixed-tool use, resolving required ambiguities before calls, partial-result disclosure, no fixed ordinary tool-call cap, dedicated logical reviewer role, limited reviewer input, separate advisory concerns, student-controlled plan revision, deterministic non-interference, continued conversation and student retry after failure, privacy, and no arbitrary model-controlled network/tool destinations. Documented testable properties in line with PBT design analysis. Updated `aidlc-state.md` and checked completed plan steps; explicit team approval remains pending. Security Baseline: SECURITY-03, 05, 07, 09, 10, 11, 13, 15 compliant; SECURITY-01, 02, 04, 06, 08, 12, 14 N/A for this unit/stage, with rationales in `business-rules.md`. Resiliency Baseline N/A (disabled). Partial PBT: PBT-01 design analysis documented; PBT-02 N/A; PBT-03/07/08 deferred to implementation; PBT-09 compliant through the existing pinned Hypothesis selection. Markdown whitespace check passed. No tests run.
+
+---
+
+## Unit 3 Placement Quiz Generation Scope Clarification
+**Timestamp**: 2026-12-11T21:19:49Z
+**User Input**: "Let's specify the quiz generation is a Unit 3 item. Can you adjust whatever documents need adjustment to account for these changes?"
+**AI Response**: "Clarified that Unit 3 generates evidence-grounded placement questions and the matching hidden key/rubric using local Ollama and Unit 1 course-sequence evidence; Unit 3 orchestrates delivery and sends completed quizzes to Unit 2 for deterministic evaluation, while Unit 4 renders questions and owns active quiz/answer session state. Updated the relevant design, dependency, story-map, and state documents."
+**Context**: Aligned `unit-of-work.md`, `unit-of-work-dependency.md`, `unit-of-work-story-map.md`, application design `components.md`, `component-methods.md`, `component-dependency.md`, `services.md`, and `application-design.md`; clarified J1-S2 in `stories.md`; updated Unit 2 placement Functional Design and Unit 2 NFR wording to name the Unit 3 generator boundary; updated Unit 3 Functional Design plan and all three artifacts to define evidence-grounded quiz generation, typed packet validation, hidden key/rubric handling, multi-turn orchestration, insufficient-evidence behavior, and Unit 2/Unit 4 interfaces. Existing Unit 2 code generation summary already assigned quiz/key/rubric generation to Unit 3 and scoring to Unit 2. No application code changed. Unit 3 Functional Design is revised and awaits explicit team approval. Security Baseline privacy and fixed-tool boundaries remain compliant; Resiliency Baseline remains disabled; partial PBT properties cover quiz packet invariants for later implementation tests. Markdown whitespace check passed; no tests run.
+
+---
+
+## Placement Quiz Cross-Document Consistency Review
+**Timestamp**: 2026-12-11T21:24:28Z
+**User Input**: "But is everything clear now? Let's make sure we clear this up before continuing. Also make sure to edit audit.md"
+**AI Response**: "Audited placement quiz references across requirements, stories, Unit 1–4 boundaries, application design, Unit 2 implementation/design, Unit 3 design, NFRs, and workflow state. Added a canonical owner/flow table to unit-of-work.md and clarified that quiz-generation structural validation does not prove academic correctness; include grounding and key/rubric alignment scenarios in the existing local-model evaluation suite. No contradictory current design statements remain."
+**Context**: Canonical flow: Unit 1 supplies relevant public course-sequence evidence; Unit 3 uses local Ollama to generate 10–15 multiple-choice questions and a matching hidden answer key/score-band rubric, attaches evidence citations, validates the typed packet, and orchestrates delivery; Unit 4 renders questions and owns the packet/answers in active session memory without exposing the key; Unit 3 sends completed packet, answers, and evidence to Unit 2; Unit 2 deterministically scores and returns a suggested starting point, rationale, citations, and uncertainty; Unit 3 explains the result. Insufficient evidence produces no fabricated quiz. Generation quality remains model-based and cannot be guaranteed by schema validation alone; placement grounding and key/rubric alignment are included in scenario evaluation under the existing NFR-15 suite. Checked current documents for contradictory ownership statements; only older audit entries preserve historical wording and are left unchanged. `git diff --check` passed; no tests run. Unit 3 Functional Design remains awaiting explicit team approval before NFR Requirements.
+
+---
+
+## Unit 3 Functional Design Approval
+**Timestamp**: 2026-12-11T21:27:34Z
+**User Input**: "Alright this looks better. This is explicit approval of this design."
+**AI Response**: "Recorded explicit team approval of Unit 3 Functional Design, marked the stage complete in the plan and workflow state, and advanced the current gate to Unit 3 NFR Requirements."
+**Context**: The approved design includes evidence-grounded Unit 3 placement quiz/key/rubric generation, Unit 2 deterministic scoring, Unit 4 rendering/session ownership, fixed tools, evidence propagation, and the advisory plan reviewer. The next conditional per-unit stage is NFR Requirements because Unit 3 has local model performance, security, privacy, and reliability considerations. Approval does not approve the next stage or code generation. No tests run.
+
+---
+
+## Unit 3 NFR Requirements Planning
+**Timestamp**: 2026-12-11T21:29:04Z
+**User Input**: "Alright this looks better. This is explicit approval of this design."
+**AI Response**: "Recorded explicit Unit 3 Functional Design approval, updated the plan/state/audit, and started the next conditional stage: Unit 3 NFR Requirements. Created its plan and three clarification questions."
+**Context**: NFR Requirements are applicable because Unit 3 introduces local model generation/orchestration, privacy/security boundaries, and cross-unit response-time/evaluation constraints. The questions ask for a placement quiz-generation target, behavior when primary local Ollama fails, and whether existing response-time budgets constrain ordinary multi-tool turns in addition to the user's no-numeric-call-cap preference. Current stack remains Python/Pydantic/Streamlit/Ollama; no new dependencies or services proposed. Security Baseline limited scope and partial PBT are enabled; Resiliency Baseline is disabled. The NFR stage awaits answers; no NFR artifacts or approval yet. No tests run.
+
+---
+
+## Unit 3 NFR Requirements Answers and Artifacts
+**Timestamp**: 2026-12-11T21:33:49Z
+**User Input**: "Here are our answers for those questions:
+
+
+
+1. A. The same 30-second target should apply here. The quiz is relatively short and it's multiple choice.
+2. A. Do not switch the local model. If we need to change this, we'll replace the entire thing. For your purposes, assume qwen3:8b is the only one available.
+3. A. This is exactly what we want. 180 second full-plan and 30-second quick lookups."
+**AI Response**: "Recorded all three answers and generated the Unit 3 NFR requirements and tech-stack decisions."
+**Context**: Question 1 applies the 30-second target to quiz generation and packet validation after evidence is available; retrieval and quiz-taking are separate. Question 2 makes qwen3:8b the only supported model; no fallback or automatic retry. Question 3 preserves no numeric tool-call cap while applying the 30-second quick-lookup and 180-second full-plan budgets, with disclosure of incomplete work. Created `nfr-requirements.md` and `tech-stack-decisions.md`, updated the NFR plan, question file, state, and audit. Security Baseline limited-scope compliance and partial PBT applicability are documented. No tests run; the NFR stage awaits explicit team approval.
+
+---
+
+## Unit 3 NFR Artifact Write Verification
+**Timestamp**: 2026-12-11T21:36:27Z
+**User Input**: "Here are our answers for those questions:
+
+
+
+1. A. The same 30-second target should apply here. The quiz is relatively short and it's multiple choice.
+2. A. Do not switch the local model. If we need to change this, we'll replace the entire thing. For your purposes, assume qwen3:8b is the only one available.
+3. A. This is exactly what we want. 180 second full-plan and 30-second quick lookups."
+**AI Response**: "The first artifact write failed because the Unit 3 NFR output directory did not yet exist. Created the directory, wrote both required NFR artifacts, verified their paths and content, and left the approval gate pending."
+**Context**: The earlier NFR planning entry recorded the intended artifact creation before a PowerShell `Set-Content` error reported the missing directory. The directory was then created and both `nfr-requirements.md` and `tech-stack-decisions.md` were written successfully and checked. The NFR plan now reflects drafted artifacts awaiting explicit team approval. No tests run.
+
+---
+
+## Unit 3 NFR Requirements Approval
+**Timestamp**: 2026-12-11T21:38:03Z
+**User Input**: "This looks good -- you have our explicit approval."
+**AI Response**: "Recorded explicit approval of Unit 3 NFR Requirements, marked the stage complete in the plan and workflow state, and started Unit 3 NFR Design planning."
+**Context**: NFR requirements, including 30-second quiz generation/quick lookup, 180-second full-plan budget, qwen3:8b as the only supported model, no automatic model switching/retry, privacy/security, and evaluation targets, were explicitly approved. The next applicable stage is NFR Design. No implementation or tests started.
+
+---
+
+## Unit 3 NFR Design Planning
+**Timestamp**: 2026-12-11T21:38:03Z
+**User Input**: "This looks good -- you have our explicit approval."
+**AI Response**: "Recorded explicit approval of Unit 3 NFR Requirements and began the next stage, Unit 3 NFR Design. Created its plan and a targeted deadline clarification question."
+**Context**: Read the approved Unit 3 NFR/tech-stack artifacts and NFR Design rules. Resilience/fallback and model-choice decisions are already fixed by explicit answers (no retry/model switch; qwen3:8b only). Scalability/availability patterns are N/A for the local single-user, no-cloud architecture. The remaining design decision is behavior when an end-to-end response budget expires with a call still in flight. The dedicated question file asks the team to choose cancel/stop-waiting at the deadline or permit an overrun. Stage awaits the answer, design artifacts, and explicit approval. No tests run.
+
+---
+## Unit 3 NFR Design Clarification and Draft Artifacts
+**Timestamp**: 2026-12-11T21:43:40Z
+**User Input**: "Alright, here's the answer for that question:
+
+
+
+1. A. To maintain the 180-second budget, we should stop after that allotted time."
+**AI Response**: "Recorded option A: at the applicable end-to-end deadline, stop waiting for the in-flight operation, start no further calls, retain completed supported results, and disclose incomplete work. Prepared the Unit 3 NFR Design artifacts and updated the plan/state to await explicit approval."
+**Context**: Updated the answer in `agent-orchestration-and-fixed-tools-nfr-design-questions.md`; created `nfr-design-patterns.md` and `logical-components.md` covering the 30-second quick lookup and quiz-generation budgets, 180-second full-plan budget, reviewer sub-deadline, fixed tool dispatch, local `qwen3:8b` only/no automatic retries, evidence handling, privacy, failure behavior, and logical component boundaries. At expiry the client requests cancellation/close when supported but does not claim the underlying model was forcibly terminated when unsupported. Security Baseline (limited) and partial PBT applicability are documented; Resiliency Baseline is N/A because disabled. Explicit NFR Design approval remains pending. No tests run.
+
+---
+## Unit 3 NFR Design Approval and Code Generation Planning
+**Timestamp**: 2026-12-11T21:46:08Z
+**User Input**: "Alright, then you have explicit approval for this step. You may continue."
+**AI Response**: "Recorded explicit approval of Unit 3 NFR Design and began Code Generation planning. Prepared a detailed, path-specific generation plan covering Unit 3 contracts, local Ollama orchestration, fixed tools, quiz generation, advisory plan review, deterministic tests, scenario evaluation, and implementation summary."
+**Context**: Marked Unit 3 NFR Design approved in its plan and `aidlc-state.md`. Created `agent-orchestration-and-fixed-tools-code-generation-plan.md`. The plan targets `src/aidvisor/agent/`, `tests/unit3/`, and the Unit 3 Markdown code summary; it reuses the existing `httpx`, Pydantic, pytest, and Hypothesis dependencies and explicitly excludes Unit 4 UI/session implementation, new dependencies, hosted models, persistent student data, automatic retries/fallback, arbitrary network access, and Unit 1/2 logic duplication. Content is a numbered, executable Markdown checklist; no code or tests were generated or run. Logged the approval prompt for review of the full Code Generation plan; this next approval remains pending.
+
+---
+## Unit 3 Code Generation Plan Approval Prompt
+**Timestamp**: 2026-12-11T21:47:26Z
+**User Input**: "Alright, then you have explicit approval for this step. You may continue."
+**AI Response**: "The Unit 3 NFR Design approval has been recorded. The complete Code Generation plan is prepared and presented for approval; generation will not begin until the team approves it."
+**Context**: Approval prompt logged before presentation as required by the Code Generation workflow. Prompt: "Unit 3 Code Generation planning is complete. Please review `aidlc-docs/construction/plans/agent-orchestration-and-fixed-tools-code-generation-plan.md`, including its scope, paths, story coverage, test-generation steps, and boundaries. Do you approve this complete plan so Code Generation may begin?" Plan review is pending. `git diff --check` passed; no code or tests were generated or run.
+
+---
+
+## Unit 4 Story Coverage Clarification
+**Timestamp**: 2026-12-11T21:50:46Z
+**User Input**: "Quick clarification question -- don't update any documents besides audit.md:
+
+What stories are left uncovered for Unit 4?"
+**AI Response**: "The approved story map assigns Unit 4 a role in all 16 stories; no story is unmapped to Unit 4. Unit 4's explicit work is the UI/session and presentation portion, with J1-S1 and J1-S6 called out for session capture/privacy and J1-S2 for placement quiz display/answer state. Unit 4 also renders grounded results, citations, deterministic and advisory findings, uncertainty, and handoffs across the remaining stories."
+**Context**: Reviewed `unit-of-work-story-map.md` and `unit-of-work.md` plus the generated Unit 1–3 plans. The story map says all conversational/student-facing stories flow through Unit 4 and the coverage check lists all 16 mapped stories. Unit 3 code-generation planning lists only Unit 3's primary support stories, which does not remove Unit 4's integration/presentation responsibility. No documents other than this audit entry were updated.
+
+---
+## Unit 3 Code Generation Plan Story Coverage Correction
+**Timestamp**: 2026-12-11T21:54:20Z
+**User Input**: "Can you add something in the code generation plan that accounts for this story, or remove that story from having Unit 3 as a primary unit?"
+**AI Response**: "Kept Unit 3 assigned to J1-S6 and updated its Code Generation plan to explicitly cover Unit 3's privacy contribution: local-only Ollama handling, minimal Unit 1 lookup inputs, and no student-content persistence or logging. Unit 4 remains responsible for session storage and UI privacy behavior."
+**Context**: Added J1-S6 to the Unit 3 story list in `agent-orchestration-and-fixed-tools-code-generation-plan.md`; annotated the Ollama client and orchestrator steps; expanded privacy test coverage and summary traceability. This preserves the story map's allocation of privacy enforcement across Units 1 and 3 with Unit 4 delivering the session/UI behavior. No other planning artifacts changed. Validation via `git diff --check`; no tests run.
+
+---
+## Unit 1–3 Story Map and Code Generation Plan Verification
+**Timestamp**: 2026-12-11T21:56:49Z
+**User Input**: "Ok, verify that the unit-of-work-story-map.md file has no stories that are assigned Units 1, 2, or 3, and are missing from those units code generation plans."
+**AI Response**: "Compared the story map against the Unit 1–3 code-generation plans. Unit 1 and Unit 2 plans include all stories assigned to those units. Unit 3's plan omitted six assigned stories: J1-S3, J1-S4, J2-S1, J2-S2, J2-S3, and J3-S1. Added those contributions and a complete Unit 3 traceability table, so all mapped Unit 1–3 assignments are now represented in their respective plans."
+**Context**: The story map assigns Unit 3 to all 16 stories as part of the conversational/orchestration chain; its prior plan listed 10. Unit 1's plan covers J1-S3, J1-S4, J1-S6, J2-S1/S2/S3/S5/S6, J3-S1. Unit 2's plan covers J1-S2/S3/S4/S5, J2-S1 through J2-S6, J3-S1. Updated only the Unit 3 Code Generation plan and this audit entry. `git diff --check` used for content validation; no tests run. Code Generation plan approval remains pending.
+
+---
+
+---
+
+## Unit 3 Code Generation Plan Approval
+**Timestamp**: 2026-12-11T22:03:28Z
+**User Input**: "Ok, you have explicit approval of the code generation plan. You may proceed."
+**AI Response**: "Recorded approval and generated the Unit 3 orchestration, local Ollama boundary, fixed tool registry, evidence-grounded quiz generation, advisory reviewer, focused tests, scenario inventory, and implementation summary."
+**Context**: Marked the complete Unit 3 code-generation plan approved and executed its numbered steps. Existing Unit 1/2 models and interfaces were inspected; the current repository lacks a Unit 1 retrieval facade, so Unit 3 exposes injected fixed in-process bindings and accepts course evidence from its caller. No new dependencies, hosted model calls, persistence, or content logging were introduced. Focused tests were generated but not run; explicit approval of the generated code remains pending. Build and Test remains after all four units.
+
+---
+
+## Unit 3 Code Generation Artifacts Prepared
+**Timestamp**: 2026-12-11T22:03:28Z
+**User Input**: "Ok, you have explicit approval of the code generation plan. You may proceed."
+**AI Response**: "Implemented Unit 3 files and marked approved plan steps complete; documented extension compliance and remaining composition-root integration dependency."
+**Context**: Added `src/aidvisor/agent/` contracts, localhost-only Ollama client (`qwen3:8b`), typed fixed registry, deadline-aware orchestration, quiz generation, advisory plan review, and exports. Added focused tests and a 19-case local-model scenario inventory under `tests/unit3/`. Added `code-generation-summary.md`; updated the generation plan and `aidlc-state.md`. Security Baseline: SECURITY-01/02/04/06/08/12/14 N/A; SECURITY-03/05/07/09/10/11/13/15 compliant. Resiliency Baseline N/A (disabled). Partial PBT: PBT-02 N/A; PBT-03/07/08/09 compliant as applicable. No tests run. Code review approval remains pending.
+
+---
+
+## Unit 3 Test File Explanation
+**Timestamp**: 2026-12-11T22:08:00Z
+**User Input**: "What's going on in the test_tool_registry.py file? Don't update anything except audit.md"
+**AI Response**: "Explained that the file has one example-based validation/dispatch test and one Hypothesis property test that generates unknown names and checks none reach the registered function. Clarified that `derandomize=True` makes the generated examples repeatable, and the file defines tests but has not been run."
+**Context**: Read `tests/unit3/test_tool_registry.py`; no file other than this append to `aidlc-docs/audit.md` was changed.
+
+---
+
+## Unit 3 Registry Property Test Review
+**Timestamp**: 2026-12-11T22:13:45Z
+**User Input**: "We think there's an issue with the second test there -- contracts.py already tests for a pattern. How would you go about adjusting this?"
+**AI Response**: "Explained that the request-model pattern and registry allowlist check different conditions. Recommended generating only names valid under the request contract, excluding the registered name, so the property tests registry rejection of valid-but-unregistered names."
+**Context**: No files changed in response to this question. The follow-up chat identified that invalid names should be covered separately at the request-contract boundary.
+
+---
+
+## Numeric-Only Tool Name Test Gap
+**Timestamp**: 2026-12-11T22:13:45Z
+**User Input**: "Ah, but then something that's just a number would fail, right? But your test doesn't catch that error."
+**AI Response**: "Confirmed a numeric-only name could be generated by the earlier strategy and fail `ToolCallRequest` validation before reaching the registry. Recommended a separate example asserting that `\"7\"` fails contract validation, while the property test generates valid unregistered names."
+**Context**: This clarified that the property strategy must respect the contract's leading-letter pattern, with malformed-name behavior covered independently.
+
+---
+
+## Registry Test Adjustment
+**Timestamp**: 2026-12-11T22:13:45Z
+**User Input**: "Ok, go ahead and adjust it. Remember to add this (and the previous missing chats) to audit.md."
+**AI Response**: "Updated `test_tool_registry.py` to add an explicit numeric-only-name validation test and constrain the Hypothesis property to valid but unregistered tool names. Appended the previous missing discussion and this request to `audit.md`."
+**Context**: Only `tests/unit3/test_tool_registry.py` and `aidlc-docs/audit.md` were changed for this request. The tests were not run.
+
+---
+
+## Unit 1 and Unit 3 Responsibility Clarification
+**Timestamp**: 2026-12-11T22:19:48Z
+**User Input**: "What's the Unit 1 retrieval facade you mention?"
+**AI Response**: "Explained that Unit 1 already has source adapters, typed queries/results, and catalog repository, while 'facade' referred to a single combined in-process service. Clarified that Unit 3 can provide the task-specific tool bindings over those existing capabilities."
+**Context**: This exchange established that the prior 'missing facade' wording described an optional combined wrapper, not missing Unit 1 functionality.
+
+---
+
+## Unit 1 Completion and Unit 3 Tool Composition Wording
+**Timestamp**: 2026-12-11T22:19:48Z
+**User Input**: "Can you adjust the wording in the documents to clarify that Unit 1 is complete, it's up to Unit 3 to give the proper tools to the agent so that they can complete whatever task is required. Is this logic consistent?"
+**AI Response**: "Confirmed the boundary is consistent: Unit 1 provides completed typed source capabilities, while Unit 3 composes the task-appropriate Unit 1/2 functions into fixed tools and supplies task evidence to the agent. Updated planning, design, implementation summary, and state wording accordingly."
+**Context**: Replaced wording that framed the absence of a combined Unit 1 retrieval facade as an incomplete Unit 1 responsibility. Clarified that Unit 3 owns fixed tool registration/composition and evidence flow, while Unit 1 remains complete and owns source adapters/data behavior. Concrete Unit 3 capability registration remains integration work. Updated `agent-orchestration-and-fixed-tools-code-generation-plan.md`, Unit 3 `business-rules.md`, `domain-entities.md`, `logical-components.md`, `code-generation-summary.md`, `unit-of-work-dependency.md`, `services.md`, `aidlc-state.md`, and this audit entry. No application code changed.
+
+---
+
+## Unit 3 Code Generation Approval
+**Timestamp**: 2026-12-11T22:22:15Z
+**User Input**: "Alright, this is explicit approval of this generated code."
+**AI Response**: "Recorded explicit approval of the generated Unit 3 code, marked Code Generation complete for Unit 3, and set Unit 4 Functional Design as the next per-unit stage."
+**Context**: Updated the Unit 3 Code Generation plan and `aidlc-state.md`. The code stage is complete; generated tests remain unrun. Unit 1 is complete and Unit 3 owns composing its task-appropriate fixed tools. Build and Test remains after all four units are complete.

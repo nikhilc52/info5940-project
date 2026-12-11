@@ -6,23 +6,24 @@
 |---|---|---|---|
 | Unit 1: Shared Contracts and Public Data Foundations | Pydantic, fixed approved source configuration, Cornell/CU Reviews/catalog public sources | Typed models, validated course and review records, structured curated requirements, provenance, source issues, coverage reports | Direct Python interfaces; read-only HTTPS at adapters only |
 | Unit 2: Deterministic Planning and Review Analysis | Unit 1 contracts, roster/review records, curated requirement repository | Requirement mappings, plan validation findings, assembled/refined plans, derived sentiment results | Direct typed Python calls |
-| Unit 3: Agent Orchestration and Fixed Tools | Units 1 and 2 contracts and services; local Ollama client | Validated fixed tool calls, conversation responses with citations and uncertainty, separate advisory plan evidence review | Direct typed Python calls; Ollama on localhost |
+| Unit 3: Agent Orchestration and Fixed Tools | Unit 1 course-sequence evidence and contracts; Unit 2 placement evaluator and planning services; local Ollama client | Evidence-grounded placement quiz and key/rubric, validated fixed tool calls, conversation responses with citations and uncertainty, separate advisory plan evidence review | Direct typed Python calls; Ollama on localhost |
 | Unit 4: Streamlit Experience and Session Integration | Unit 3 agent interface and shared response/session models from Unit 1 | Student chat workflow, active session state, rendered results and handoffs | Direct typed Python calls within one application process |
 
 ## Capability-Level Dependencies
 
 - Unit 1 establishes types and public data contracts before consumers implement against them.
+- Unit 1 is complete: its source adapters, typed query/result contracts, validated records, and curated repository are the available capabilities. Unit 3 owns selecting and registering the task-appropriate Unit 1/2 functions as fixed tools for the agent; a single cross-capability retrieval facade is not a Unit 1 deliverable.
 - Unit 2 consumes validated source data and catalog records. Its mapping, validation, and sentiment results are deterministic or locally derived and preserve source evidence.
-- Unit 3 invokes approved services through fixed tools; it does not bypass adapters or replace deterministic findings.
+- Unit 3 invokes approved services through fixed tools; it does not bypass adapters or replace deterministic findings. For placement, it uses supplied Unit 1 course-sequence evidence to generate and validate a bounded quiz/key/rubric locally, then sends completed answers and the packet to Unit 2 for deterministic evaluation.
 - For proposed plans, Unit 3 invokes its dedicated Plan Evidence Review Agent through local Ollama using only the plan, Unit 2 deterministic findings, and relevant Unit 1 roster/catalog evidence. Advisory concerns are returned separately; deterministic results remain authoritative for machine-checkable rules.
-- Unit 4 calls Unit 3 and renders returned evidence. It owns the only active student session state and does not send that state to public endpoints.
+- Unit 4 calls Unit 3 and renders returned evidence. For placement quizzes, it renders Unit 3-generated questions/choices and holds the quiz packet and answers (not shown to the student) in active session memory; Unit 3 owns quiz generation and orchestration, Unit 2 owns scoring, and Unit 4 owns rendering/session state. Unit 4 does not send that state to public endpoints.
 - Unit 4 presents deterministic validation and advisory review findings separately and clearly labels unavailable or inconclusive advisory review.
 
 ## Integration Sequence
 
 1. **Unit 1 contracts and source access:** Freeze shared model shapes and provenance conventions, then implement source adapters and structured catalog repository against them.
 2. **Unit 2 domain capabilities:** Integrate mapping, validation, planning orchestration, and sentiment with Unit 1 result types; exercise each capability against representative dependent story needs.
-3. **Unit 3 agent and tools:** Register fixed tool schemas against the shared types and route calls to Units 1 and 2; verify evidence and uncertainty survive the response path.
+3. **Unit 3 agent and tools:** Register fixed tool schemas against the shared types and route calls to Units 1 and 2; generate course-sequence-grounded placement quiz/key/rubric packets locally, orchestrate multi-turn delivery, and route completed answers to Unit 2; verify evidence and uncertainty survive the response path.
 4. **Unit 4 UI and session:** Connect the UI to the agent and render complete outputs; verify session-only handling and visible citations, limitations, and handoffs.
 5. **Cross-unit story integration:** Walk each approved story through the relevant capability chain before treating the corresponding unit sequence as complete. Keep the team moving as one; this sequence does not assign parallel owners.
 

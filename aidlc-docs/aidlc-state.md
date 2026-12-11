@@ -4,7 +4,7 @@
 
 - Project: info5940-project
 - Project type: Greenfield
-- Current stage: CONSTRUCTION — between Unit 2 Code Generation and Unit 3 Functional Design (Unit 3 not started)
+- Current stage: CONSTRUCTION — Unit 3 Code Generation complete; Unit 4 Functional Design is next
 - Scope: Develop a locally run Course AIdvisor as defined in the approved requirements and execution plan.
 - Rule details resolved to: aidlc-rules/aws-aidlc-rule-details/ (standard paths absent).
 
@@ -39,7 +39,13 @@
 - [x] Unit 2 Functional Design revision: deterministic/advisory boundary, result contracts, and review rules explicitly approved by the user on 2026-12-11.
 - [x] NFR Design — Unit 2: five clarification answers incorporated; artifacts explicitly approved by the user on 2026-12-11.
 - [x] Code Generation Planning — Unit 2: detailed plan explicitly approved by the user on 2026-12-11.
-- [x] Code Generation — Unit 2: all 12 approved generation steps completed and the generated code explicitly approved by the user on 2026-12-11. Tests were not run. Unit 3, Unit 4, Build and Test, and Operations have not started.
+- [x] Code Generation — Unit 2: all 12 approved generation steps completed and the generated code explicitly approved by the user on 2026-12-11. Tests were not run.
+- [x] Functional Design — Unit 3: design artifacts, including evidence-grounded placement quiz generation, explicitly approved by the team on 2026-12-11.
+- [x] NFR Requirements — Unit 3: all three clarifications answered; NFR and tech-stack artifacts explicitly approved by the team on 2026-12-11.
+- [x] NFR Design — Unit 3: deadline clarification answered; design artifacts explicitly approved by the team on 2026-12-11.
+- [x] Code Generation Planning — Unit 3: detailed plan explicitly approved by the user on 2026-12-11.
+- [x] Code Generation — Unit 3: implementation and focused tests generated; generated code explicitly approved by the user on 2026-12-11. Tests were not run.
+- [ ] Functional Design — Unit 4: next per-unit stage; planning has not started.
 
 ## Document Setup Plan
 
@@ -70,10 +76,14 @@
 
 ## Next Step
 
-Requirements, workflow planning, user stories, application design, and units generation were explicitly approved on 2026-11-21. Unit 1 Functional Design, NFR Requirements, NFR Design, and Code Generation were approved on 2026-12-10. Unit 2 Functional Design was approved on 2026-12-11 after adding placement answer evaluation for J1-S2. The team requested a backup local model review of proposed plans. The requirements/story and Unit 2 Functional Design revisions separating machine-checkable deterministic findings from evidence-bounded advisory findings were explicitly approved on 2026-12-11. Unit 2 NFR answer B sets placement answer evaluation under 5 seconds after answers/evidence are available, excluding quiz delivery, the separate Unit 3 plan-review call, and Unit 4 rendering. NFR Requirements were explicitly approved on 2026-12-11. Unit 2 NFR Design was explicitly approved on 2026-12-11. The Unit 2 Code Generation plan was explicitly approved on 2026-12-11. The proposed requirements/story and Unit 2 Functional Design revisions concerning advisory plan review were explicitly approved on 2026-12-11. Unit 2 Code Generation was explicitly approved on 2026-12-11. The next stage is Unit 3 Functional Design; it has not started at the user's request. Build and Test waits until all four units are complete.
+Requirements, workflow planning, user stories, application design, and units generation were explicitly approved on 2026-11-21. Unit 1 Functional Design, NFR Requirements, NFR Design, and Code Generation were approved on 2026-12-10. Unit 2 Functional Design was approved on 2026-12-11 after adding placement answer evaluation for J1-S2. The team requested a backup local model review of proposed plans. The requirements/story and Unit 2 Functional Design revisions separating machine-checkable deterministic findings from evidence-bounded advisory findings were explicitly approved on 2026-12-11. Unit 2 NFR answer B sets placement answer evaluation under 5 seconds after answers/evidence are available, excluding quiz delivery, the separate Unit 3 plan-review call, and Unit 4 rendering. NFR Requirements were explicitly approved on 2026-12-11. Unit 2 NFR Design was explicitly approved on 2026-12-11. The Unit 2 Code Generation plan was explicitly approved on 2026-12-11. The proposed requirements/story and Unit 2 Functional Design revisions concerning advisory plan review were explicitly approved on 2026-12-11. Unit 2 Code Generation was explicitly approved on 2026-12-11. Unit 3 Functional Design artifacts were revised to explicitly assign evidence-grounded placement quiz/key/rubric generation to Unit 3; Unit 2 evaluates answers and Unit 4 owns question display and quiz/answer session state. The team explicitly approved the design on 2026-12-11. All three Unit 3 NFR questions were answered and NFR/tech-stack artifacts explicitly approved on 2026-12-11. The team answered the NFR Design deadline question by selecting stop-waiting at the applicable deadline, preserving completed results, and disclosing incomplete work; Unit 3 NFR Design was explicitly approved on 2026-12-11. Unit 3 Code Generation plan is approved and the generated implementation awaits explicit code review approval. Build and Test waits until all four units are complete.
 
 ## Workflow Planning Summary
 
 - **Stages recommended to execute**: User Stories, Workflow Planning, Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, Code Generation, Build and Test.
 - **Stages assessed to skip**: Reverse Engineering (greenfield, already assessed), Infrastructure Design (local prototype), Operations (placeholder).
-- **Current gate**: Unit 2 Code Generation is complete and approved. Unit 3 Functional Design is next and has not started.
+- **Current gate**: Unit 3 Functional Design, NFR Requirements, NFR Design, Code Generation plan, and generated code are explicitly approved. Unit 3 tests were not run. Unit 1 is complete; Unit 3's task-specific registration and composition of Unit 1/2 tools remains integration work for full story completion. Unit 4 Functional Design is next; Build and Test remains after all units are complete.
+
+## Current Unit 3 Gate
+
+The Unit 3 Code Generation plan and generated code were explicitly approved on 2026-12-11. Focused tests were created but not run. Unit 1 is complete and its typed capabilities are available; Unit 3 owns composing and registering the task-appropriate Unit 1/2 functions as fixed tools for the agent, including assembling the evidence needed for each task. Unit 4 Functional Design is the next per-unit stage. Build and Test remains scheduled after all four units are complete.

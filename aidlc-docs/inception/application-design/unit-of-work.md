@@ -24,7 +24,7 @@ All runtime modules remain inside one Streamlit application process, with local 
 
 ## Unit 2: Deterministic Planning and Review Analysis
 
-**Capability:** Placement answer assessment, requirement mapping, plan validation, plan assembly/refinement, and local review sentiment scoring.
+**Capability:** Deterministic placement answer assessment, requirement mapping, plan validation, plan assembly/refinement, and local review sentiment scoring.
 
 **Responsibilities:**
 
@@ -33,28 +33,28 @@ All runtime modules remain inside one Streamlit application process, with local 
 - Assemble and refine plans within the approved four-semester MVP horizon and return typed findings to callers.
 - Produce deterministic validation findings for machine-checkable prerequisites, overlaps, and explicitly represented requirement rules; do not claim deterministic confirmation of prose-based semantic fit.
 - Compute a locally derived CU Reviews sentiment score with review count, citations, and an insufficient-data indicator; keep it distinct from source ratings.
-- Evaluate placement assessment answers against a documented rubric and relevant course-sequence evidence; return a suggested starting point, rationale, and uncertainty. Quiz interaction and session-local answer handling remain in Units 3 and 4.
+- Evaluate answers to the Unit 3-generated placement quiz against its supplied answer key/rubric and relevant course-sequence evidence; return a suggested starting point, rationale, and uncertainty. Unit 3 generates the evidence-grounded quiz and rubric and orchestrates the multi-turn interaction; Unit 4 renders questions and owns quiz/answer state in the active session.
 - Use source and catalog records through the shared typed interfaces from Unit 1.
 
 **Story coverage:** Implements core outcomes for J1-S2 through J1-S5, J2-S1 through J2-S6, and course review comparison in J1-S3 and J3-S1.
 
-**Boundary:** Deterministic domain results, placement answer evaluation, and derived review sentiment. No conversational policy selection, quiz UI/session ownership, arbitrary network access, or official academic decisions.
+**Boundary:** Deterministic domain results, placement answer evaluation, and derived review sentiment. No quiz generation or delivery, conversational policy selection, UI/session ownership, arbitrary network access, or official academic decisions.
 
 ## Unit 3: Agent Orchestration and Fixed Tools
 
-**Capability:** Local conversation service and validated capability selection.
+**Capability:** Local conversation service, evidence-grounded placement quiz generation, and validated capability selection.
 
 **Responsibilities:**
 
-- Manage multi-turn requests through local Ollama and expose a fixed registry of narrow tools.
+- Manage multi-turn requests through local Ollama and orchestrate placement quiz delivery/evaluation; expose a fixed registry of narrow tools.
 - Invoke a dedicated Plan Evidence Review Agent through local Ollama for proposed plans, with supplied roster/catalog evidence and deterministic findings; return only evidence-linked advisory concerns or uncertainty without overriding deterministic outcomes. This is a logical agent role in the existing process, not a separately deployed service.
-- Validate tool names and arguments with typed contracts, dispatch to the source/planning capabilities, and return cited structured evidence.
+- Generate 10–15 multiple-choice placement questions designed to take about 10 minutes for someone experienced with the subject, together with a matching key/rubric, using only supplied relevant course-sequence evidence; validate the generated packet against typed contracts before it is delivered. If evidence cannot ground a reliable quiz, disclose the limitation rather than inventing question content.
 - Preserve deterministic findings, source issues, and uncertainty when explaining results; do not invent facts or claim official advising authority.
-- Treat user messages and retrieved review text as untrusted input and keep endpoints outside model control.
+- Validate tool names and arguments with typed contracts, dispatch to source/planning capabilities, and return cited structured evidence. Treat user messages, retrieved review text, and model-generated quiz content as untrusted data; keep endpoints outside model control.
 
-**Story coverage:** Supports conversational intake, follow-up, explanation, refinement, and advising handoff across all three journeys, especially J1-S1, J1-S5, J2-S4, J2-S5, J2-S6, J3-S2, J3-S3, and J3-S4.
+**Story coverage:** Supports conversational intake, follow-up, explanation, refinement, and advising handoff across all three journeys, especially J1-S1, J1-S2, J1-S5, J2-S4, J2-S5, J2-S6, J3-S2, J3-S3, and J3-S4.
 
-**Boundary:** Calls local Ollama and in-process application interfaces only. It does not own session persistence, source adapters, deterministic planning rules, or UI rendering; its plan review is advisory and evidence-bounded.
+**Boundary:** Calls local Ollama and in-process application interfaces only. Unit 3 owns quiz question/key/rubric generation and conversational orchestration, but not quiz UI rendering or session persistence, source adapters, deterministic placement scoring or planning rules, or official academic decisions; its plan review remains advisory and evidence-bounded.
 
 ## Unit 4: Streamlit Experience and Session Integration
 
@@ -62,7 +62,7 @@ All runtime modules remain inside one Streamlit application process, with local 
 
 **Responsibilities:**
 
-- Collect messages and supported student context, hold profile/conversation/plan only in local active session memory, and clear it at session end/reset.
+- Collect messages and supported student context; render Unit 3-generated quiz questions and choices, capture answers, and hold the active quiz packet (including its non-displayed answer key and rubric), profile, conversation, and plan only in local session memory; clear state at session end/reset.
 - Connect UI to the agent through fixed typed interfaces.
 - Render deterministic validation results separately from evidence-linked advisory reviewer findings, including unavailable or inconclusive review status.
 - Render course and requirement citations, sentiment labels, plan findings, uncertainty, missing data, and advising handoffs clearly.
@@ -70,8 +70,18 @@ All runtime modules remain inside one Streamlit application process, with local 
 
 **Story coverage:** Delivers the student outcomes and privacy behavior in every story, including explicit session privacy in J1-S1 and J1-S6 and user-facing handoffs in J2-S5, J2-S6, and J3-S3.
 
-**Boundary:** UI and active session state only. No external source access, direct model tool selection, or authoritative planning logic.
+**Boundary:** UI presentation and active session state only. It renders quiz content generated by Unit 3 and captures answers but does not generate quiz questions/rubrics, score answers, access external sources, select model tools, or own authoritative planning logic.
 
+## Placement Quiz Ownership and Flow
+
+| Step | Owner | Responsibility and boundary |
+|---|---|---|
+| Generate | Unit 3 | Retrieve relevant public course-sequence evidence through Unit 1; use local Ollama to create 10–15 multiple-choice questions and the matching hidden answer key/score-band rubric; attach evidence citations and validate the typed packet. Do not invent a quiz when the supplied evidence is insufficient. |
+| Deliver and hold state | Unit 4 | Render questions and choices, capture answers, and hold the quiz packet (including hidden key/rubric) and answers in active session memory only. Do not generate questions or score answers. |
+| Evaluate | Unit 2 | Receive the completed quiz packet, answers, and cited sequence evidence; deterministically apply the supplied key/rubric and return a suggested starting course, rationale, citations, or unresolved/uncertain outcome. Do not generate or deliver the quiz. |
+| Explain | Unit 3 | Explain the Unit 2 result and its limits conversationally; never present it as official placement, prerequisite clearance, or enrollment permission. |
+
+Flow: **Unit 1 sequence evidence → Unit 3 quiz/key/rubric generation → Unit 4 question display and answer capture → Unit 3 submits packet/answers/evidence → Unit 2 deterministic scoring → Unit 3 explanation.** Student quiz content remains local and transient; public source adapters receive only the minimum public lookup parameters.
 ## Sequencing and Completion Rule
 
 Complete Unit 1 contracts and source data capabilities across all dependent stories first. Then complete Unit 2 deterministic planning and review analysis across every dependent story. Next complete Unit 3 orchestration across those same supported capabilities. Complete Unit 4 UI integration so the full story outcomes are presented end-to-end. At each step, integrate via the fixed typed Python interfaces and preserve complete story coverage; the sequence is not a team ownership or parallelization plan.

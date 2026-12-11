@@ -30,7 +30,7 @@ As a student with uncertain preparation, I want a short placement quiz so that m
 
 **Acceptance criteria:**
 
-- **Given** prior knowledge is unclear for a course sequence, **when** the assistant proposes placement support, **then** it offers a 10–15 question multiple-choice quiz designed to take about 10 minutes for someone experienced with the subject.
+- **Given** prior knowledge is unclear for a course sequence and the student accepts placement support, **when** the assistant starts the quiz, **then** Unit 3 generates a 10–15 question multiple-choice quiz and matching key/rubric grounded in relevant course-sequence evidence, designed to take about 10 minutes for someone experienced with the subject; if the available evidence cannot support grounded questions, the assistant explains the limitation instead of inventing quiz content. Unit 4 displays questions without revealing the key/rubric.
 - **Given** the student completes the quiz, **when** the assistant recommends a starting point, **then** it explains how the result informed that recommendation and cites any course facts used.
 - **Given** the student declines or cannot complete the quiz, **when** placement remains uncertain, **then** the assistant asks for relevant background or labels the suggested placement as uncertain rather than presenting it as verified.
 

@@ -31,7 +31,7 @@ Contains the relevant course-sequence context, available sequence evidence, and 
 
 ### `PlacementQuiz`
 
-An in-memory assessment instance with a bounded sequence of 10–15 multiple-choice questions, bounded answer options, an assessment key/rubric, the relevant course-sequence evidence references, completion state, and a session-local identifier. Question and rubric content must be grounded in the identified sequence; the entity is not persisted or logged.
+A Unit 3-generated in-memory assessment instance with 10–15 multiple-choice questions, bounded answer options, a matching answer key/score-band rubric, relevant course-sequence evidence references, completion state, and a session-local identifier. Unit 3 generates it from supplied sequence evidence; Unit 4 holds it in active session state and displays questions/choices without revealing the key/rubric; Unit 2 consumes it for deterministic answer scoring. The entity is not persisted or logged.
 
 ## Result Concepts
 

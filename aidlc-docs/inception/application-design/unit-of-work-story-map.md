@@ -9,7 +9,7 @@ Every story is supported by the full dependency chain for the capabilities it us
 | Story | Outcome | Primary units | Coverage note |
 |---|---|---|---|
 | J1-S1 | Capture academic context and supported preferences | Units 3, 4 | Agent asks focused follow-ups; UI holds active session state. |
-| J1-S2 | Provide placement quiz support and explain uncertainty | Units 2, 3, 4 | Planning capability supports placement evidence; agent and UI conduct the interaction and explain limits. |
+| J1-S2 | Provide placement quiz support and explain uncertainty | Units 2, 3, 4 | Unit 3 generates an evidence-grounded 10–15 question quiz with a matching key/rubric and orchestrates delivery/evaluation; Unit 2 grades answers deterministically; Unit 4 renders questions and holds quiz/answer state in the active session. |
 | J1-S3 | Discover courses and compare sourced course/review information | Units 1, 2, 3, 4 | Roster and review adapters supply evidence; sentiment analysis is local and labeled as derived. |
 | J1-S4 | Show cited course and requirement coverage in a four-semester plan | Units 1, 2, 3, 4 | Catalog records, deterministic mapping/validation, separate local evidence review, explanation, and presentation are all needed. |
 | J1-S5 | Refine and recheck a plan | Units 2, 3, 4 | Domain planning rechecks deterministic rules; the agent reruns the advisory evidence review; UI maintains the active plan and shows both results separately. |

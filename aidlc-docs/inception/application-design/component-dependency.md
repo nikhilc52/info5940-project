@@ -14,7 +14,8 @@
 | Curated repository | Validated public records | Requirement mapping and orchestrator (read-only) |
 | Requirement mapping | Curated repository; course records; typed models | Orchestrator and fixed tools |
 | Plan validation | Proposed plan; course records; curated requirements | Orchestrator and fixed tools |
-| Placement assessment | Placement context and student quiz answers; typed models; relevant course-sequence evidence | Agent service with suggested starting point, rationale, and uncertainty |
+| Placement quiz generation (Unit 3 agent) | Unit 1 course-sequence records and citations; local Ollama; bounded quiz/rubric contracts | Unit 4 UI for question display and Unit 2 evaluator through the agent |
+| Placement assessment (Unit 2) | Unit 3-generated quiz/key/rubric; student answers; cited course-sequence evidence | Agent service with suggested starting point, rationale, and uncertainty |
 | Shared domain models | Pydantic | All application components |
 
 ## Communication Pattern
@@ -22,7 +23,7 @@
 - Direct Python calls with typed request/response models and explicit dependency injection.
 - No message broker, separately deployed service tier, or inter-service network APIs.
 - Streamlit session state is the only holder of active student profile and plan state; service calls receive snapshots and do not retain them.
-- For placement assessment, Streamlit presents quiz questions and holds answers in active session memory; the agent routes completed answers through the typed placement interface, and the assessment result returns with rationale and uncertainty. Quiz data is not persisted or sent to external data services.
+- For placement, Unit 3 retrieves relevant sequence evidence, generates and validates the quiz/key/rubric locally, and orchestrates delivery. Streamlit presents questions and holds the quiz packet and answers in active session memory; the agent routes completed answers through the typed Unit 2 evaluator, which returns the suggested starting point and uncertainty. Quiz data is not persisted or sent to external data services.
 - External adapters perform read-only HTTPS calls to fixed approved hosts. Ollama calls stay on localhost.
 
 ## Data Flow
@@ -53,7 +54,7 @@ flowchart TD
     UI --> Student
 ```
 
-Text alternative: Student messages enter Streamlit and are passed with an in-memory snapshot to the agent. The agent uses local Ollama and a fixed tool registry. Planning tools call the orchestrator, which obtains roster and review data through dedicated adapters, scores review sentiment locally, and reads curated structured catalog requirements. Separate mapping and validation services return typed, cited findings. For placement, Streamlit presents the multiple-choice quiz and keeps answers in active session memory; the agent routes answers to the placement assessment service, which returns a suggested starting course, rationale, and uncertainty. A catalog ingestion flow scrapes the catalog's undergraduate program index and requirement pages, structures the requirement text, validates coverage and legacy remarks, and requests a straightforward human review for each re-scrape before updating the public curated snapshot. The final cited and uncertainty-aware response returns to Streamlit. Student profile, plan, and quiz answers do not enter ingestion or persistent catalog data.
+Text alternative: Student messages enter Streamlit and are passed with an in-memory snapshot to the agent. For placement, Unit 3 uses local Ollama and cited Unit 1 course-sequence records to generate and validate a bounded quiz, answer key, and rubric. Streamlit renders questions and captures answers in active session memory without showing the key/rubric; Unit 2 scores completed answers deterministically and returns a suggested starting course, rationale, and uncertainty. For other planning, the agent calls the fixed registry and orchestrator, which obtains roster and review data through dedicated adapters, scores review sentiment locally, and reads curated structured catalog requirements. Separate mapping and validation services return typed, cited findings. Catalog ingestion scrapes the undergraduate program index and requirement pages, structures requirement text, validates coverage and legacy remarks, and requests human review before updating the public curated snapshot. The final cited, uncertainty-aware response returns to Streamlit. Student profile, plan, and quiz answers do not enter ingestion or persistent catalog data.
 
 ## Trust and Data Boundaries
 

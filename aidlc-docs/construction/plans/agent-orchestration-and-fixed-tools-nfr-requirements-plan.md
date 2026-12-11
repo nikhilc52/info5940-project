@@ -1,0 +1,28 @@
+# NFR Requirements Plan: Agent Orchestration and Fixed Tools
+
+## Plan Status
+
+The NFR requirements and tech-stack decisions were explicitly approved by the team on 2026-12-11. The existing Python/Ollama stack and project-wide targets are the baseline; no new service or dependency is proposed.
+
+## Unit Context
+
+- **Unit:** Unit 3 — Agent Orchestration and Fixed Tools.
+- **Scope:** Local Ollama conversation orchestration, fixed tool dispatch, evidence-grounded placement quiz/key/rubric generation, and the dedicated advisory Plan Evidence Review Agent.
+- **Dependencies:** Unit 1 source records/interfaces; Unit 2 typed planning and placement evaluation contracts; Unit 4 conversation/session interface; local Ollama.
+- **Approved cross-unit targets:** Simple lookups under 30 seconds and complete multi-semester plans under 180 seconds on a typical team laptop; one local plan-review call with a maximum 30-second timeout inside the overall plan budget; 100% citations for factual course/requirement/rating claims; at least 95% appropriate tool selection; at least 15 local-model evaluation scenarios; privacy, no hosted model, no student-content logging/persistence; deterministic code coverage targets.
+
+## Execution Steps
+
+- [x] Read the approved Unit 3 Functional Design, project NFRs, Technical Environment, and applicable Security/PBT extension rules.
+- [x] Assess Unit 3 performance, grounding/evaluation, resource bounds, privacy/security, local model availability/failure, maintainability, and test isolation against existing project targets.
+- [x] Create targeted NFR clarification questions for quiz-generation latency, local-model fallback, and agent-turn time budgeting with no numeric tool-call cap.
+- [x] Analyze answers for consistency with the approved local-only architecture, Unit 3 design, and existing project NFRs.
+- [x] Create Unit 3 `nfr-requirements.md` and `tech-stack-decisions.md`; reuse existing dependencies and services unless the team explicitly approves a change.
+- [x] Record extension compliance, traceability, and validation.
+- [x] Obtain explicit team review approval (team approved on 2026-12-11).
+
+## Extension Applicability
+
+- **Security Baseline (limited prototype scope):** Applies to fixed tools, local-only model/source boundaries, data minimization, untrusted text, failure disclosure, and safe logging.
+- **Resiliency Baseline:** N/A; disabled by the team's recorded decision.
+- **Property-Based Testing (partial):** PBT-09 is relevant to framework reuse; selected orchestration invariants may guide tests later. Model-generated quiz/reviewer quality is evaluated with scenarios, not treated as a deterministic property oracle.

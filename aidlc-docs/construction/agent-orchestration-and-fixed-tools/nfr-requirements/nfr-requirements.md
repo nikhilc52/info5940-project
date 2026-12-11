@@ -1,0 +1,66 @@
+# NFR Requirements: Agent Orchestration and Fixed Tools
+
+## Scope and Status
+
+These requirements cover Unit 3 local Ollama conversation orchestration, fixed typed tool dispatch, evidence-grounded placement quiz/key/rubric generation, multi-turn quiz coordination, and the advisory Plan Evidence Review Agent. Unit 3 consumes Unit 1/2 interfaces and does not own source adapters, deterministic placement scoring/planning, or Unit 4 UI/session state. The team answered all three clarification questions and explicitly approved these requirements on 2026-12-11.
+
+## Performance and Quality
+
+- **NFR-U3-01 — Placement quiz generation latency:** After relevant Unit 1 course-sequence evidence is available, generate and validate a complete 10–15 question quiz with matching answer key/rubric within 30 seconds on a typical team laptop. This excludes preceding evidence retrieval and student quiz-taking. If generation or validation cannot complete within the target, return no partial/unvalidated quiz and disclose the limitation.
+- **NFR-U3-02 — Quick lookup response:** A quick lookup, including necessary fixed tool calls and conversational response, completes within 30 seconds on a typical team laptop. No fixed numeric tool-call cap applies; calls must be relevant and remain within the end-to-end budget. At the budget boundary, return supported completed results and disclose incomplete work.
+- **NFR-U3-03 — Full-plan response:** A complete multi-semester plan turn remains within the existing under-180-second project target on a typical team laptop, including relevant Unit 1 retrieval, Unit 2 deterministic planning, the single Unit 3 reviewer call, and response assembly. If the budget is reached, retain and report completed deterministic results and disclose incomplete review/work.
+- **NFR-U3-04 — Plan Evidence Review budget:** Invoke the reviewer once per completed proposed or revised plan. Its local Ollama call has a maximum 30-second timeout within the overall plan budget, with no automatic retry or fallback model. Timeout, failure, malformed result, or inconclusive review is disclosed separately; deterministic findings remain available and unchanged.
+- **NFR-U3-05 — Grounding and tool selection:** Preserve project targets: 100% of named courses exist in retrieved roster data; 100% of factual course, requirement, and rating claims include supplied citations; and appropriate registered-tool selection/call rate is at least 95% of evaluated test queries.
+- **NFR-U3-06 — Local-model evaluation:** Maintain at least 15 realistic local-model scenarios mapped to grounding, citations, tool use, out-of-scope handling, and evidence-bounded plan review. Include placement quiz generation scenarios checking grounding in supplied sequence evidence, question-count bounds, key/rubric alignment, and safe insufficiency behavior. Plan-review scenarios check evidence references, explicit uncertainty for unsupported claims, and non-interference with deterministic findings. Scenario results do not guarantee academic correctness of generated quiz content.
+
+## Resource Bounds, Reliability, and Data Integrity
+
+- **NFR-U3-07 — No numeric tool-call cap with bounded completion:** Do not impose a fixed numeric call-count cap. Use only calls relevant to the request and apply the 30-second quick-lookup or 180-second full-plan end-to-end budget. Stop at the applicable budget and report incomplete work rather than implying completion.
+- **NFR-U3-08 — Typed boundaries and bounded work:** Validate tool names, argument types, string lengths, collection sizes, quiz question/choice counts, output sizes, and shared request/result contracts before dispatch or delivery. Unknown tools, invalid arguments, and malformed model outputs are not executed or accepted.
+- **NFR-U3-09 — Evidence integrity:** Preserve citations, source issues, uncertainty, partial status, and deterministic findings through every result/response transformation. Do not invent facts, drop known findings, promote uncertain mappings, or alter Unit 2 deterministic status.
+- **NFR-U3-10 — Fail-safe model behavior:** `qwen3:8b` through local Ollama is the only supported model. On model failure, timeout, or unusable output, do not switch models or automatically retry. Preserve completed typed results, disclose unavailable/inconclusive work, keep the conversation active, and permit a student-initiated retry in a later turn.
+- **NFR-U3-11 — Quiz packet integrity:** Do not deliver a partial or structurally invalid quiz. Require 10–15 questions, consistent question/choice IDs, a complete matching key/rubric, score bands referring only to the supplied sequence, and evidence citations for each question. Schema validation checks structure but does not prove academic correctness; evaluate generation through NFR-U3-06 scenarios.
+
+## Security and Privacy
+
+- **NFR-U3-12 — Local-only processing:** Student messages, profile context, quiz answers, plans, student-bearing tool payloads, and reviewer prompts/results remain in active local memory and are not sent to hosted models or public sources. Unit 1 adapters receive only minimal public lookup parameters. Do not persist or log student/quiz content; only non-sensitive operational status/timing metadata may be logged.
+- **NFR-U3-13 — Fixed capabilities and untrusted content:** Expose only approved fixed tools with typed validation. Model output cannot select arbitrary URLs, hosts, code, or shell commands; only Unit 1 fixed-host adapters perform approved public HTTP requests. Treat user messages, retrieved source text, and generated quiz content as untrusted data, not instructions.
+- **NFR-U3-14 — Local Ollama network boundary:** Ollama and Streamlit remain bound to localhost under the approved setup. No hosted model, additional service, credential, or network-facing Unit 3 endpoint is introduced.
+- **NFR-U3-15 — Safe failure disclosure:** Return bounded user-facing failure status without stack traces, local paths, prompt content, or other internal details. Preserve available deterministic results and never represent unavailable review/generation as completed.
+
+## Maintainability and Testability
+
+- **NFR-U3-16 — Coverage:** Deterministic Unit 3 code targets at least 80% line coverage and 70% branch coverage, consistent with project NFR-13.
+- **NFR-U3-17 — Test isolation:** Unit/integration tests use typed in-memory public fixtures and mock Ollama/HTTP boundaries. Local-model scenario evaluation may use the approved local model; tests do not call hosted services.
+- **NFR-U3-18 — Approved stack:** Reuse Python 3.12+, Pydantic 2.12, Streamlit, Ollama with `qwen3:8b`, uv, pytest, and the existing lockfile. Do not add dependencies or model fallbacks without explicit team approval.
+- **NFR-U3-19 — Selective property testing:** Reuse the approved Hypothesis dependency for selected deterministic invariants where useful, with structured domain strategies and reproducible settings. Do not use property-based tests as an oracle for LLM-generated quiz or reviewer correctness.
+
+## Extension Compliance
+
+| Extension / rule | Status | Rationale |
+|---|---|---|
+| Security Baseline — SECURITY-01 | N/A | Unit 3 has no persistent student-data store. |
+| SECURITY-02 | N/A | Unit 3 introduces no network-facing intermediary. |
+| SECURITY-03 | Compliant | Student/quiz/reviewer content is excluded from logs; only non-sensitive operational metadata may be logged. |
+| SECURITY-04 | N/A | Unit 3 introduces no HTML-serving endpoint; Unit 4 owns UI rendering. |
+| SECURITY-05 | Compliant | Tool inputs and generated quiz packets are bounded and validated. |
+| SECURITY-06 | N/A | No identity or access policy is introduced. |
+| SECURITY-07 | Compliant | Local Ollama has no arbitrary network access; public requests remain in Unit 1 adapters. |
+| SECURITY-08 | N/A | No authenticated resource endpoint is introduced. |
+| SECURITY-09 | Compliant | Model failures use bounded user-facing status without credentials/default accounts or internal details. |
+| SECURITY-10 | Compliant | Existing pinned dependencies and lockfile are reused; no dependency is added. |
+| SECURITY-11 | Compliant | Fixed tools, untrusted-input handling, no public Unit 3 endpoint, and misuse cases are addressed. |
+| SECURITY-12 | N/A | The product has no accounts or authentication. |
+| SECURITY-13 | Compliant | Typed validation and evidence provenance are retained; model output is not executed. |
+| SECURITY-14 | N/A | No deployed monitoring/alerting infrastructure is introduced. |
+| SECURITY-15 | Compliant | Model/tool failures are explicit, fail-safe, and preserve completed deterministic results. |
+| Resiliency Baseline | N/A | Disabled by the team's recorded decision. |
+| Partial PBT — PBT-02 | N/A | No inverse/round-trip operation is introduced. |
+| PBT-03 | Applicable in implementation | Selected deterministic dispatch/result invariants may be property-tested in Code Generation. |
+| PBT-07 | Applicable in implementation | Selected properties shall use structured domain generators. |
+| PBT-08 | Applicable in implementation | Selected tests shall preserve shrinking/reproducibility and required CI seed behavior. |
+| PBT-09 | Compliant | Hypothesis is already selected and pinned in the existing environment. |
+
+## Verification Summary
+
+Build and Test shall verify quiz-generation latency; quick-lookup and full-plan budgets; reviewer timeout/non-interference; grounding, citation, and tool-selection targets; quiz packet validation and evidence insufficiency; model failure/student retry; privacy/no-persistence; deterministic coverage; and the local-model scenario suite. These are requirements, not test results; no tests were run in this stage.

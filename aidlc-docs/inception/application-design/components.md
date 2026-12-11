@@ -9,7 +9,7 @@ The design describes local Python components and their interfaces. Services are 
 ### Streamlit Chat UI and Session State
 
 - Purpose: Provide the local chat experience and hold the active student's profile, conversation, and evolving plan.
-- Responsibilities: Collect goals and supported constraints; ask for missing information; conduct an offered placement quiz as a multi-turn interaction; show quiz questions, captured answers, the resulting suggested starting point and rationale, citations, uncertainty, and advising handoffs; clear state when the session ends.
+- Responsibilities: Collect goals and supported constraints; ask for missing information; render the Unit 3-generated placement quiz as a multi-turn interaction; capture answers in active session memory and show the resulting suggested starting point and rationale, citations, uncertainty, and advising handoffs; clear state when the session ends.
 - The plan view displays deterministic validation and advisory model-review findings as distinct result sections, including whether the advisory review was unavailable or inconclusive.
 - Interfaces: render_chat(); read_session_snapshot() -> SessionSnapshot; render_response(response: AssistantResponse) -> None.
 - Boundary: Student profile and plan remain in active local session memory. Do not write them to files, logs, databases, or cross-session stores, and do not send them to external data services. Public queries contain only minimum lookup parameters.
@@ -17,7 +17,7 @@ The design describes local Python components and their interfaces. Services are 
 ### Agent Service and Fixed Tool Registry
 
 - Purpose: Coordinate the local Ollama model, multi-turn conversation, and capability selection.
-- Responsibilities: Build model context; offer a fixed registry of narrowly scoped tools; validate arguments with Pydantic; route calls through application services; conduct the placement quiz conversation and pass answers to the placement assessment capability; make a separate local model-review pass over proposed plans using only the plan, deterministic findings, and supplied roster/catalog evidence; return structured advisory findings with evidence references; explain findings and limitations without overstating certainty; treat user and review text as untrusted.
+- Responsibilities: Build model context; offer a fixed registry of narrowly scoped tools; validate arguments with Pydantic; route calls through application services; generate evidence-grounded placement questions and a matching answer key/rubric through local Ollama, validate the quiz packet, conduct its multi-turn delivery, and pass completed answers to the Unit 2 placement evaluator; make a separate local model-review pass over proposed plans using only the plan, deterministic findings, and supplied roster/catalog evidence; return structured advisory findings with evidence references; explain findings and limitations without overstating certainty; treat user and review text as untrusted.
 - Interfaces: respond(snapshot: SessionSnapshot, message: str) -> AssistantResponse; list_tools() -> Sequence[ToolDefinition]; dispatch_tool(name: str, arguments: Mapping[str, object]) -> ToolResult.
 - Boundary: Calls local Ollama only. It does not decide official academic eligibility, override deterministic findings, or invent missing facts.
 
@@ -71,13 +71,13 @@ The Plan Evidence Review Agent is a dedicated logical reviewer role within Unit 
 ### Placement Assessment Service
 
 - Purpose: Support a student's choice of a starting course in a sequence when prior knowledge is unclear.
-- Responsibilities: Provide or coordinate a 10–15 question multiple-choice assessment designed to take about 10 minutes for someone experienced with the subject; evaluate submitted answers against the relevant course-sequence evidence; return a suggested starting point with an explainable rationale and uncertainty. Do not treat the result as verified academic placement or official advice.
+- Responsibilities: Deterministically evaluate answers against the Unit 3-generated quiz key/rubric and relevant course-sequence evidence; return a suggested starting point with an explainable rationale and uncertainty. Do not generate quiz questions or treat the result as verified academic placement or official advice.
 - Interface: assess_placement(request: PlacementAssessmentRequest) -> PlacementAssessmentResult.
-- Boundary: The assessment capability does not make official eligibility or course enrollment decisions. Detailed question selection and scoring are defined in Functional Design.
+- Boundary: Unit 2 owns deterministic answer scoring only; Unit 3 owns question, answer-choice, and matching key/rubric generation. The assessment capability does not make official eligibility or enrollment decisions.
 
 ### Shared Domain Models and Provenance
 
-Shared Pydantic types include SessionSnapshot, CourseQuery, CourseRecord, ProgramIndexEntry, ProgramRequirementRecord, SourceCitation, SourceResult[T], RequirementMappingRequest, RequirementMappingResult, PlanValidationRequest, PlanValidationResult, PlacementAssessmentRequest, PlacementAssessmentResult, and AssistantResponse. Models validate shapes, bounds, identifiers, optionality, and provenance, and represent source failures and uncertainty as data.
+Shared Pydantic types include SessionSnapshot, CourseQuery, CourseRecord, ProgramIndexEntry, ProgramRequirementRecord, SourceCitation, SourceResult[T], RequirementMappingRequest, RequirementMappingResult, PlanValidationRequest, PlanValidationResult, PlacementQuestion, PlacementQuiz, PlacementRubric, PlacementAssessmentRequest, PlacementAssessmentResult, and AssistantResponse. Models validate shapes, bounds, identifiers, optionality, and provenance, and represent source failures and uncertainty as data.
 
 ## Cross-Cutting Constraints
 
