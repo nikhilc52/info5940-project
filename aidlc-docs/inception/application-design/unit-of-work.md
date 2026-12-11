@@ -24,7 +24,7 @@ All runtime modules remain inside one Streamlit application process, with local 
 
 ## Unit 2: Deterministic Planning and Review Analysis
 
-**Capability:** Requirement mapping, plan validation, plan assembly/refinement, and local review sentiment scoring.
+**Capability:** Placement answer assessment, requirement mapping, plan validation, plan assembly/refinement, and local review sentiment scoring.
 
 **Responsibilities:**
 
@@ -32,11 +32,12 @@ All runtime modules remain inside one Streamlit application process, with local 
 - Validate represented requirement coverage, known prerequisite ordering, forbidden overlaps, and supported constraints; unresolved violations prevent a validated status.
 - Assemble and refine plans within the approved four-semester MVP horizon and return typed findings to callers.
 - Compute a locally derived CU Reviews sentiment score with review count, citations, and an insufficient-data indicator; keep it distinct from source ratings.
+- Evaluate placement assessment answers against a documented rubric and relevant course-sequence evidence; return a suggested starting point, rationale, and uncertainty. Quiz interaction and session-local answer handling remain in Units 3 and 4.
 - Use source and catalog records through the shared typed interfaces from Unit 1.
 
 **Story coverage:** Implements core outcomes for J1-S2 through J1-S5, J2-S1 through J2-S6, and course review comparison in J1-S3 and J3-S1.
 
-**Boundary:** Deterministic domain results and derived review sentiment. No conversational policy selection, UI rendering, arbitrary network access, or official academic decisions.
+**Boundary:** Deterministic domain results, placement answer evaluation, and derived review sentiment. No conversational policy selection, quiz UI/session ownership, arbitrary network access, or official academic decisions.
 
 ## Unit 3: Agent Orchestration and Fixed Tools
 

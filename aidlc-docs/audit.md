@@ -718,3 +718,68 @@ Extension compliance: Security Baseline (limited prototype scope) — SECURITY-0
 **Context**: Unit 1 Code Generation plan has all 12 steps complete and its code/tests/fixtures/docs were reviewed in the preceding approval gate. Unit 2 depends on Unit 1 and covers deterministic requirement mapping, plan validation and assembly/refinement, and local sentiment analysis for J1-S2 through J1-S5, J2-S1 through J2-S6, and J3-S1. Build and Test remains after completion of all four units. Unit 2 Functional Design now awaits explicit approval. Security Baseline (limited prototype scope): compliant; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: selected pure invariants identified for later implementation. Content validation: Markdown and tables checked; no Mermaid or ASCII diagrams added. No tests run in this stage.
 
 ---
+
+## Unit 2 Functional Design Review Questions
+**Timestamp**: 2026-12-11T00:09:26Z
+**User Input**: "Do you need to generate review questions for us?"
+**AI Response**: "Confirmed that the open design choices should be collected in a dedicated question file before final Functional Design approval and before Code Generation. Created four questions covering course-to-requirement matching, sentiment scale, minimum evidence for sentiment, and selection among feasible plans. Updated the Functional Design plan and workflow state to make answering these questions the current gate."
+**Context**: This responds to the user's follow-up asking for questions. The preceding user message was: "There's some open questions that you listed -- do you need the responses to those before we continue?" The assistant explained that responses are required before Unit 2 Code Generation but do not block Unit 2 NFR Requirements once Functional Design is approved; the assistant then said review questions should be created before proceeding past Functional Design. The current Unit 2 Functional Design contains high-level conservative behavior while the four unresolved choices are documented in construction/plans/deterministic-planning-and-review-analysis-functional-design-review-questions.md. No code or tests were run.
+
+## Audit Continuation Request
+**Timestamp**: 2026-12-11T00:09:26Z
+**User Input**: "Alright, make sure to add this conversation to so far to audit.md"
+**AI Response**: "Appended the user's exact request and the related prior question/response context to this audit log, and created the dedicated Unit 2 Functional Design review questions file."
+**Context**: User requested that the conversation so far be captured in udit.md. Appended exact user inputs from the immediately preceding decision exchange and the current request, plus the assistant response/action summaries. The entire older conversation was not rewritten; previous interactions remain in their existing audit entries. AI-DLC question format was followed: each question has meaningful lettered choices, X as the final Other choice, blank lines between options, and a [Answer]: tag. Content checked as plain Markdown; no Mermaid/ASCII/code diagrams are included. Security Baseline (limited prototype scope): compliant; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: N/A to question-file creation and retained for later design/code stages.
+
+---
+
+## Unit 2 Functional Design Answers and Consistency Review
+**Timestamp**: 2026-12-11T00:18:26Z
+**User Input**: "Alright, here are our answers for those questions:
+
+
+
+1. X. Since the requirements are prose-based, it's easier for the agent to assess whether or not a match is present given surrounding context. If you think deterministic rules can be applied, then use them, but the agent should help here.
+2. C. Too detailed of a response may be incorrectly guided. A general sentiment is better
+3. C. Any data is good data, for our purposes, but same size should *always* be given, regardless if theres a lot of reviews.
+4. B. We should match against the student's interests, provided two plans fulfill the same requirements.&#x20;
+
+
+
+Let us know if there's any contradictions within these answers."
+**AI Response**: "The answers are broadly consistent. Resolved prose-based matches as agent-proposed unverified candidates, while deterministic rules and explicit confirmation determine satisfied totals. Sentiment is categorical and may be returned from one usable review; review count is always displayed. Plan interests/preferences guide ranking among options that satisfy the same requirements and hard constraints, with the approved graduation-priority rule still applying when career goals conflict with graduation progress. Added a focused clarification because 'same size' could mean a shared sample within each comparison or one fixed sample count across all comparisons."
+**Context**: Recorded the team's four answers verbatim in construction/plans/deterministic-planning-and-review-analysis-functional-design-review-questions.md and updated the Unit 2 Functional Design business logic, rules, entities, plan, and state. The potential conflict is only between agent assistance and deterministic planning: it is resolved by keeping agent prose interpretations unverified and out of deterministic satisfied counts until explicit confirmation. Answer 4 is consistent with FR-13/FR-15 when applied among plans with the same requirement satisfaction and hard constraints; FR-15 still prioritizes graduation progress over competing career goals. Answer 3 permits one review and requires visible counts; Question 5 clarifies the meaning of equal-sized samples. Current gate is that clarification followed by explicit Functional Design approval. Content validation: plain Markdown and question option formatting checked; no diagrams added. No tests run. Security Baseline (limited prototype): compliant; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: applicable to later selected pure-function tests, otherwise N/A to answer capture.
+
+---
+
+## Unit 2 Functional Design Sample-Size Clarification
+**Timestamp**: 2026-12-11T00:20:11Z
+**User Input**: "Ah, we meant *sample size*, not *same size*. So the answer to your question is C."
+**AI Response**: "Recorded option C: use all available usable reviews for each course and always show the sample size. Updated the question answer, Functional Design artifacts, plan, and workflow state. The Unit 2 Functional Design is ready for explicit approval."
+**Context**: This resolves the wording ambiguity from the team's earlier answer to Question 3. Sentiment uses all available usable reviews per course independently; no down-sampling is performed. The sample size is displayed with every sentiment result, and unequal sample sizes must not be presented as equal evidence. Question 5 option C was recorded. All five review questions are answered; no unresolved Functional Design questions remain. Security Baseline (limited prototype): compliant; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: relevant selected pure-function tests remain for later stages. No tests run.
+
+---
+
+## Unit 2 Placement Assessment Design Addition
+**Timestamp**: 2026-12-11T00:22:53Z
+**User Input**: "Ok, go ahead and do that."
+**AI Response**: "Added placement assessment to Unit 2 Functional Design: Unit 2 evaluates completed quiz answers against a documented assessment key/rubric and cited course-sequence evidence, returns a suggested starting course with rationale and uncertainty, and treats decline/incomplete responses as unresolved. The 10–15 question, approximately 10-minute quiz interaction and active session state remain with Units 3 and 4 respectively. Updated business logic, business rules, domain entities, Functional Design plan, and workflow state."
+**Context**: This implements the user's authorization after the assistant acknowledged that the first Unit 2 Functional Design draft had omitted placement assessment despite Unit 2's approved J1-S2 scope. The approved Application Design and Component Methods specify a 10–15 question multiple-choice quiz designed for about 10 minutes; Unit 2 evaluates answers and returns rationale/uncertainty, Unit 3 orchestrates the multi-turn agent interaction, and Unit 4 presents the UI and owns session-local quiz state. Quiz answers/results stay in active session memory and are not persisted, logged, or sent to public data services. Results are informational, not verified placement or official eligibility. Security Baseline (limited prototype): compliant; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: assessment properties may be tested later, not here. No tests run.
+
+---
+
+## Unit 2 Functional Design Approval and NFR Requirements Start
+**Timestamp**: 2026-12-11T00:27:50Z
+**User Input**: "Ok, this is approval of the functional design."
+**AI Response**: "Recorded explicit approval of Unit 2 Functional Design, including the placement assessment addition. Marked Functional Design complete and moved to Unit 2 NFR Requirements. Prepared the stage plan and a focused question about placement answer-evaluation response time; project-wide NFRs and stack choices carry forward."
+**Context**: User approved updated artifacts in construction/deterministic-planning-and-review-analysis/functional-design/. Unit 2 includes local placement answer evaluation with a documented rubric and cited sequence evidence; Unit 3 owns agent quiz interaction, and Unit 4 owns UI/session state. Created the Unit 2 NFR plan and one-question clarification file. Security Baseline (limited prototype scope): applicable to input bounds, untrusted answers, and privacy; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: applicable to selected pure-function properties. Content is plain Markdown with validated option spacing; no diagrams. No tests run.
+
+---
+
+## Question About Agent-Assisted Plan Review
+**Timestamp**: 2026-12-11T00:30:11Z
+**User Input**: "Before we answer that, we have a quick question. Do not update any documents yet (outside of audit.md). We worry that we won't be able to deterministically confirm plan validation. Instead, we'd like to spawn a second agent that can review the plan for us, using the information from course roster and catalog requirements. Does this sound feasible? If so, where would this need to be addressed?"
+**AI Response**: "Assessed a second local model review as feasible as an advisory evidence-based critique, but not as deterministic confirmation. Deterministic checks should continue to enforce explicit prerequisites, overlaps, known constraints, and structured requirement matches; the second pass can inspect semantic fit against cited roster/catalog evidence and return supported, unsupported, or uncertain findings. This belongs in Unit 2's plan validation/result contracts and validation workflow, Unit 3's agent orchestration/tool flow for the second local Ollama pass, and Unit 4's presentation of the review findings. It also affects project NFR-02 evaluation and test scenarios. No project document was changed other than this audit entry, per user instruction."
+**Context**: The team asked whether plan validation could be reviewed by a second agent and explicitly prohibited document updates except udit.md while asking. Existing architecture constrains model use to local Ollama, fixed tools, and in-process typed interfaces; roster/catalog facts must remain cited, and unresolved prerequisite/overlap issues prevent a plan from being called validated. Agent review is feasible only as a fallible advisory pass and cannot itself guarantee deterministic correctness or the 95% NFR-02 target. The Unit 2 NFR response-time question remains unanswered. No code or tests run.
+
+---

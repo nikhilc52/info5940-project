@@ -4,14 +4,23 @@
 
 Unit 2 consumes Unit 1's validated public course/review records and reviewed curated requirements. It returns deterministic, typed progress, plan-checking, planning, and locally derived sentiment results. It does not retrieve data, mutate catalog snapshots, choose agent tools, render a UI, persist student data, or make official academic determinations. Student-supplied completed courses and constraints are inputs to in-memory requests only.
 
+## Placement Assessment
+
+1. Accept a `PlacementAssessmentRequest` only when the student has opted into placement support because prior knowledge is unclear. The request identifies a relevant course sequence and includes only the minimum context needed for assessment.
+2. Unit 2 evaluates the submitted assessment; Unit 3 coordinates quiz creation and multi-turn delivery, and Unit 4 holds quiz state and answers during the active session. The delivered assessment has 10–15 multiple-choice questions and is designed to take about 10 minutes for someone experienced with the subject. Questions, answer options, and evaluation criteria must be tied to relevant course-sequence learning evidence; do not invent course facts or present unsupported material as course requirements.
+3. Keep the quiz and submitted answers in active local session memory. Unit 2 receives the answers for evaluation but does not persist or log them or send them to external data services.
+4. Evaluate submitted answers against the assessment's documented answer key/rubric and relevant sequence evidence. The rubric and progression from demonstrated topic coverage to candidate starting courses must be reviewable and consistent across equivalent inputs. Return a suggested starting course with an explainable rationale tied to demonstrated topic coverage and sequence evidence.
+5. Return uncertainty when the evidence, sequence data, answer key, or response completeness is insufficient. A student may decline or leave the quiz incomplete; in that case return an unresolved outcome and allow the caller to ask for background or explain that placement remains uncertain.
+6. Treat the result as an informational starting-point suggestion only. It does not verify prerequisite completion, eligibility, enrollment permission, or official academic placement.
+
 ## Requirement Progress Mapping
 
 1. Validate selected program identifiers and normalize the student's entered course identifiers according to explicit domain rules; preserve original input for display and uncertainty reporting.
 2. Load only the selected programs from the read-only active curated repository. If a program is absent or coverage is incomplete, return an explicit unknown/uncertain outcome with the repository coverage evidence; do not interpret absence as an empty requirement set.
-3. Compare entered courses with requirement groups only when a deterministic match is supported by available structured data or an explicitly defined rule. Unit 1's source text alone is evidence, not a machine-readable equivalency rule.
-4. Mark a group apparently satisfied only when an explicit match is supported and its evidence is not uncertain. Otherwise report it remaining, unmatched, or uncertain with the reason and catalog citation.
-5. Do not infer substitutions, transfer credit, concurrent enrollment, exceptions, or official equivalency. Preserve a one-to-many or ambiguous match as unresolved for human/advisor confirmation rather than double-counting it.
-6. Return matched and unmatched entered courses, represented satisfied and remaining groups, coverage limitations, and per-result citations. The output is informational and not a degree audit.
+3. Deterministic rules may establish a match where the catalog data provides an explicit course identifier/list or clear structured constraint. For prose-based requirements, the local agent may assess surrounding context and propose candidate matches; the agent's interpretation is not authoritative evidence.
+4. Keep agent-proposed prose matches as `unverified`/candidate mappings with the requirement excerpt and course evidence. They do not count as satisfied in deterministic totals or plan validation until confirmed by a supported deterministic rule or a user/advisor confirmation represented explicitly in the request.
+5. Do not infer substitutions, transfer credit, concurrent enrollment, exceptions, or official equivalency. Preserve one-to-many or ambiguous matches for review rather than double-counting them.
+6. Return deterministic matches, agent-proposed candidates, unmatched entered courses, represented satisfied and remaining groups, coverage limitations, and citations as distinct categories. The output is informational and not a degree audit.
 
 ## Plan Validation
 
@@ -34,9 +43,9 @@ Unit 2 consumes Unit 1's validated public course/review records and reviewed cur
 
 1. Accept only validated review records and use review text locally; never send it to an external model/service.
 2. Keep CU Reviews source ratings, difficulty, and workload separate from derived sentiment. Sentiment is an analysis of available text, not a transformed source rating.
-3. Return the derived score with a clearly defined implementation scale, sample count, source citations, and an insufficient-data indicator. Do not claim statistical confidence or comparability beyond the implemented method.
-4. With no usable text or too little evidence under the implemented minimum, return insufficient data and no misleading score. Preserve source issues and partial-result status.
-5. The numeric scale and minimum evidence threshold require explicit implementation design in the next applicable stage if they are not already defined by an approved project artifact; they must not be invented silently.
+3. Return a general categorical sentiment (`negative`, `mixed/neutral`, or `positive`) rather than a numeric score. Include the number of usable reviews and source citations; do not imply precision, statistical confidence, or comparability beyond this coarse summary.
+4. Return sentiment whenever at least one usable review exists. With no usable text, return insufficient data. Preserve partial-result status and source issues.
+5. Use all available usable reviews for each course independently and display each course's sample size in every summary or comparison. Do not down-sample courses to equalize counts. Explain that scores with different sample sizes have differing amounts of evidence; do not imply equal confidence.
 
 ## Error and Uncertainty Behavior
 
@@ -44,6 +53,7 @@ Unit 2 consumes Unit 1's validated public course/review records and reviewed cur
 - Valid independent inputs remain usable when another input has a validation issue; each omitted/uncertain item is identified.
 - No recommendation is described as official eligibility, placement, degree audit, or graduation clearance.
 - Every source-derived course or requirement assertion carries its Unit 1 citation; derived sentiment carries citations to the reviewed source records.
+- Placement outcomes cite the course-sequence evidence used; quiz answers are student input, not a source citation, and remain transient.
 
 ## Testable Properties
 
@@ -52,7 +62,9 @@ Unit 2 consumes Unit 1's validated public course/review records and reviewed cur
 - A plan with a known unresolved prerequisite violation or forbidden overlap is never returned as validated.
 - A roster offering is confirmed only for its returned term; a future offering is labeled as an assumption or unknown.
 - Replacing one course during refinement leaves unrelated caller-supplied course choices unchanged, apart from deterministic findings recalculated from the revised plan.
-- Derived sentiment never overwrites or relabels CU Reviews source ratings; empty usable text produces insufficient data.
+- Derived sentiment never overwrites or relabels CU Reviews source ratings; empty usable text produces insufficient data; every result displays its usable-review sample size.
+- An incomplete or declined placement quiz never produces a verified placement outcome.
+- A placement suggestion cites the relevant sequence evidence and is never represented as official eligibility or enrollment approval.
 
 ## Extension Compliance
 
