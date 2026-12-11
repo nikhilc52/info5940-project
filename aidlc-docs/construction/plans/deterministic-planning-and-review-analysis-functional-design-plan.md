@@ -2,7 +2,7 @@
 
 ## Plan Status
 
-Functional Design artifacts are drafted and awaiting explicit team review approval. This unit depends on the approved Unit 1 contracts and curated public data. It covers the approved Unit 2 responsibilities only.
+Functional Design artifacts were explicitly approved by the team on 2026-12-11, including the later revision separating deterministic checks from the advisory plan reviewer. This unit depends on the approved Unit 1 contracts and curated public data and covers the approved Unit 2 responsibilities only.
 
 ## Unit Context
 

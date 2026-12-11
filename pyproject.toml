@@ -13,7 +13,7 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/shared_contracts_and_public_data_foundations"]
+packages = ["src/shared_contracts_and_public_data_foundations", "src/aidvisor"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -31,6 +31,7 @@ All runtime modules remain inside one Streamlit application process, with local 
 - Map completed and proposed courses to curated requirements, returning apparent satisfied/remaining status, citations, and uncertainty.
 - Validate represented requirement coverage, known prerequisite ordering, forbidden overlaps, and supported constraints; unresolved violations prevent a validated status.
 - Assemble and refine plans within the approved four-semester MVP horizon and return typed findings to callers.
+- Produce deterministic validation findings for machine-checkable prerequisites, overlaps, and explicitly represented requirement rules; do not claim deterministic confirmation of prose-based semantic fit.
 - Compute a locally derived CU Reviews sentiment score with review count, citations, and an insufficient-data indicator; keep it distinct from source ratings.
 - Evaluate placement assessment answers against a documented rubric and relevant course-sequence evidence; return a suggested starting point, rationale, and uncertainty. Quiz interaction and session-local answer handling remain in Units 3 and 4.
 - Use source and catalog records through the shared typed interfaces from Unit 1.
@@ -46,13 +47,14 @@ All runtime modules remain inside one Streamlit application process, with local 
 **Responsibilities:**
 
 - Manage multi-turn requests through local Ollama and expose a fixed registry of narrow tools.
+- Invoke a dedicated Plan Evidence Review Agent through local Ollama for proposed plans, with supplied roster/catalog evidence and deterministic findings; return only evidence-linked advisory concerns or uncertainty without overriding deterministic outcomes. This is a logical agent role in the existing process, not a separately deployed service.
 - Validate tool names and arguments with typed contracts, dispatch to the source/planning capabilities, and return cited structured evidence.
 - Preserve deterministic findings, source issues, and uncertainty when explaining results; do not invent facts or claim official advising authority.
 - Treat user messages and retrieved review text as untrusted input and keep endpoints outside model control.
 
 **Story coverage:** Supports conversational intake, follow-up, explanation, refinement, and advising handoff across all three journeys, especially J1-S1, J1-S5, J2-S4, J2-S5, J2-S6, J3-S2, J3-S3, and J3-S4.
 
-**Boundary:** Calls local Ollama and in-process application interfaces only. Does not own session persistence, source adapters, mapping algorithms, or UI rendering.
+**Boundary:** Calls local Ollama and in-process application interfaces only. It does not own session persistence, source adapters, deterministic planning rules, or UI rendering; its plan review is advisory and evidence-bounded.
 
 ## Unit 4: Streamlit Experience and Session Integration
 
@@ -62,6 +64,7 @@ All runtime modules remain inside one Streamlit application process, with local 
 
 - Collect messages and supported student context, hold profile/conversation/plan only in local active session memory, and clear it at session end/reset.
 - Connect UI to the agent through fixed typed interfaces.
+- Render deterministic validation results separately from evidence-linked advisory reviewer findings, including unavailable or inconclusive review status.
 - Render course and requirement citations, sentiment labels, plan findings, uncertainty, missing data, and advising handoffs clearly.
 - Avoid exposing internal module boundaries as separate product features and avoid logging or persisting student content.
 

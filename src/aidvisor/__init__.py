@@ -1,0 +1,1 @@
+"""Course AIdvisor application package."""

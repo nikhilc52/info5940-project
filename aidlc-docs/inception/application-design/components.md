@@ -10,15 +10,18 @@ The design describes local Python components and their interfaces. Services are 
 
 - Purpose: Provide the local chat experience and hold the active student's profile, conversation, and evolving plan.
 - Responsibilities: Collect goals and supported constraints; ask for missing information; conduct an offered placement quiz as a multi-turn interaction; show quiz questions, captured answers, the resulting suggested starting point and rationale, citations, uncertainty, and advising handoffs; clear state when the session ends.
+- The plan view displays deterministic validation and advisory model-review findings as distinct result sections, including whether the advisory review was unavailable or inconclusive.
 - Interfaces: render_chat(); read_session_snapshot() -> SessionSnapshot; render_response(response: AssistantResponse) -> None.
 - Boundary: Student profile and plan remain in active local session memory. Do not write them to files, logs, databases, or cross-session stores, and do not send them to external data services. Public queries contain only minimum lookup parameters.
 
 ### Agent Service and Fixed Tool Registry
 
 - Purpose: Coordinate the local Ollama model, multi-turn conversation, and capability selection.
-- Responsibilities: Build model context; offer a fixed registry of narrowly scoped tools; validate arguments with Pydantic; route calls through application services; conduct the placement quiz conversation and pass answers to the placement assessment capability; explain its result and limitations without overstating certainty; return structured evidence; treat user and review text as untrusted.
+- Responsibilities: Build model context; offer a fixed registry of narrowly scoped tools; validate arguments with Pydantic; route calls through application services; conduct the placement quiz conversation and pass answers to the placement assessment capability; make a separate local model-review pass over proposed plans using only the plan, deterministic findings, and supplied roster/catalog evidence; return structured advisory findings with evidence references; explain findings and limitations without overstating certainty; treat user and review text as untrusted.
 - Interfaces: respond(snapshot: SessionSnapshot, message: str) -> AssistantResponse; list_tools() -> Sequence[ToolDefinition]; dispatch_tool(name: str, arguments: Mapping[str, object]) -> ToolResult.
 - Boundary: Calls local Ollama only. It does not decide official academic eligibility, override deterministic findings, or invent missing facts.
+
+The Plan Evidence Review Agent is a dedicated logical reviewer role within Unit 3. It runs locally through the existing Ollama service in the same application process. Its backup semantic findings are advisory and separate from deterministic plan validation; it cannot override known violations or turn an uncertain requirement mapping into a satisfied result. The reviewer has no tool dispatch or network access.
 
 ### Cornell Roster Adapter
 
@@ -56,6 +59,7 @@ The design describes local Python components and their interfaces. Services are 
 
 - Purpose: Deterministically check a proposed semester plan against available course and requirement data.
 - Responsibilities: Check represented coverage, known prerequisites, forbidden overlaps, and other approved constraints supported by validated data; return findings and evidence; never label unresolved violations as validated.
+- Boundary: Reports machine-checkable outcomes only. Semantic model-review findings are carried separately and never replace deterministic checks.
 - Interface: validate_plan(request: PlanValidationRequest) -> PlanValidationResult.
 
 ### Planning Orchestrator

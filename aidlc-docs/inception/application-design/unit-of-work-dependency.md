@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Unit 1: Shared Contracts and Public Data Foundations | Pydantic, fixed approved source configuration, Cornell/CU Reviews/catalog public sources | Typed models, validated course and review records, structured curated requirements, provenance, source issues, coverage reports | Direct Python interfaces; read-only HTTPS at adapters only |
 | Unit 2: Deterministic Planning and Review Analysis | Unit 1 contracts, roster/review records, curated requirement repository | Requirement mappings, plan validation findings, assembled/refined plans, derived sentiment results | Direct typed Python calls |
-| Unit 3: Agent Orchestration and Fixed Tools | Units 1 and 2 contracts and services; local Ollama client | Validated fixed tool calls, conversation responses with citations and uncertainty | Direct typed Python calls; Ollama on localhost |
+| Unit 3: Agent Orchestration and Fixed Tools | Units 1 and 2 contracts and services; local Ollama client | Validated fixed tool calls, conversation responses with citations and uncertainty, separate advisory plan evidence review | Direct typed Python calls; Ollama on localhost |
 | Unit 4: Streamlit Experience and Session Integration | Unit 3 agent interface and shared response/session models from Unit 1 | Student chat workflow, active session state, rendered results and handoffs | Direct typed Python calls within one application process |
 
 ## Capability-Level Dependencies
@@ -14,7 +14,9 @@
 - Unit 1 establishes types and public data contracts before consumers implement against them.
 - Unit 2 consumes validated source data and catalog records. Its mapping, validation, and sentiment results are deterministic or locally derived and preserve source evidence.
 - Unit 3 invokes approved services through fixed tools; it does not bypass adapters or replace deterministic findings.
+- For proposed plans, Unit 3 invokes its dedicated Plan Evidence Review Agent through local Ollama using only the plan, Unit 2 deterministic findings, and relevant Unit 1 roster/catalog evidence. Advisory concerns are returned separately; deterministic results remain authoritative for machine-checkable rules.
 - Unit 4 calls Unit 3 and renders returned evidence. It owns the only active student session state and does not send that state to public endpoints.
+- Unit 4 presents deterministic validation and advisory review findings separately and clearly labels unavailable or inconclusive advisory review.
 
 ## Integration Sequence
 

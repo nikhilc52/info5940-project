@@ -729,7 +729,7 @@ Extension compliance: Security Baseline (limited prototype scope) — SECURITY-0
 **Timestamp**: 2026-12-11T00:09:26Z
 **User Input**: "Alright, make sure to add this conversation to so far to audit.md"
 **AI Response**: "Appended the user's exact request and the related prior question/response context to this audit log, and created the dedicated Unit 2 Functional Design review questions file."
-**Context**: User requested that the conversation so far be captured in udit.md. Appended exact user inputs from the immediately preceding decision exchange and the current request, plus the assistant response/action summaries. The entire older conversation was not rewritten; previous interactions remain in their existing audit entries. AI-DLC question format was followed: each question has meaningful lettered choices, X as the final Other choice, blank lines between options, and a [Answer]: tag. Content checked as plain Markdown; no Mermaid/ASCII/code diagrams are included. Security Baseline (limited prototype scope): compliant; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: N/A to question-file creation and retained for later design/code stages.
+**Context**: User requested that the conversation so far be captured in audit.md. Appended exact user inputs from the immediately preceding decision exchange and the current request, plus the assistant response/action summaries. The entire older conversation was not rewritten; previous interactions remain in their existing audit entries. AI-DLC question format was followed: each question has meaningful lettered choices, X as the final Other choice, blank lines between options, and a [Answer]: tag. Content checked as plain Markdown; no Mermaid/ASCII/code diagrams are included. Security Baseline (limited prototype scope): compliant; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: N/A to question-file creation and retained for later design/code stages.
 
 ---
 
@@ -780,6 +780,212 @@ Let us know if there's any contradictions within these answers."
 **Timestamp**: 2026-12-11T00:30:11Z
 **User Input**: "Before we answer that, we have a quick question. Do not update any documents yet (outside of audit.md). We worry that we won't be able to deterministically confirm plan validation. Instead, we'd like to spawn a second agent that can review the plan for us, using the information from course roster and catalog requirements. Does this sound feasible? If so, where would this need to be addressed?"
 **AI Response**: "Assessed a second local model review as feasible as an advisory evidence-based critique, but not as deterministic confirmation. Deterministic checks should continue to enforce explicit prerequisites, overlaps, known constraints, and structured requirement matches; the second pass can inspect semantic fit against cited roster/catalog evidence and return supported, unsupported, or uncertain findings. This belongs in Unit 2's plan validation/result contracts and validation workflow, Unit 3's agent orchestration/tool flow for the second local Ollama pass, and Unit 4's presentation of the review findings. It also affects project NFR-02 evaluation and test scenarios. No project document was changed other than this audit entry, per user instruction."
-**Context**: The team asked whether plan validation could be reviewed by a second agent and explicitly prohibited document updates except udit.md while asking. Existing architecture constrains model use to local Ollama, fixed tools, and in-process typed interfaces; roster/catalog facts must remain cited, and unresolved prerequisite/overlap issues prevent a plan from being called validated. Agent review is feasible only as a fallible advisory pass and cannot itself guarantee deterministic correctness or the 95% NFR-02 target. The Unit 2 NFR response-time question remains unanswered. No code or tests run.
+**Context**: The team asked whether plan validation could be reviewed by a second agent and explicitly prohibited document updates except audit.md while asking. Existing architecture constrains model use to local Ollama, fixed tools, and in-process typed interfaces; roster/catalog facts must remain cited, and unresolved prerequisite/overlap issues prevent a plan from being called validated. Agent review is feasible only as a fallible advisory pass and cannot itself guarantee deterministic correctness or the 95% NFR-02 target. The Unit 2 NFR response-time question remains unanswered. No code or tests run.
+
+---
+
+## Plan Validation Review Pivot and Documentation Update
+**Timestamp**: 2026-12-11T00:42:09Z
+**User Input**: "Ok, I think we'll pivot to that approach. Use deterministic checks for prereqs, overlaps or other machine checkable rules, and spawn another agent as a backup. Can you update whatever documents, including requirements and stories that potentially need changing?"
+**AI Response**: "Updated the proposed requirements and acceptance criteria to separate deterministic checks from a backup evidence-bounded local model review. Updated application components/methods, unit boundaries/dependencies/story mapping, Unit 2 Functional Design result and review rules, and the Unit 2 NFR plan. The reviewer runs through local Ollama with only plan, deterministic findings, and relevant roster/catalog evidence; it has no network or tool-dispatch authority, returns cited advisory concerns/uncertainty separately, and cannot override deterministic findings or establish plan validation. Revised requirements and story changes are marked as awaiting explicit team review approval."
+**Context**: User explicitly pivoted to deterministic checks for prerequisites, overlaps, and other machine-checkable rules, with another agent/model as a backup reviewer. Reconciled NFR-02 to measure deterministic checks and expanded NFR-15 evaluation scenarios for evidence-bounded reviewer behavior. Added FR-24 and J1-S4/J1-S5/J2-S3/J2-S6 acceptance coverage. The backup is specified as a separate local Ollama review pass under Unit 3, not a separately hosted process; Unit 2 owns typed deterministic/advisory result distinctions, and Unit 4 presents results separately. Existing local-only privacy, citation, prompt-injection, and response-time targets continue to apply. The Unit 2 placement evaluation timing question remains pending and explicitly excludes the Unit 3 plan-review call. Proposed requirements/story changes await explicit team review approval before the revised scope is treated as approved. Content validation: Markdown and tables inspected; no diagrams added. No tests run. Security Baseline (limited prototype): applicable and addressed with evidence bounds, no tools/network, and separate outputs; Resiliency Baseline: N/A (disabled); partial Property-Based Testing: deterministic pure checks remain candidates; the model review itself is evaluated with LLM scenarios.
+
+---
+
+## Unit 2 NFR Requirements Answer and Artifacts
+**Timestamp**: 2026-12-11T00:50:16Z
+**User Input**: "Alright, the answer to the one question in NFR Requirements is:
+
+
+
+1. B. 5 seconds is short enough to be significantly faster than a human, but slow enough to allow for some latency."
+**AI Response**: "Recorded option B: Unit 2 placement answer evaluation completes within 5 seconds on a typical team laptop after answers and course-sequence evidence are available. The target excludes quiz-taking, Unit 3 quiz delivery and separate plan-review call, and Unit 4 rendering. Generated Unit 2 NFR requirements and technology decisions for review, carrying forward the requested advisory reviewer boundary and approved project targets."
+**Context**: Created construction/deterministic-planning-and-review-analysis/nfr-requirements/nfr-requirements.md and 	ech-stack-decisions.md; updated the NFR plan and recorded the answer in the question file. Existing Python/Pydantic/pytest/uv/Hypothesis/Ollama stack is reused with no new dependencies. NFR-02 is defined against deterministic machine-checkable rules, with the advisory reviewer evaluated separately under NFR-15. The project plan-review scope revision in requirements/stories and the related Unit 2 Functional Design revision remain proposed and await explicit approval; this NFR package identifies that dependency. Security Baseline (limited prototype): applicable controls are addressed; Resiliency Baseline: N/A (disabled); partial PBT: PBT-03/07/08 applicable to selected properties and CI integration later, PBT-09 compliant, PBT-02 N/A. No tests run. Content validation: Markdown tables and headings checked; no diagrams included. git diff --check reports line-ending warnings only.
+
+---
+
+## Unit 2 NFR Requirements Approval and NFR Design Preparation
+**Timestamp**: 2026-12-11T00:54:45Z
+**User Input**: "Ok, this looks good. This is explicit approval of NFR Design."
+**AI Response**: "Interpreted the approval as approval of Unit 2 NFR Requirements, because that was the artifact set immediately presented; clarified that NFR Design is the next stage. Recorded the approval, completed the NFR Requirements plan, and prepared the Unit 2 NFR Design plan and artifacts for review."
+**Context**: NFR Requirements artifacts at `construction/deterministic-planning-and-review-analysis/nfr-requirements/` were awaiting approval. The NFR Requirements plan is now complete. Created the NFR Design plan, patterns, and logical components for review. The proposed requirements/story and Unit 2 Functional Design revisions for the Unit 3 Plan Evidence Review Agent remain pending team approval; the reviewer portions of NFR Design are explicitly provisional and identify the dependency. Security Baseline (limited prototype): applicable controls addressed; Resiliency Baseline: N/A (disabled); partial PBT: PBT-03/07/08 apply to implementation/CI, PBT-02 N/A, PBT-09 compliant. No tests run.
+
+---
+
+## Unit 2 NFR Design Clarification Questions
+**Timestamp**: 2026-12-11T00:59:40Z
+**User Input**: "If you have any other questions, you may generate a document to answer them, as in AI-DLC."
+**AI Response**: "Reviewed the NFR Design question requirements and identified unresolved choices for reviewer failure/retry behavior, large-horizon bounds, reviewer time allocation, prompt/response logging, and reviewer invocation. Created a dedicated question file and marked the existing NFR Design artifacts as drafts pending answers."
+**Context**: Created construction/plans/deterministic-planning-and-review-analysis-nfr-design-questions.md using the mandated [Answer]: format with options separated by blank lines and X) Other last. Updated the NFR Design plan, state, and draft artifacts to reflect the clarification gate. The already-approved 5-second placement and under-180-second overall targets remain constraints. The proposed requirements/story and Functional Design revisions concerning the reviewer remain separately pending team approval. No tests run.
+
+---
+
+## Unit 2 NFR Design Answers and Finalization
+**Timestamp**: 2026-12-11T01:06:41Z
+**User Input**: "Alright, here are our answers for those questions:
+
+
+
+1. A. Only one call should suffice.&#x20;
+2. B. A partial plan is fine, as long as it's clear why it was presented.
+3. A. A maximum of 30 seconds should be enough.&#x20;
+4. A. We want to protect privacy, so this is the best option.
+5. A. That agent should be invoked automatically, and its status should be returned. That way, everything is transparent."
+**AI Response**: "Recorded all five answers, checked them against the approved targets, and finalized the Unit 2 NFR Design artifacts for review."
+**Context**: One reviewer call only with no retry; reviewer response cap 30 seconds within the overall 180-second planning cap; automatically invoke the reviewer and return its separate status; never log prompt/response content, allowing only non-sensitive status/timing metadata; if the requested horizon exceeds feasible bounded work, return a partial plan with the unprocessed horizon and reason clearly disclosed. Partial output does not validate the full requested horizon. Answers are consistent with one another and with preserving deterministic results on reviewer failure. Reviewer scope itself remains provisional pending explicit approval of the proposed requirements/story and Functional Design revisions. Updated the question file, NFR Design plan, patterns, logical components, workflow state, and audit. Markdown and Mermaid were inspected; git diff --check run; no tests run.
+
+---
+
+## Unit 2 NFR Design Approval Prompt
+**Timestamp**: 2026-12-11T01:07:24Z
+**User Input**: ""
+**AI Response**: "Unit 2 NFR Design artifacts are finalized with the five answers. Asked the team to choose Request Changes or Continue to Next Stage; explicit approval remains required before Code Generation."
+**Context**: Approval prompt for construction/deterministic-planning-and-review-analysis/nfr-design/. The artifacts encode one reviewer call/no retry, a 30-second maximum within the 180-second total plan limit, automatic reviewer invocation/status, no reviewer prompt/response content logging, and clearly explained partial plans when the requested horizon exceeds feasible bounded work. Proposed plan-review requirements/story and Unit 2 Functional Design revisions remain separately pending approval. Security Baseline (limited prototype): compliant for applicable controls. Resiliency Baseline: N/A (disabled). Partial PBT: PBT-03/07/08 applicable in later implementation/CI, PBT-02 N/A, PBT-09 compliant. No tests run.
+
+---
+
+## Unit 2 NFR Design Approval and Code Generation Planning
+**Timestamp**: 2026-12-11T01:12:16Z
+**User Input**: "This looks good. This is our explicit approval of the NFR design."
+**AI Response**: "Recorded explicit approval of Unit 2 NFR Design, marked the stage complete, and began preparing the Unit 2 Code Generation plan."
+**Context**: User approved construction/deterministic-planning-and-review-analysis/nfr-design/. The five NFR design answers are incorporated. The proposed requirements/story revisions and the related Unit 2 Functional Design revision for the advisory plan reviewer remain a separate pending approval gate. No code was generated in this step.
+
+---
+
+## Unit 2 Code Generation Plan Approval Prompt
+**Timestamp**: 2026-12-11T01:12:16Z
+**User Input**: ""
+**AI Response**: "Presented the complete Unit 2 Code Generation plan for explicit approval before generating application code, test files, or code documentation. The team may request changes or approve the plan. Code generation also requires approval or reconciliation of the pending requirements/story and Functional Design revisions."
+**Context**: Plan at construction/plans/deterministic-planning-and-review-analysis-code-generation-plan.md covers the existing monolith layout, Unit 1 typed dependencies, Unit 2 deterministic capabilities, tests to generate (not execute), and documentation. It makes explicit that reviewer-related implementation is gated by approval or reconciliation of the proposed requirements/story and Unit 2 Functional Design revisions. No code was generated.
+
+---
+
+## Placement Quiz Question Generation Ownership
+**Timestamp**: 2026-12-11T01:21:01Z
+**User Input**: "Question -- where are the placement quizzes generated? I see the answering checking, but not question generation."
+**AI Response**: "Placement quiz question generation belongs to Unit 3's Agent Service and Fixed Tool Registry, which coordinates quiz creation and delivery. Unit 4 presents the questions and keeps quiz state/answers in active session memory. Unit 2 evaluates completed answers against the documented rubric and course-sequence evidence. The current design assigns ownership to Unit 3 but does not specify whether it generates questions at runtime or selects them from a reviewed question bank; that mechanism needs design before Unit 3 implementation."
+**Context**: Answered from inception/application-design/components.md, services.md, Unit 2 Functional Design, and Unit boundaries. No application design or code-generation plan was changed in response to this question. The Unit 2 Code Generation plan remains pending approval; Unit 3 quiz generation mechanism is an open design detail for the later Unit 3 stage.
+
+---
+
+## Placement Assessment Rubric Ownership Decision
+**Timestamp**: 2026-12-11T01:22:49Z
+**User Input**: "I think it should be generated alongside each quiz in Unit 3. So nothing changes in Unit 2 for now. Remember to update audit.md, always."
+**AI Response**: "Recorded the decision that Unit 3 generates the rubric alongside each placement quiz and passes both to Unit 2 for answer evaluation. Unit 2 scope remains unchanged."
+**Context**: Quiz question generation and its answer key/rubric belong together in Unit 3's quiz-generation flow; Unit 2 consumes the provided quiz answers, rubric/key, and relevant sequence evidence to evaluate answers. No Unit 2 documents or code were changed. User reiterated that every conversation should be appended to this audit log; this entry records that instruction.
+
+---
+
+## Unit 2 Code Generation Plan Approval and Scope Gate
+**Timestamp**: 2026-12-11T01:24:32Z
+**User Input**: "Alright, go ahead and continue with AI-DLC, this is explicit approval of the Code Generation plan."
+**AI Response**: "Recorded explicit approval of the Unit 2 Code Generation plan and marked planning complete. Checked the generation prerequisites and found that the proposed requirements/story revisions and related Unit 2 Functional Design revision for the advisory reviewer remain unapproved; implementation is held at the plan's Step 1 scope gate."
+**Context**: Updated the Code Generation plan, aidlc-state.md, and this audit log. The user-approved direction is deterministic plan checks plus an advisory reviewer, but the related requirements/story and Unit 2 Functional Design revisions are still marked as proposed and awaiting explicit team review. No code was generated because the approved plan expressly makes scope approval/reconciliation a precondition. The current reviewable scope artifacts are inception/requirements/requirements.md, inception/user-stories/stories.md, and construction/deterministic-planning-and-review-analysis/functional-design/. git diff --check reports no whitespace errors; tests were not run.
+
+---
+
+## Scope Revision Approval Prompt
+**Timestamp**: 2026-12-11T01:24:32Z
+**User Input**: ""
+**AI Response**: "Asked the team to approve the proposed deterministic-versus-advisory plan-review revisions in requirements/stories and Unit 2 Functional Design, or request changes, before Code Generation begins."
+**Context**: This is the explicit prerequisite recorded in Step 1 of the user-approved Unit 2 Code Generation plan. The Code Generation plan itself is approved; implementation is not yet authorized under the plan until this separate scope gate is resolved.
+
+---
+
+## Approval of Requirements, Stories, and Unit 2 Functional Design Revisions
+**Timestamp**: 2026-12-11T01:28:17Z
+**User Input**: "Oh, sorry, we thought we gave explicit approval of those already. You have that as well."
+**AI Response**: "Recorded this as explicit approval of the proposed requirements/story and Unit 2 Functional Design revisions for deterministic plan checks plus a separate advisory reviewer. Cleared the Code Generation scope gate and continued with the approved plan."
+**Context**: Marked the requirements/story and Unit 2 Functional Design revisions approved in aidlc-state.md and the Code Generation plan. Unit 2 implements deterministic validation and the typed advisory-result boundary; Unit 3 owns the local reviewer call and quiz generation; Unit 4 owns UI/session presentation. Began Unit 2 Code Generation. No tests run at this point.
+
+---
+
+## Unit 2 Code Generation Step 1 — Package Setup
+**Timestamp**: 2026-12-11T01:29:04Z
+**User Input**: ""
+**AI Response**: "Created the src/aidvisor/planning/ package, updated Hatch package inclusion for Unit 1 and aidvisor, and marked Step 1 complete."
+**Context**: Scope approvals were recorded before execution. Added only package initialization files and updated pyproject.toml; no dependencies or Unit 1 files changed. Updated Code Generation plan checkboxes immediately. No tests run.
+
+---
+
+## Unit 2 Code Generation Steps 2–11 — Core, Tests, and Documentation
+**Timestamp**: 2026-12-11T01:47:05Z
+**User Input**: ""
+**AI Response**: "Generated Unit 2 contracts, deterministic mapping/validation/planning, sentiment and placement evaluation, selected tests, and the code-generation summary. Updated plan checkboxes as each stage completed."
+**Context**: Added files under src/aidvisor/planning/ and tests/unit2/; updated pyproject.toml in Step 1 to include the package. The placement request carries Unit 3's quiz and corresponding rubric for deterministic grading; Unit 2 does not generate quiz questions or call Ollama. Generated tests were not executed, per the approved plan; Build and Test owns execution. The implementation summary records limitations and target performance measurements deferred to Build and Test. git diff --check was used to inspect whitespace; no tests run.
+
+---
+
+## Unit 2 Code Generation Final Deliverable Review
+**Timestamp**: 2026-12-11T01:49:51Z
+**User Input**: ""
+**AI Response**: "Completed the approved Unit 2 Code Generation plan's final review, corrected stale approval labels in approved requirements/story/Functional Design artifacts, verified generated deliverables and scope boundaries, and left the Code Generation stage awaiting explicit review approval."
+**Context**: Checked each planned source/test/summary artifact at its expected path; no renamed Unit 1 copies or new dependencies were added. Static review covered typed bounds, evidence citations, deterministic/advisory separation, partial plan disclosure, privacy, and Unit 3 quiz/rubric ownership. Security Baseline: SECURITY-05, SECURITY-09, SECURITY-10, SECURITY-11, SECURITY-13, and SECURITY-15 compliant; SECURITY-01 through SECURITY-04, SECURITY-06 through SECURITY-08, SECURITY-12, and SECURITY-14 N/A because Unit 2 adds no data store, deployed/network-facing service, web endpoint, identity policy, or secrets. Partial PBT: PBT-03, PBT-07, PBT-08, and PBT-09 compliant in generated strategy/test artifacts; PBT-02 N/A because Unit 2 adds no inverse/round-trip operation. Resiliency Baseline disabled. Tests were not run; Build and Test owns execution.
+
+---
+
+## Unit 2 Code Generation Completion Approval Prompt
+**Timestamp**: 2026-12-11T01:51:20Z
+**User Input**: ""
+**AI Response**: "Presented Unit 2 generated code and documentation for explicit review and asked the team to choose Request Changes or Continue to Next Stage."
+**Context**: All 12 approved plan steps are complete. The Code Generation stage remains in progress until the team approves the generated deliverables. On approval, proceed to Unit 3 Functional Design; tests remain scheduled for Build and Test.
+
+---
+
+## Unit 2 Partial-Horizon Test Assertion Revision
+**Timestamp**: 2026-12-11T01:53:00Z
+**User Input**: "Hm. One of the tests that you generated uses a check on \"were omitted\", which is kinda loose. Can you get rid of that or just make it \"omit\", to make it a more comprehensive test?"
+**AI Response**: "Replaced the substring-only assertion with an exact comparison of the complete partial-horizon rationale, including semesters 5–8 and the statement that they were not validated. Tests remain unrun."
+**Context**: Updated tests/unit2/test_planning.py only. The assertion now checks the full expected sentence and the exact omitted semester range. No implementation change was needed.
+
+---
+
+## Journey and Story Coverage Status
+**Timestamp**: 2026-12-11T01:56:10Z
+**User Input**: "General question -- just update audit.md, not anything else: how are we looking for journey/story coverage?"
+**AI Response**: "Reviewed the approved story map and completed Unit 1/Unit 2 generation summaries; appended this coverage snapshot to audit.md only."
+**Context**: The approved map contains 16 stories across three journeys. Unit 1 foundations are generated and approved. Unit 2 planning, mapping, validation, sentiment, and placement-answer capabilities and their selected tests are generated; Unit 2 Code Generation is awaiting explicit code review approval, and tests have not been run. This provides substantial backend/domain coverage for J1-S2 through J1-S5, J2-S1 through J2-S6, and part of J3-S1, but does not mean those end-to-end stories are complete. Unit 3 conversation, placement quiz and rubric generation, automatic advisory plan review, and evidence orchestration, plus Unit 4 UI/session behavior, are not yet implemented. J1-S1, J1-S6, J3-S2, J3-S3, and J3-S4 therefore depend mainly on those pending units. J1-S3/S4, J2-S1 through J2-S3, J2-S5/S6, and J3-S1 also require Unit 3/4 integration and presentation beyond the generated Unit 1/2 capabilities. Build and Test has not run, so acceptance coverage, integration behavior, and coverage percentages remain unverified. No file other than audit.md was changed for this request.
+
+---
+
+## Unit 1 and Unit 2 Requirements Coverage
+**Timestamp**: 2026-12-11T02:02:00Z
+**User Input**: "Ok, got it. What about requirements coverage between Units 1 and 2? Again, only update audit.md"
+**AI Response**: "Compared approved functional and non-functional requirements with the Unit 1/Unit 2 responsibilities and generation summaries; appended this assessment to audit.md only."
+**Context**: Unit 1 provides the typed contracts and source groundwork for FR-06 through FR-11 and FR-18/FR-19: roster course facts, CU Reviews records, catalog extraction, citations, availability/coverage issues, and uncertainty. Unit 2 adds deterministic requirement mapping (FR-11/FR-12), bounded caller-supplied plan assembly and refinement (FR-13/FR-16/FR-17), explicit prerequisite/overlap/structured-rule checks (FR-14), preference tie-breaking and plan results used by rationale flows (part of FR-15), placement answer grading (part of FR-04), local derived review sentiment (part of FR-08), and cited/uncertainty-aware result boundaries (FR-18/FR-19). These are capability-level contributions, not complete user-facing requirements: Unit 3 still owns intake, placement quiz and rubric generation, tool orchestration, end-to-end explanation, and the automatic advisory reviewer in FR-24; Unit 4 owns the web chat, active-session handling, and presentation. In particular, Unit 2 does not create a schedule optimizer or invent future offerings; callers provide candidate courses, and unsupported/unconfirmed offerings remain uncertain.
+
+Key gaps and verification still ahead: Unit 1's catalog parser/repository has no reviewed production catalog snapshot, so FR-11's complete undergraduate-program coverage is not yet demonstrated. Unit 2's code and tests are generated but await explicit code review approval and tests have not run. NFR-01/02/03 end-to-end grounding, deterministic plan-validity rate, and citation coverage; NFR-04 tool selection; NFR-05 end-to-end latency; NFR-06 usability; NFR-07/08/09 full application privacy/session behavior; NFR-10 local Ollama network exposure; NFR-12 prompt-injection/security scenarios; NFR-13 coverage thresholds; and NFR-15 local-model evaluation are not established by Unit 1/2 generation. Generated Unit 1/2 test isolation supports NFR-14, but execution and integration verification remain for Build and Test. Selected property tests exist for Unit 2, while CI seed behavior still needs verification/configuration in Build and Test. No requirements document was changed for this assessment.
+
+---
+
+## Active Catalog Status Correction
+**Timestamp**: 2026-12-11T02:20:32Z
+**User Input**: "Actually, we think the production catalog has been activated -- there's an active.json under data/catalog. Is that something else?"
+**AI Response**: "Confirmed that data/catalog/active.json is the activated catalog snapshot, and corrected the earlier coverage statement in this audit entry only."
+**Context**: Read-only inspection confirms active.json contains candidate `20261210T232143Z-a78c6354`, matching the candidate and accepted review-decision files with the same ID. It contains 229 records for 229 expected IDs, with no missing, duplicate, or invalid IDs. The accepted decision has 90 explicitly accepted findings, all classified as uncertain requirement groups. Consequently `coverage.complete` is false: the catalog was activated, but it is not fully resolved/complete. Correction to the prior Unit 1/2 requirements-coverage note: it was inaccurate to say there is no reviewed production catalog snapshot. There is an active reviewed snapshot; FR-11 completeness remains unproven because of the 90 accepted uncertainty findings. Unit 2 should consume its records and coverage report and preserve those uncertainties. No file other than audit.md was changed for this request.
+
+---
+
+## Bulk Catalog Review Approval Clarification
+**Timestamp**: 2026-12-11T02:23:00Z
+**User Input**: "Well actually, we reviewed it and gave it bulk approval. Does that change anything?"
+**AI Response**: "Clarified that bulk approval confirms human review and acceptance and permits activation, but does not automatically resolve parser uncertainty or change the snapshot's computed completeness; appended this clarification to audit.md only."
+**Context**: The stored review decision records `decision: accepted` and explicitly accepts all 90 findings. The activation validator requires an accepted decision and a disposition for each finding; it permits explicitly accepted findings to remain present in the snapshot. `CatalogCoverageReport.complete` is computed as false whenever findings remain, including uncertain groups. Thus bulk approval does matter: this is the team's reviewed/accepted active snapshot, not an unreviewed candidate. It does not mean the uncertain requirement-group content has been converted into verified structured rules, and Unit 2 should preserve the incomplete coverage/uncertainty signal. No file other than audit.md was changed.
+
+---
+
+## Unit 2 Code Generation Approval
+**Timestamp**: 2026-12-11T02:23:30Z
+**User Input**: "Ah, ok that makes sense. Alright. I think we can explicitly approve the code generation for Unit 2. We'll stop here for now."
+**AI Response**: "Recorded explicit approval of Unit 2 Code Generation, marked the stage complete, and stopped without starting Unit 3."
+**Context**: All 12 steps in the approved Unit 2 Code Generation plan are complete. The generated application code, selected tests, and code summary are approved. Tests were not run and remain for Build and Test. The next stage is Unit 3 Functional Design, not started at the user's request.
+
+---
+
+## Approval and Document Consistency Check
+**Timestamp**: 2026-12-11T02:27:00Z
+**User Input**: "Ok, before we wrap up for now, are there any pending approvals not in Unit 3? Check if any documents are out of sync, basically."
+**AI Response**: "Found no outstanding approval gate for completed Units 1 and 2. Corrected stale approval/status wording and workflow state, recorded the check, and left Unit 3 unstarted."
+**Context**: Audited approval and status language outside Unit 3. Updated `aidlc-state.md` from Unit 2 Code Generation in progress to the boundary before Unit 3 Functional Design, and corrected its current gate. Corrected stale approval language in approved project requirements, Unit 1 Functional Design plan, Unit 1 NFR Design plan, Unit 2 NFR Design plan, Unit 2 NFR design patterns/logical components, and their approved advisory-review scope statements. No approvals remain pending for completed work in Units 1 or 2. Unit 3 has not started and will have its own design/code approval gates when those stages are performed. Tests and Build and Test remain pending by sequence, not as approval blockers for completed units. A repository search after correction found no remaining stale “awaiting/pending approval” statements in the audited non-Unit-3 requirements and design documents. Markdown whitespace check passed; no tests run.
 
 ---

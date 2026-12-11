@@ -1,5 +1,7 @@
 # Requirements: Course AIdvisor
 
+> **Revision note (2026-12-11):** The team explicitly approved the plan-review revisions to FR-14, FR-24, NFR-02, and NFR-15: deterministic checks handle machine-checkable rules, with a separate backup local model review for evidence-grounded semantic concerns.
+
 ## Intent Analysis
 
 - **User request**: Develop the requirements document from the completed Vision and Technical Environment documents using the AI-DLC requirements analysis stage.
@@ -41,7 +43,8 @@ Course AIdvisor is a locally run conversational academic planning assistant for 
 - **FR-11** The system shall use Cornell undergraduate major and minor requirements from the Cornell Programs Catalog, represented as curated requirement data for every undergraduate program listed in the catalog, to map courses to program requirements. It shall report missing or uncertain program coverage and shall not imply the catalog is complete when it is not.
 - **FR-12** The system shall compare a student's entered completed courses and proposed courses with the selected program requirements and identify requirements represented as satisfied and remaining.
 - **FR-13** The system shall generate a semester-by-semester plan for up to four semesters (two years) for one or more majors and several minors, subject to available source data and the student's constraints. For the current or upcoming semester, it shall distinguish confirmed course offerings, instructors, and meeting times retrieved for that semester from uncertain information. For future semesters, it may make an offering assumption only when there is a reasonable basis, such as a consistent recent offering pattern; it shall label the assumption and explain its basis. It shall not present an assumed future offering, instructor, or meeting time as confirmed.
-- **FR-14** The system shall flag prerequisite problems and forbidden course overlaps and shall not represent a plan as validated when such issues remain unresolved.
+- **FR-14** The system shall deterministically check machine-checkable prerequisite problems, forbidden course overlaps, and explicitly represented requirement rules. It shall flag unresolved violations and shall not represent a plan as validated when such deterministic issues remain unresolved. Deterministic results shall be distinguished from the advisory model review in FR-24.
+- **FR-24** The system shall invoke a dedicated Plan Evidence Review Agent within Unit 3 for each proposed or revised plan as a backup check for semantic requirement-fit concerns or unsupported claims. It shall run locally through the existing Ollama service and receive only the plan, deterministic validation findings, and relevant retrieved/curated roster and catalog evidence. It shall have no network access or tool-dispatch authority. Its bounded, typed findings shall reference supplied evidence or be marked uncertain, and shall be displayed separately from deterministic validation. It shall not override deterministic violations, convert uncertain mappings to satisfied, or by itself establish that a plan is validated. If the review is unavailable or cannot support a conclusion from the provided evidence, the system shall disclose that limitation.
 - **FR-15** The system shall explain the rationale for each recommendation, including relevant student goals, constraints, requirement coverage, course information, and review data when available. When career goals compete with major or minor graduation requirements, it shall prioritize graduation progress, show career-aligned alternatives when feasible, and prompt the student to consult an academic advisor when a significant conflict exists.
 - **FR-16** The system shall allow conversational plan refinement, including swapping a course, changing a constraint, and asking why a course was recommended, and shall re-check the revised plan.
 - **FR-17** The system may extend planning beyond four semesters, up to eight semesters, only if feasible; the four-semester plan is the defined MVP baseline.
@@ -60,7 +63,7 @@ Course AIdvisor is a locally run conversational academic planning assistant for 
 ### Performance and Quality
 
 - **NFR-01 Grounding**: 100% of courses named in a response shall exist in retrieved roster data.
-- **NFR-02 Plan validity**: At least 95% of evaluated plans shall have no prerequisite violations or forbidden overlaps and shall satisfy the requirements represented in the plan.
+- **NFR-02 Plan validity**: At least 95% of evaluated plans shall pass deterministic checks for machine-checkable prerequisite, forbidden-overlap, and explicitly represented requirement rules. These results shall be reported separately from the advisory model review; model-review output shall not be counted as deterministic validation or silently upgrade a plan's status.
 - **NFR-03 Citations**: 100% of factual claims about courses, requirements, and ratings shall include a source.
 - **NFR-04 Tool use**: The agent shall select and call the appropriate tool for at least 95% of evaluated test queries.
 - **NFR-05 Responsiveness**: On a typical team laptop, simple lookups shall complete in under 30 seconds and full multi-semester plans in under 180 seconds.
@@ -79,7 +82,7 @@ Course AIdvisor is a locally run conversational academic planning assistant for 
 
 - **NFR-13 Test coverage**: Deterministic code shall target at least 80% line coverage and 70% branch coverage.
 - **NFR-14 Test isolation**: Unit and integration tests shall mock external HTTP calls and the Ollama client; recorded fixtures shall contain public data only.
-- **NFR-15 LLM evaluation**: Maintain at least 15 realistic scenarios mapped to grounding, citations, tool use, and out-of-scope handling metrics, evaluated with the local model.
+- **NFR-15 LLM evaluation**: Maintain at least 15 realistic scenarios mapped to grounding, citations, tool use, out-of-scope handling, and evidence-bounded plan-review behavior, evaluated with the local model. Plan-review scenarios shall check that concerns cite supplied roster/catalog evidence, unsupported claims are identified as uncertain, and the reviewer does not override deterministic findings or claim authority it does not have.
 - **NFR-16 Testing strategy**: Include unit, integration, and security tests. End-to-end and performance tests are conditional as described in the Technical Environment. Apply property-based tests selectively to functions where example-based tests are difficult to create; when the appropriate test style is uncertain, the team will decide before writing those tests.
 
 ## Technical Constraints and Interfaces
@@ -114,4 +117,6 @@ The four-semester limit is the MVP requirement; extension to eight semesters is 
 
 ## Requirements Acceptance Criteria
 
-The requirements are ready for approval when the team confirms that this document accurately represents the intended MVP. In later implementation review, the measurable success criteria above will be assessed with test scenarios and usability sessions. No implementation or workflow planning is authorized by this document alone.
+The 2026-12-11 plan-review scope revision was explicitly approved by the team.
+
+The requirements, including the 2026-12-11 plan-review revision, were explicitly approved by the team. In later implementation review, the measurable success criteria above will be assessed with test scenarios and usability sessions. This document records requirements; stage authorization and completion are tracked in `aidlc-state.md`.

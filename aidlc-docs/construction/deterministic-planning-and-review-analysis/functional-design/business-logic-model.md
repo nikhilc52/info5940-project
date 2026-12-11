@@ -28,7 +28,9 @@ Unit 2 consumes Unit 1's validated public course/review records and reviewed cur
 2. Check known prerequisites against completed and earlier planned courses only when the prerequisite information is sufficiently explicit to evaluate. Unparsed or unavailable prerequisite information is reported as unknown; it is not treated as proof of satisfaction.
 3. Check forbidden overlaps when source records provide the relevant overlap identifiers and planned term placement makes the conflict testable.
 4. Compare the plan with selected represented program requirements using the mapping rules. Expose missing or uncertain catalog coverage and unsupported requirements; do not claim complete degree coverage from incomplete evidence.
-5. Report findings with the affected course/requirement and supporting citations. Status may be validated only when all applicable checks pass and no unresolved violation or material uncertainty blocks that claim. Otherwise return invalid or indeterminate with findings; never suppress a known violation.
+5. Report deterministic findings with the affected course/requirement and supporting citations. Deterministic status describes only machine-checkable rules and explicit structured mappings; do not claim it confirms semantic fit to catalog prose. Preserve invalid or indeterminate outcomes and never suppress a known violation.
+6. After deterministic validation, Unit 3 makes a separate local model-review pass using only the proposed plan, deterministic findings, and relevant Unit 1 roster/catalog evidence. The reviewer may identify possible semantic requirement mismatches, unsupported plan claims, or evidence gaps and must cite supplied evidence or mark the concern uncertain.
+7. Store and present advisory model findings separately from deterministic validation. The reviewer cannot override a deterministic violation, promote an unverified mapping to satisfied, or establish a validated status. If the reviewer is unavailable, incomplete, or inconclusive, preserve deterministic results and disclose that the backup review did not complete or resolve the concern.
 
 ## Plan Assembly and Refinement
 
@@ -37,7 +39,7 @@ Unit 2 consumes Unit 1's validated public course/review records and reviewed cur
 3. Respect required/preferred constraints when supported by source data. Separate hard invalidating constraints from preferences; unsupported preferences remain disclosed and are not claimed as satisfied.
 4. For current/upcoming terms, identify confirmed roster offerings separately from future assumptions. A future offering can be described as an assumption only when the request supplies a reasonable cited basis, such as a consistent recent pattern; never label it confirmed.
 5. Return the proposed plan, rationale inputs, coverage, validation findings, assumptions, and unavailable-data issues. If evidence cannot support a feasible plan, return an incomplete/indeterminate result instead of inventing courses or silently relaxing constraints.
-6. On refinement, retain unchanged context supplied by the caller, replace the requested course/constraint, and rerun affected checks. The service does not silently alter unrelated courses or constraints.
+6. On refinement, retain unchanged context supplied by the caller, replace the requested course/constraint, and rerun affected deterministic checks and the separate advisory review. The service does not silently alter unrelated courses or constraints.
 
 ## Review Sentiment
 
@@ -60,6 +62,8 @@ Unit 2 consumes Unit 1's validated public course/review records and reviewed cur
 - Adding an unrelated entered course cannot change the status of a requirement that has no supported match to it.
 - An uncertain requirement group is never counted as definitively satisfied.
 - A plan with a known unresolved prerequisite violation or forbidden overlap is never returned as validated.
+- Advisory review findings cannot change deterministic plan-validation status or suppress deterministic violations.
+- Each asserted advisory concern references supplied roster/catalog evidence or is marked uncertain; no unsupported course/requirement fact is invented.
 - A roster offering is confirmed only for its returned term; a future offering is labeled as an assumption or unknown.
 - Replacing one course during refinement leaves unrelated caller-supplied course choices unchanged, apart from deterministic findings recalculated from the revised plan.
 - Derived sentiment never overwrites or relabels CU Reviews source ratings; empty usable text produces insufficient data; every result displays its usable-review sample size.

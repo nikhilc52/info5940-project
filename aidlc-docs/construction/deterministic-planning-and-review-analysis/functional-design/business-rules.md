@@ -25,6 +25,9 @@
 5. Do not fabricate courses, requirement matches, future offerings, instructors, meeting times, or review results to complete a plan.
 6. Refinement replaces only the requested choice or supported constraint and reruns affected mapping and validation; it does not silently change unrelated choices.
 7. Among plans that satisfy the same selected requirements and hard constraints, rank by the student's stated interests and supported preferences. Keep requirement coverage, constraints, assumptions, and findings visible in the rationale. Where career interests compete with graduation requirements, FR-15's graduation-progress priority and career-aligned alternatives apply.
+8. Deterministic plan validation covers machine-checkable rules and explicit structured mappings; it does not prove semantic equivalence for prose-based catalog requirements.
+9. A separate local model review may flag potential semantic mismatches or unsupported claims using the proposed plan, deterministic findings, and relevant cited roster/catalog evidence only. Its findings are advisory, separately labeled, and evidence-linked.
+10. The advisory reviewer cannot override deterministic violations, turn uncertain mappings into satisfied requirements, or promote a plan to validated. If it fails or cannot support a finding, disclose unavailable/inconclusive review status and preserve deterministic results.
 
 ## Sentiment Rules
 

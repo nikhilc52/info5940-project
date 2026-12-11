@@ -2,6 +2,8 @@
 
 > **Status:** Generated from the explicitly approved story-generation plan; stories and personas explicitly approved on 2026-11-21.
 
+> **Revision note (2026-12-11):** The team explicitly approved the plan-review acceptance criteria below, adding deterministic machine-checkable validation plus an evidence-grounded backup local model review.
+
 Stories are grouped by the three approved MVP journeys and labeled with a primary student persona. The sophomore considering Economics and the ORIE senior now have explicit story coverage within the requirement-checking journey. Each story describes a small student outcome, uses Given/When/Then acceptance scenarios, and traces to approved requirements. Thresholds are retained when the requirements define them. Course, rating, and requirement facts must remain grounded in retrieved or curated sources.
 
 ## Journey 1: First-Year Student Builds a Two-Year Plan
@@ -55,7 +57,9 @@ As a first-year student pursuing multiple programs, I want a cited plan that con
 - **Given** the student provides completed courses and selected major or minors, **when** the assistant maps program progress, **then** it distinguishes requirements represented as satisfied from those remaining and cites the curated requirement source.
 - **Given** sufficient source data and student constraints, **when** the assistant generates an MVP plan, **then** it covers no more than four semesters and explains each recommendation using relevant goals, constraints, requirement coverage, course information, and available review data.
 - **Given** a proposed plan contains unresolved prerequisite or forbidden-overlap issues, **when** the plan is presented, **then** the assistant flags them and does not label the plan validated.
-- **Given** an evaluated plan is counted against the approved plan-validity target, **when** validity is measured, **then** success requires at least 95% of evaluated plans to have no prerequisite violations or forbidden overlaps and satisfy represented requirements.
+- **Given** deterministic checks have evaluated a proposed plan, **when** the backup local model review examines relevant roster and catalog evidence, **then** it returns any semantic concerns as separate cited advisory findings and cannot override deterministic violations or mark uncertain mappings satisfied.
+- **Given** the local model reviewer is unavailable or lacks evidence, **when** the plan is presented, **then** the assistant discloses that the advisory review was unavailable or inconclusive and preserves the deterministic result separately.
+- **Given** an evaluated plan is counted against the approved plan-validity target, **when** validity is measured, **then** success requires at least 95% of evaluated plans to pass deterministic checks for machine-checkable prerequisites, forbidden overlaps, and explicitly represented requirement rules; advisory reviewer findings are evaluated separately.
 
 ### J1-S5 — Refine and recheck a plan
 
@@ -66,6 +70,7 @@ As a student, I want to change a course or constraint and ask why an option was 
 **Acceptance criteria:**
 
 - **Given** an existing plan, **when** the student swaps a course or changes a supported constraint, **then** the assistant updates the plan and rechecks requirement coverage, prerequisites, and forbidden overlaps.
+- **Given** a plan is revised, **when** deterministic checks and the backup evidence review rerun, **then** the response separates machine-check results from model-generated advisory concerns and cites the evidence for each concern.
 - **Given** the student asks why a course was recommended, **when** the assistant explains, **then** it ties the rationale to the student's stated goals, constraints, requirement coverage, and available cited source data.
 
 ### J1-S6 — Keep academic planning private and local
@@ -117,6 +122,7 @@ As an upperclassman, I want candidate courses compared by requirement coverage, 
 
 - **Given** multiple courses can address a remaining requirement, **when** the assistant presents options, **then** it explains requirement coverage and uses stated interests and supported review constraints to compare them.
 - **Given** a candidate has a prerequisite problem, forbidden overlap, or unavailable offering data, **when** the option is presented, **then** the issue or limitation is explicit and the option is not represented as validated.
+- **Given** requirement prose or plan context may reveal a semantic mismatch that deterministic rules cannot resolve, **when** the backup local reviewer examines the plan with supplied catalog and roster evidence, **then** it reports a cited concern or uncertainty without treating its conclusion as deterministic proof.
 
 ### J2-S4 — Understand rationale and adjust options
 
@@ -153,6 +159,7 @@ As a senior majoring in Operations Research and Information Engineering (ORIE), 
 - **Given** the senior enters completed ORIE coursework, **when** the assistant maps progress against available curated ORIE requirements, **then** it lists requirements apparently satisfied and remaining with citations for every factual requirement claim.
 - **Given** a course may satisfy multiple requirements, have a substitution, or cannot be matched confidently, **when** progress is summarized, **then** the assistant flags the uncertain mapping and does not count it as verified satisfaction.
 - **Given** one or more apparent requirements remain and sufficient source data exists, **when** the assistant proposes next steps, **then** it prioritizes feasible courses within the remaining horizon, checks known prerequisites and forbidden overlaps, and states when offering or policy data is unavailable.
+- **Given** a proposed ORIE plan passes deterministic checks, **when** the backup evidence review finds a possible requirement mismatch, **then** the assistant presents the concern and its catalog citation separately and does not imply official degree clearance.
 - **Given** the senior asks whether they have officially completed the ORIE major or will graduate, **when** the assistant responds, **then** it does not issue a degree audit or graduation decision and directs the student to Cornell academic advising for official confirmation.
 
 ## Journey 3: Student Explores a Course and Hits the Edge of the Product
@@ -213,7 +220,7 @@ These targets apply to evaluating the product across the journey stories; they a
 | Measure | Acceptance target | Requirement |
 |---|---|---|
 | Course grounding | 100% of courses named in a response exist in retrieved roster data | NFR-01 |
-| Plan validity | At least 95% of evaluated plans meet represented requirements and have no prerequisite violations or forbidden overlaps | NFR-02 |
+| Plan validity | At least 95% of evaluated plans pass deterministic checks for machine-checkable prerequisites, forbidden overlaps, and explicitly represented requirement rules; advisory model findings remain separate | NFR-02 |
 | Citations | 100% of factual claims about courses, requirements, and ratings include a source | NFR-03 |
 | Tool selection | Appropriate tool selected and called for at least 95% of evaluated test queries | NFR-04 |
 | Responsiveness | Simple lookups under 30 seconds; full multi-semester plans under 180 seconds on a typical team laptop | NFR-05 |

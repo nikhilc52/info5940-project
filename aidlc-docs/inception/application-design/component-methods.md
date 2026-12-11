@@ -25,6 +25,7 @@ Source URL validation is constrained to approved hosts in implementation. Sessio
 - respond(snapshot: SessionSnapshot, message: str) -> AssistantResponse: call local Ollama, process bounded tool calls, and return cited typed response.
 - list_tools() -> Sequence[ToolDefinition]: expose only fixed approved tool definitions.
 - dispatch_tool(name: ToolName, arguments: Mapping[str, object]) -> ToolResult: validate tool and arguments, then dispatch; reject unknown tools and malformed arguments without network access.
+- Plan Evidence Review Agent — review_plan_evidence(plan: ProposedPlan, deterministic_result: PlanValidationResult, evidence: Sequence[CourseRecord | RequirementGroup]) -> AdvisoryPlanReviewResult: make a separate local Ollama review using only supplied plan/check/evidence context; return cited concerns, uncertainty, or no additional concern. This logical agent role is advisory and cannot override deterministic validation; it has no tools or network access.
 
 ## Source Adapters
 
@@ -50,6 +51,8 @@ The repository exposes structured curated records and coverage status only. Refr
 - map_progress(request: RequirementMappingRequest) -> RequirementMappingResult: report apparent requirement status, evidence, citations, unmatched items, and uncertainty.
 - validate_plan(request: PlanValidationRequest) -> PlanValidationResult: return known violations and status; unresolved issues prevent a validated status.
 - build_or_refine_plan(request: PlanningRequest) -> PlanningResult: orchestrate approved adapters/repositories, mapping, and validation for a new or revised plan.
+
+The agent service invokes `review_plan_evidence` after deterministic validation for a new or revised plan and passes the separate result to the UI. If the local model call fails, the deterministic result is retained and the missing advisory review is disclosed.
 - assess_placement(request: PlacementAssessmentRequest) -> PlacementAssessmentResult: evaluate placement quiz answers for a course sequence and return an explainable suggested starting point with uncertainty; this is informational, not an official placement decision.
 
 ## Placement Quiz Interaction

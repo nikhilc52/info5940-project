@@ -16,7 +16,7 @@ Translate the approved Unit 1 NFR requirements into logical design patterns and 
 - [x] Resolve the consistency-review clarification: the calling service creates one monotonic deadline for the simple-lookup operation and passes it to each sequential adapter call; each adapter applies its independent controls within that deadline.
 - [x] Validate consistency with approved NFR Requirements, limited Security Baseline, partial PBT, and Markdown content.
 - [x] Generate `nfr-design-patterns.md` and `logical-components.md`.
-- [x] Present NFR Design artifacts for explicit review and approval before Code Generation; approval is pending.
+- [x] Present NFR Design artifacts for explicit review and approval before Code Generation; explicitly approved by the team on 2026-12-10.
 
 ## Clarification Gate
 
