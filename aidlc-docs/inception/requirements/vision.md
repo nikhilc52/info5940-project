@@ -15,7 +15,7 @@ The product is an agent, not a single-call chatbot. The LLM decides which tools 
 ### Business Drivers
 - **Planning is slow and error-prone.** Students manually filter the course roster, check prerequisites and forbidden overlaps, track major and minor requirements, and look up reviews course by course. A multi-program plan can take hours.
 - **Existing tools fall short.** Planners like courseplan.io don't advise, can't place students through prerequisite gaps, and still require manual review lookups. Our team has also seen inaccurate or outdated information in them.
-- **Small local LLMs are now capable enough.** Open models like Qwen3 can call tools and hold multi-turn conversations on a laptop, which makes a free, private, grounded advisor feasible.
+- **A hosted model supports the advising workflow.** The project uses Ollama Cloud `gemma4:31b` for conversation, tool selection, evidence-grounded quiz generation, and advisory review. Task-relevant student context may be sent to the hosted service; the interface discloses hosted processing. Application services validate outputs, and deterministic planning checks remain authoritative.
 - **Advising demand is high.** Students often need help planning courses and are limited by how much time they can get with a human advisor. An always-available first pass lets advisors focus on complex cases. From personal experience on our team, advising meetings need to be booked weeks in advance, and can take anywhere from 30 minutes to an hour.
 
 ## Key Success Metrics
@@ -103,8 +103,8 @@ The MVP state AIdvisor integrates with the following external systems and data s
 - **CU Reviews: Get By Info** (`https://www.cureviews.org/api/courses/get-by-info`) - Looks up a course by subject and number, to resolve the course identifier needed to fetch its reviews.
 - **CU Reviews: Get Reviews** (`https://www.cureviews.org/api/courses/get-reviews`) - Retrieves student reviews and ratings for a course, used for quality, difficulty, and workload metrics and for review sentiment summaries.
 - **Cornell Programs Catalog** (`https://catalog.cornell.edu/programs/`) - Source of major and minor requirements, used to check which courses satisfy which program requirements.
-- **Qwen3 via Ollama** (`https://ollama.com/library/qwen3`) - Local LLM that provides conversation, tool calling, summarization, and plan reasoning. The agent calls it through Ollama's local API, with a larger local model as a fallback if needed.
-- **Streamlit** - Local web chat interface for the student, running on the user's machine.
+- **Gemma 4 31B via Ollama Cloud** (`https://ollama.com/library/gemma4`) - Hosted model used for conversation, tool selection, quiz generation, and advisory reasoning. Requests use the Ollama API over HTTPS with a server-side API key; student context needed for a task is sent to the hosted service.
+- **FastAPI local web application** - Serves two local demo pages and the chat API from the user's machine. The frontend uses locally authored HTML, CSS, and JavaScript; it does not load Cornell pages at runtime.
 - **Python backend** - Agent orchestration layer that connects the UI, the Ollama model, and the tool wrappers for the roster, CU Reviews, and catalog APIs.
 
 ### User Journeys (MVP)
@@ -152,7 +152,7 @@ The MVP state AIdvisor integrates with the following external systems and data s
 | Plan refinement | Lets the student adjust the plan in conversation (swap a course, change constraints, ask why) and re-checks the result | Should Have | Students rarely accept a first plan unchanged |
 | Grounding and citations | Every course, requirement, and rating comes from a tool result and is cited with its source; unverifiable claims are labeled as unverified | Must Have | Accuracy is the most important success metric for academic plans |
 | Out-of-scope handling | When a question falls outside the product's capabilities, says so plainly and links to Cornell academic advising | Must Have | Prevents guessing and gives students a safe handoff to human advisors |
-| Local chat interface | A web chat UI that runs on a laptop and talks to an Ollama instance | Must Have | The only way for users to interact with the product in the demo |
+| Local chat interface | A web chat UI that runs on a laptop and calls hosted Ollama `gemma4:31b` | Must Have | The only way for users to interact with the product in the demo |
 
 ## Features Explicitly Out of Scope (MVP)
 

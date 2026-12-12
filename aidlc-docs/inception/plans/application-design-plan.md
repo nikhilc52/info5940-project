@@ -1,10 +1,14 @@
 # Application Design Plan: Course AIdvisor
 
+> **Superseding decision (2026-12-12):** The original Streamlit choices and answers below are historical. The user explicitly selected a local FastAPI web application with static HTML/CSS/JavaScript and authorized the related document revisions. The revised application-design artifacts and Unit 4 NFR documents supersede those earlier Streamlit answers.
+
+> **Model-change update (2026-12-12):** The local Qwen/Ollama assumptions and privacy constraints below predate the user's explicit selection of hosted Ollama Cloud `gemma4:31b`. Current design documents are authoritative for hosted inference, server-side API-key handling, and task-relevant context transmission; the older answers remain historical records.
+
 ## Context Loaded
 
 - Approved requirements, vision, technical environment, and execution plan.
 - Approved personas and user stories, including the Economics major-change and ORIE graduation-preparation outcomes.
-- Existing project constraints: Python 3.12+, Streamlit, local Ollama with `qwen3:8b`, Pydantic, `httpx`, and read-only HTTPS calls to Cornell Roster, CU Reviews, and Cornell Programs Catalog sources.
+- Current project constraints: Python 3.12+, local FastAPI/Uvicorn UI server, hosted Ollama Cloud `gemma4:31b` through a server-side key, Pydantic, `httpx`, and read-only HTTPS calls to Cornell Roster, CU Reviews, and Cornell Programs Catalog sources.
 - Program requirement coverage: curated requirement data is expected for every Cornell undergraduate program listed in the Cornell Programs Catalog. The input documents identify catalog web scraping as the acquisition approach; design will specify a validated, source-cited, read-only repository and surface missing or uncertain coverage.
 - Privacy and trust constraints: student information remains only in the active chat/application session and is not persisted or sent to external services. Results must be validated and source-grounded to support user trust.
 - Security Baseline is enabled at limited prototype-standard scope. Resiliency Baseline is disabled. Property-Based Testing is partially enabled and does not determine application component boundaries.

@@ -14,20 +14,22 @@ Method signatures below are high-level contracts. Detailed matching algorithms, 
 
 Source URL validation is constrained to approved hosts in implementation. SessionSnapshot must not be serialized to persistent storage or logs.
 
-## Streamlit UI and Session State
+## FastAPI Web UI and Session State
 
-- render_chat() -> None: collect current message and render conversation.
-- read_session_snapshot() -> SessionSnapshot: build a typed snapshot from local session memory only.
-- render_response(response: AssistantResponse) -> None: display message, citations, uncertainty, and findings.
-- clear_session() -> None: release profile and plan state when session ends or is reset.
+For the demo, serve either of the two fixed-size local decorative shells specified in the Unit 4 scope (Class Roster or Programs of Study). Both call the same chat/model interface; shell selection changes presentation only and has no Cornell runtime dependency. The server binds to loopback and uses in-memory anonymous sessions only.
+
+- serve_demo(shell_id: ShellId) -> FastAPI: serve the selected page and shared static assets.
+- respond(request: ChatRequest, session: ActiveSession) -> AssistantResponse: construct the typed snapshot and call Unit 3 once for the new message.
+- render_response(response: AssistantResponse) -> JSON: serialize only the typed response fields approved for display.
+- clear_session(session_id: str) -> None: release profile, transcript, plan, and quiz state on explicit end/reset or idle expiry.
 
 ## Agent Service and Tool Registry
 
-- respond(snapshot: SessionSnapshot, message: str) -> AssistantResponse: call local Ollama, process validated fixed-tool calls, coordinate placement quiz generation/delivery/evaluation, and return a cited typed response.
+- respond(snapshot: SessionSnapshot, message: str) -> AssistantResponse: call hosted Ollama Cloud `gemma4:31b`, process validated fixed-tool calls, coordinate placement quiz generation/delivery/evaluation, and return a cited typed response.
 - generate_placement_quiz(context: PlacementContext, sequence: Sequence[CourseRecord]) -> PlacementQuiz: generate a bounded quiz and matching key/rubric from supplied evidence, validate the result, and report insufficient evidence instead of fabricating questions.
 - list_tools() -> Sequence[ToolDefinition]: expose only fixed approved tool definitions.
 - dispatch_tool(name: ToolName, arguments: Mapping[str, object]) -> ToolResult: validate tool and arguments, then dispatch; reject unknown tools and malformed arguments without network access.
-- Plan Evidence Review Agent — review_plan_evidence(plan: ProposedPlan, deterministic_result: PlanValidationResult, evidence: Sequence[CourseRecord | RequirementGroup]) -> AdvisoryPlanReviewResult: make a separate local Ollama review using only supplied plan/check/evidence context; return cited concerns, uncertainty, or no additional concern. This logical agent role is advisory and cannot override deterministic validation; it has no tools or network access.
+- Plan Evidence Review Agent — review_plan_evidence(plan: ProposedPlan, deterministic_result: PlanValidationResult, evidence: Sequence[CourseRecord | RequirementGroup]) -> AdvisoryPlanReviewResult: make a separate hosted Ollama Cloud `gemma4:31b` review using only supplied plan/check/evidence context; return cited concerns, uncertainty, or no additional concern. This logical agent role is advisory and cannot override deterministic validation; it has no tools or network access.
 
 ## Source Adapters
 
@@ -44,7 +46,7 @@ Sentiment is a derived measure, separate from source-provided quality/difficulty
 - scrape_program_index() -> SourceResult[Sequence[ProgramIndexEntry]]: parse the catalog table of currently offered undergraduate programs; retain citation and retrieval time.
 - parse_program_page(entry: ProgramIndexEntry) -> SourceResult[ProgramRequirementRecord]: extract requirements into structured fields and retain legacy remarks with source location and retrieval time.
 - validate_catalog_snapshot(snapshot: CatalogSnapshot) -> CatalogValidationReport: compare parsed programs with index and report gaps, duplicates, invalid records, and transitional remarks requiring review.
-- get_program(program_id: ProgramId) -> ProgramRequirementRecord | None; list_programs() -> Sequence[ProgramRequirementRecord]; coverage_report() -> CatalogCoverageReport.
+- get_program(program_id: ProgramId) -> ProgramRequirementRecord | None; search_programs(query: str, max_results: int = 5) -> Sequence[ProgramRequirementRecord]; list_programs() -> Sequence[ProgramRequirementRecord]; coverage_report() -> CatalogCoverageReport. Agent-facing catalog tools use bounded search/exact lookup rather than full listing.
 
 The repository exposes structured curated records and coverage status only. Refresh is intermittent between semester transitions. Each re-scraped candidate is validated and then presented for a straightforward human review before it becomes active. The review does not require a heavyweight approval workflow; it checks the new structured requirements and any flagged legacy remarks.
 
@@ -54,19 +56,19 @@ The repository exposes structured curated records and coverage status only. Refr
 - validate_plan(request: PlanValidationRequest) -> PlanValidationResult: return known violations and status; unresolved issues prevent a validated status.
 - build_or_refine_plan(request: PlanningRequest) -> PlanningResult: orchestrate approved adapters/repositories, mapping, and validation for a new or revised plan.
 
-The agent service invokes `review_plan_evidence` after deterministic validation for a new or revised plan and passes the separate result to the UI. If the local model call fails, the deterministic result is retained and the missing advisory review is disclosed.
+The agent service invokes `review_plan_evidence` after deterministic validation for a new or revised plan and passes the separate result to the UI. If the hosted model call fails, the deterministic result is retained and the missing advisory review is disclosed.
 - assess_placement(request: PlacementAssessmentRequest) -> PlacementAssessmentResult: evaluate placement quiz answers for a course sequence and return an explainable suggested starting point with uncertainty; this is informational, not an official placement decision.
 
 ## Placement Quiz Interaction
 
-- begin_placement_assessment(context: PlacementContext) -> PlacementQuiz: Unit 3 retrieves relevant sequence evidence and locally generates a 10–15 question multiple-choice quiz, matching answer key, and score-band rubric for the chosen sequence; design for about 10 minutes for someone experienced with the subject, validate evidence references and contract bounds, and withhold the key/rubric from display.
+- begin_placement_assessment(context: PlacementContext) -> PlacementQuiz: Unit 3 retrieves relevant sequence evidence, sends the minimum required context to hosted Ollama Cloud `gemma4:31b` for 10–15 multiple-choice questions, matching answer key, and score-band rubric, then validates evidence references and contract bounds and withholds the key/rubric from display.
 - submit_placement_answers(quiz_id: QuizId, answers: Sequence[PlacementAnswer]) -> PlacementAssessmentResult: on completion, pass the Unit 3-generated quiz/key/rubric, answers, and cited sequence evidence to Unit 2 for deterministic scoring; return its suggested starting point, rationale, citations, and uncertainty.
 - decline_placement_assessment(quiz_id: QuizId) -> PlacementOutcome: return an unresolved/uncertain outcome so the agent can ask for relevant background or explain the limitation instead of claiming verified placement.
 
-Unit 3 owns local question/key/rubric generation and conversational delivery; Unit 2 owns deterministic scoring; Unit 4 owns rendering and quiz/answer session state. Quiz state and answers remain only in active local session memory and are not logged, persisted, or sent to external data services.
+Unit 3 owns hosted question/key/rubric generation and conversational delivery; Unit 2 owns deterministic scoring; Unit 4 owns rendering and quiz/answer session state. Quiz state and answers remain only in active local session memory and are not logged, persisted, or sent to public-source adapters; only task-relevant context is sent to hosted inference.
 
 Results are informational, not official academic determinations.
 
 ## Dependency Injection
 
-Construct adapters, repositories, local model client, clock, and service objects at application startup and inject them into the orchestrator and tool handlers. Boundaries use direct Python calls and typed models. No message broker, network service layer, arbitrary URL parameter, or student-data persistence adapter is included.
+Construct adapters, repositories, hosted model client, clock, and service objects at application startup and inject them into the orchestrator and tool handlers. Boundaries use direct Python calls and typed models. No message broker, network service layer, arbitrary URL parameter, or student-data persistence adapter is included.

@@ -2,7 +2,7 @@
 
 ## Design Status and Scope
 
-These patterns realize the explicitly approved Unit 3 NFR Requirements and Functional Design. They use the existing single-process Python application, local Streamlit/Ollama, Pydantic contracts, and Unit 1/2 interfaces. No new service, dependency, model fallback, database, queue, or network endpoint is introduced. Explicit team approval is pending.
+These patterns realize the Unit 3 NFR Requirements and Functional Design as revised for hosted Ollama Cloud `gemma4:31b`. They use the single-process Python application, local FastAPI app, hosted Ollama API, Pydantic contracts, and Unit 1/2 interfaces. FastAPI is Unit 4's loopback browser boundary; Unit 3 remains an in-process typed interface. No additional remote service, model fallback, database, or queue is introduced. FastAPI/Uvicorn are explicitly authorized by the team for the Unit 4 server.
 
 ## End-to-End Budget and Deadline Propagation
 
@@ -12,11 +12,11 @@ These patterns realize the explicitly approved Unit 3 NFR Requirements and Funct
 - At deadline expiry, stop waiting for the in-flight call, request cancellation/connection close when supported, start no further calls, and ignore late results after finalizing the response. Preserve completed supported results and disclose incomplete operations. Do not claim the underlying model computation was forcibly terminated if the client cannot guarantee cancellation.
 - Include result assembly in the parent deadline; do not restart the timer between model calls, tools, or response formatting.
 
-## Single-Model Local Inference
+## Single Hosted Model Inference
 
-- Use the existing Ollama client with `qwen3:8b` as the only supported model, bound to localhost. No hosted model or student-data transfer is permitted.
+- Use hosted Ollama Cloud `gemma4:31b` as the only supported model through authenticated HTTPS to `ollama.com`. Keep the API key server-side and send only task-relevant context; do not select a fallback model.
 - Apply the remaining task budget to each model call. Do not automatically retry, switch models, or fall back on connection failure, timeout, malformed output, or refusal. Keep the active conversation open and allow a student-initiated retry as a new turn.
-- Request structured output for tool calls and generated quiz packets, parse it into existing typed contracts, and reject invalid names, arguments, schemas, evidence references, or rubric relationships before dispatch/display. Convert invalid output to a typed failure; do not loop to repair it automatically.
+- Ask the model to emit JSON in the prompt for tool-call proposals and generated quiz packets; Ollama Cloud does not support schema-constrained structured outputs. Parse JSON into existing typed contracts and reject invalid names, arguments, schemas, evidence references, or rubric relationships before dispatch/display. Convert invalid output to a typed failure; do not loop to repair it automatically.
 
 ## Fixed Tools and Evidence
 
@@ -28,7 +28,7 @@ These patterns realize the explicitly approved Unit 3 NFR Requirements and Funct
 ## Evidence-Grounded Quiz Generation
 
 - Retrieve relevant sequence evidence before starting the 30-second generation/validation budget.
-- Give local Ollama only the necessary sequence evidence and context. Request 10–15 multiple-choice questions and a matching answer key/score-band rubric, with citations to supplied evidence.
+- Give hosted Ollama Cloud `gemma4:31b` only the necessary sequence evidence and context. Request 10–15 multiple-choice questions and a matching answer key/score-band rubric, with citations to supplied evidence.
 - Validate count, bounds, unique question/choice IDs, key references, rubric coverage, sequence course targets, and citations before delivery to Unit 4. Keep the key/rubric hidden from the student. On incomplete, invalid, unsupported, or late output, deliver no partial quiz and disclose unavailability.
 - Unit 4 renders questions and owns active quiz/answer state. Unit 3 submits the completed packet, answers, and sequence evidence to Unit 2 for deterministic scoring. Structural validation does not prove academic correctness; evaluate grounding and key/rubric alignment in the approved scenario suite.
 
@@ -40,9 +40,9 @@ These patterns realize the explicitly approved Unit 3 NFR Requirements and Funct
 
 ## Failure Mapping and Data Handling
 
-- Map timeout, local Ollama unavailability, malformed tool/model output, invalid calls, and insufficient evidence to explicit typed issues/statuses. User-facing errors omit stack traces, local paths, prompts, and internal details.
+- Map timeout, hosted Ollama Cloud `gemma4:31b` unavailability, malformed tool/model output, invalid calls, and insufficient evidence to explicit typed issues/statuses. User-facing errors omit stack traces, local paths, prompts, and internal details.
 - Preserve completed results when later work fails. A failed quiz generation returns no partial packet; reviewer failure leaves deterministic plan findings intact; source results may remain partial when their contracts allow it.
-- Keep student messages, profile, plans, quiz/key/rubric/answers, student-bearing tool payloads, and model prompts/results in local active memory only. Do not persist or log content; only non-sensitive status/timing metadata may be logged.
+- Keep student messages, profile, plans, quiz/key/rubric/answers, student-bearing tool payloads, and model prompts/results out of persistence and logs. Active session state stays in local memory; only task-relevant context is transmitted to Ollama Cloud. Only non-sensitive status/timing metadata may be logged.
 
 ## Scalability and Availability Applicability
 
@@ -58,9 +58,9 @@ The product is a locally run, single-user prototype without a deployed service t
 | SECURITY-04 | N/A | Unit 3 serves no HTML; Unit 4 owns presentation. |
 | SECURITY-05 | Compliant | Tool inputs and generated packets are bounded and typed-validated. |
 | SECURITY-06 | N/A | No identity/access policies are introduced. |
-| SECURITY-07 | Compliant | Unit 3/Ollama has no arbitrary outbound access; Unit 1 owns fixed-host HTTPS. |
+| SECURITY-07 | Compliant | Unit 3 calls only the fixed Ollama Cloud API host; model output cannot access arbitrary networks, and Unit 1 owns public-source HTTPS calls. |
 | SECURITY-08 | N/A | No authenticated resource endpoint is introduced. |
-| SECURITY-09 | Compliant | No credentials/default accounts; failures disclose bounded status only. |
+| SECURITY-09 | Compliant | No student accounts or default credentials; the Ollama API key is server-configured and not logged; failures disclose bounded status only. |
 | SECURITY-10 | Compliant | Existing pinned stack and lockfile are reused; no dependency is added. |
 | SECURITY-11 | Compliant | Fixed boundaries, input misuse, prompt/data separation, and no public Unit 3 endpoint are designed. |
 | SECURITY-12 | N/A | The product has no accounts or authentication. |

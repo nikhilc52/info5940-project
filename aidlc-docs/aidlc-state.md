@@ -4,7 +4,7 @@
 
 - Project: info5940-project
 - Project type: Greenfield
-- Current stage: CONSTRUCTION — Unit 3 Code Generation complete; Unit 4 Functional Design is next
+- Current stage: CONSTRUCTION — Build and Test complete and approved; Operations is intentionally not started at the user's direction
 - Scope: Develop a locally run Course AIdvisor as defined in the approved requirements and execution plan.
 - Rule details resolved to: aidlc-rules/aws-aidlc-rule-details/ (standard paths absent).
 
@@ -45,7 +45,7 @@
 - [x] NFR Design — Unit 3: deadline clarification answered; design artifacts explicitly approved by the team on 2026-12-11.
 - [x] Code Generation Planning — Unit 3: detailed plan explicitly approved by the user on 2026-12-11.
 - [x] Code Generation — Unit 3: implementation and focused tests generated; generated code explicitly approved by the user on 2026-12-11. Tests were not run.
-- [ ] Functional Design — Unit 4: next per-unit stage; planning has not started.
+- [x] Functional Design — Unit 4: all 13 clarification answers incorporated; artifacts explicitly approved by the user on 2026-12-11.
 
 ## Document Setup Plan
 
@@ -76,14 +76,58 @@
 
 ## Next Step
 
-Requirements, workflow planning, user stories, application design, and units generation were explicitly approved on 2026-11-21. Unit 1 Functional Design, NFR Requirements, NFR Design, and Code Generation were approved on 2026-12-10. Unit 2 Functional Design was approved on 2026-12-11 after adding placement answer evaluation for J1-S2. The team requested a backup local model review of proposed plans. The requirements/story and Unit 2 Functional Design revisions separating machine-checkable deterministic findings from evidence-bounded advisory findings were explicitly approved on 2026-12-11. Unit 2 NFR answer B sets placement answer evaluation under 5 seconds after answers/evidence are available, excluding quiz delivery, the separate Unit 3 plan-review call, and Unit 4 rendering. NFR Requirements were explicitly approved on 2026-12-11. Unit 2 NFR Design was explicitly approved on 2026-12-11. The Unit 2 Code Generation plan was explicitly approved on 2026-12-11. The proposed requirements/story and Unit 2 Functional Design revisions concerning advisory plan review were explicitly approved on 2026-12-11. Unit 2 Code Generation was explicitly approved on 2026-12-11. Unit 3 Functional Design artifacts were revised to explicitly assign evidence-grounded placement quiz/key/rubric generation to Unit 3; Unit 2 evaluates answers and Unit 4 owns question display and quiz/answer session state. The team explicitly approved the design on 2026-12-11. All three Unit 3 NFR questions were answered and NFR/tech-stack artifacts explicitly approved on 2026-12-11. The team answered the NFR Design deadline question by selecting stop-waiting at the applicable deadline, preserving completed results, and disclosing incomplete work; Unit 3 NFR Design was explicitly approved on 2026-12-11. Unit 3 Code Generation plan is approved and the generated implementation awaits explicit code review approval. Build and Test waits until all four units are complete.
-
+The approved requirements set minimums of 80% line and 70% branch coverage for deterministic code in Units 1–3. The initial coverage measurement below target was superseded after test expansion. Final results: Unit 1 88.66% line / 70.56% branch, Unit 2 92.21% / 76.29%, and Unit 3 84.68% / 70.69%; all pass. Build and Test is complete and approved. Operations has not started, per the user's explicit instruction.
 ## Workflow Planning Summary
 
 - **Stages recommended to execute**: User Stories, Workflow Planning, Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, Code Generation, Build and Test.
 - **Stages assessed to skip**: Reverse Engineering (greenfield, already assessed), Infrastructure Design (local prototype), Operations (placeholder).
-- **Current gate**: Unit 3 Functional Design, NFR Requirements, NFR Design, Code Generation plan, and generated code are explicitly approved. Unit 3 tests were not run. Unit 1 is complete; Unit 3's task-specific registration and composition of Unit 1/2 tools remains integration work for full story completion. Unit 4 Functional Design is next; Build and Test remains after all units are complete.
+- **Current gate**: Build and Test is complete and approved. Operations remains unstarted at the user's explicit direction.
 
-## Current Unit 3 Gate
+## Current Unit 4 FastAPI Revision Gate
 
-The Unit 3 Code Generation plan and generated code were explicitly approved on 2026-12-11. Focused tests were created but not run. Unit 1 is complete and its typed capabilities are available; Unit 3 owns composing and registering the task-appropriate Unit 1/2 functions as fixed tools for the agent, including assembling the evidence needed for each task. Unit 4 Functional Design is the next per-unit stage. Build and Test remains scheduled after all four units are complete.
+Unit 1–3 are complete. Unit 4 FastAPI Functional Design, NFR Requirements, NFR Design, Code Generation Plan, and generated code were explicitly approved on 2026-12-12. The initial Build and Test run passed its package build, 70-test suite, and dependency audit; coverage was initially short of target. After additional tests, the full 148-test suite passes and all three units meet coverage targets. The user approved Build and Test on 2026-12-12. Operations is intentionally not started.
+
+- [x] NFR Requirements — Unit 4: artifacts explicitly approved by the user on 2026-12-11.
+- [x] NFR Design — Unit 4: artifacts explicitly approved by the user on 2026-12-11.
+- [x] Code Generation Planning — Unit 4: detailed plan explicitly approved by the user on 2026-12-11.
+- [x] Code Generation — Unit 4 (original Streamlit version): UI code was generated under the earlier approved plan; this implementation is superseded by the team's FastAPI decision and is not the current target.
+- [x] Unit 4 NFR Requirements revision — FastAPI and screenshot-guided HTML/CSS/JavaScript: artifacts approved by the user on 2026-12-12.
+- [x] Unit 4 NFR Design revision — FastAPI session/API/security patterns: artifacts explicitly approved by the user on 2026-12-12.
+- [x] Unit 4 Code Generation Planning revision — FastAPI implementation: detailed plan explicitly approved by the user on 2026-12-12.
+- [x] Unit 4 Code Generation — FastAPI version: all 13 plan steps and requested UI refinements are complete; explicitly approved by the user on 2026-12-12.
+- [x] Build and Test: package build and dependency audit pass; the expanded full suite has 148 passing tests. All Units 1–3 meet approved 80% line / 70% branch targets (U1 88.66% / 70.56%; U2 92.21% / 76.29%; U3 84.68% / 70.69%). Coverage instrumentation and CI enforcement are configured. Awaiting explicit approval before Operations.
+## Hosted Gemma Documentation Reconciliation
+
+- [x] Inventory current model assumptions and distinguish active documents from historical decisions/plans.
+- [x] Update README, vision, requirements, technical environment, stories, application design, and dependency/flow summaries for hosted Ollama Cloud `gemma4:31b`.
+- [x] Update Unit 2 and Unit 3 NFR/design documentation to describe transient task-relevant context, fixed-host requests, typed validation, deterministic scoring, and model-failure behavior.
+- [x] Update Unit 4 integration requirements to disclose hosted processing while retaining local transient browser/session behavior.
+- [x] Update code-generation summaries and add supersession notes to affected historical plans/questions without rewriting historical answers or checkboxes.
+- [x] Preserve `audit.md` as append-only and record this reconciliation.
+- [x] Complete final stale-reference and whitespace review.
+
+Current decision: hosted Ollama Cloud `gemma4:31b` is the only supported model. The student-facing app has no login; the developer configures `OLLAMA_API_KEY` server-side. Only task-relevant academic context is sent to the fixed Ollama API host. Unit 2 remains deterministic. The current Unit 3 client already targets this hosted API. No tests were added or run during Unit 4 FastAPI code generation. The initial Build and Test run added five Unit 4 checks and passed 70 tests; later coverage work expanded the full suite to 148 passing tests and all unit targets pass. The dependency audit passes after the lxml 6.1.0 update. The user approved Build and Test; Operations remains unstarted by explicit request.
+
+## Hosted Gemma Code Generation
+
+- [x] Code-generation plan explicitly approved by the user on 2026-12-12.
+- [x] Confirm current Unit 3 Ollama client and model composition already target hosted `gemma4:31b`; no transport rewrite was needed.
+- [x] Add hosted-processing notice to the current runnable UI and update the model evaluation inventory wording.
+- [x] Document server-side `OLLAMA_API_KEY` configuration and provide a credential-free `.env.example` reference.
+- [x] Add direct formatting for single-tool course lookups and user-safe live tool progress/status display; do not expose hidden reasoning or tool arguments.
+- [x] Reconcile code summary, plan, state, and audit trail.
+- [x] Review diff and whitespace; tests not run.
+- [x] Follow up on CU Reviews sentiment feedback by mapping the current review `text` field into the typed review record and preserving older text aliases.
+- [x] Follow up on citation presentation feedback by carrying nested provenance to the UI, removing inline source placeholders, and linking CU Reviews course pages in the source section.
+- [x] Replace model-facing full-catalog listing with bounded local title/ID search and exact program lookup.
+- [x] Route prerequisite questions through Gemma synthesis to interpret full course descriptions alongside explicit roster prerequisites.
+- [x] Align placement quiz generation instructions and schema, parse harmless JSON wrappers, validate citation values, and classify hosted-model timeouts accurately.
+- [x] Register conversational placement quiz generation, retrieve only the explicit course sequence, and reuse the quiz panel's hidden-key session renderer.
+- [x] Scope placement questions to prerequisite-course topics for the final target course; exclude the target course description and fail safely when prerequisite evidence is insufficient.
+- [x] Show the quiz weighted score, target-course readiness threshold, and rubric score-band criteria after submission while keeping answer keys/item-level rubric hidden.
+- [x] Carry typed plan-request state across chat turns, route plan workflows with the extended budget, and iteratively feed tool evidence into subsequent planning decisions.
+- [x] Require roster-confirmed scheduled courses and a starting term in generated plans; turn assumed-offering validation errors into explicit recovery guidance.
+- [x] Distinguish hosted planning response-contract failures with bounded diagnostics that omit raw model output and rejected values; validate tool calls before dispatch.
+- [x] Preserve and display a typed plan result when only Gemma's final narration fails contract validation; keep indeterminate validation explicit.
+- [x] Suppress individual prerequisite/catalog indeterminate findings in the plan display while retaining the overall status.
+- [x] Unit 4 FastAPI generated code was explicitly approved on 2026-12-12. The earlier Build and Test snapshot recorded 70 passing tests; superseded final results are 148 passing tests, all three coverage targets met, successful package build, clean dependency audit, and manual checks reported passing by the user. Build and Test was approved; Operations is intentionally not started.

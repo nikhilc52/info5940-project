@@ -1,5 +1,6 @@
 """Bounded, immutable source result contracts."""
 
+import re
 from datetime import datetime, timezone
 from enum import StrEnum
 from typing import Generic, TypeVar
@@ -43,7 +44,7 @@ class SourceCitation(BaseModel):
             raise ValueError("citation must be an HTTPS URL without embedded credentials")
         approved = {
             "cornell_roster": ("classes.cornell.edu", ("/browse/roster/", "/api/2.0/")),
-            "cu_reviews": ("www.cureviews.org", ("/api/courses/get-by-info", "/api/courses/get-reviews")),
+            "cu_reviews": ("www.cureviews.org", ("/api/courses/get-by-info", "/api/courses/get-reviews", "/course/")),
             "cornell_programs_catalog": ("catalog.cornell.edu", ("/programs/",)),
         }
         source_name = info.data.get("source_name")
@@ -52,6 +53,9 @@ class SourceCitation(BaseModel):
         host, prefixes = approved[source_name]
         if parsed.hostname != host or not any(parsed.path.startswith(prefix) for prefix in prefixes):
             raise ValueError("citation host or path is outside its source allowlist")
+        if source_name == "cu_reviews" and parsed.path.startswith("/course/"):
+            if not re.fullmatch(r"/course/[A-Z]{2,6}/\d{4}[A-Za-z]?", parsed.path):
+                raise ValueError("CU Reviews course citation path is invalid")
         return value
 
     @field_validator("retrieved_at")

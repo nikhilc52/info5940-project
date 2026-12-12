@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import tempfile
 from collections import Counter
 from pathlib import Path
@@ -10,6 +11,18 @@ from typing import Iterable
 from ..catalog_models import (CatalogCoverageReport, CatalogFinding, CatalogReviewDecision,
     CatalogSnapshot, ProgramRequirementRecord)
 from ..contracts import IssueCode, SourceCitation, SourceIssue
+
+
+_PROGRAM_QUERY_STOP_WORDS = {
+    "a", "about", "an", "and", "are", "available", "can", "degree", "degrees",
+    "find", "for", "in", "list", "major", "majors", "me", "minor", "minors",
+    "of", "offerings", "program", "programs", "search", "show", "the", "to",
+    "undergraduate", "what", "which", "you",
+}
+
+
+def _catalog_terms(value: str) -> tuple[str, ...]:
+    return tuple(re.findall(r"[a-z0-9]+", value.casefold()))
 
 
 def build_snapshot(candidate_id: str, index_citation: SourceCitation, expected_ids: Iterable[str],
@@ -87,6 +100,30 @@ class CuratedProgramRepository:
 
     def get_program(self, program_id: str) -> ProgramRequirementRecord | None:
         return next((record for record in self._records() if record.entry.program_id == program_id), None)
+
+    def search_programs(self, query: str, *, max_results: int = 5) -> tuple[ProgramRequirementRecord, ...]:
+        """Search program titles/IDs locally and return only matching records."""
+        if not 1 <= max_results <= 10:
+            raise ValueError("max_results must be between one and ten")
+        query_terms = _catalog_terms(query)
+        if not query_terms:
+            return ()
+        meaningful_terms = tuple(term for term in query_terms if term not in _PROGRAM_QUERY_STOP_WORDS)
+        terms = meaningful_terms or query_terms
+        normalized_query = " ".join(query_terms)
+        matches: list[tuple[int, str, ProgramRequirementRecord]] = []
+        for record in self._records():
+            program_id = " ".join(_catalog_terms(record.entry.program_id.replace("-", " ")))
+            title = " ".join(_catalog_terms(record.entry.name))
+            searchable = f"{title} {program_id}"
+            matched_terms = sum(term in searchable for term in terms)
+            if matched_terms != len(terms):
+                continue
+            exact_phrase = normalized_query in title or normalized_query in program_id
+            score = (100 if exact_phrase else 10) + matched_terms
+            matches.append((score, record.entry.name.casefold(), record))
+        matches.sort(key=lambda item: (-item[0], item[1], item[2].entry.program_id))
+        return tuple(record for _, _, record in matches[:max_results])
 
     def list_programs(self) -> tuple[ProgramRequirementRecord, ...]:
         return self._records()

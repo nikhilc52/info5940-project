@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Programs of Study · Course AIdvisor</title>
+  <link rel="stylesheet" href="/static/app.css"><link rel="stylesheet" href="/static/modern.css"><script defer src="/static/app.js"></script>
+</head>
+<body data-shell="programs-of-study">
+  <header class="registrar"><span class="registrar-name">Cornell University Registrar</span><span class="registrar-crest" aria-hidden="true">CORNELL<br>UNIVERSITY<br>1865</span><nav aria-label="Decorative registrar navigation"><span>Colleges &amp; Schools</span><span>Programs</span><span>Courses</span><span>Menu</span></nav></header>
+  <div class="program-layout"><aside class="program-nav" aria-label="Decorative programs navigation"><h2>Programs of Study</h2><span>Overview</span><span>Colleges and Schools</span><span>Majors</span><span>Minors</span><span>Search Programs</span><p>Navigation is decorative in this demo.</p></aside>
+    <main class="assistant-card">
+      <div class="assistant-heading"><div><h1>Course AIdvisor</h1><p>Explore Cornell courses and programs, or think through a possible course plan.</p></div><button id="reset" class="secondary" type="button" data-testid="reset-session">End conversation · Clear session</button></div>
+      <div class="privacy" role="note">This assistant uses hosted Ollama Cloud (Gemma 4 31B). Only information relevant to your current request is sent for processing. Do not enter passwords, NetIDs, or other sensitive credentials.</div>
+      <section id="transcript" class="transcript" aria-label="Conversation" aria-live="polite"></section>
+      <details class="quiz-panel"><summary>Placement quiz · optional</summary><form id="quiz-start" data-testid="quiz-start"><label>Placement goal<input name="label" required maxlength="200" placeholder="e.g., Readiness for MATH 2210"></label><label>Roster term<input name="term" required value="FA26" pattern="(FA|WI|SP|SU)\d{2}"></label><label>Prerequisite course(s), then target course<input name="codes" required placeholder="e.g., MATH 1110, MATH 2210"><small>List prerequisite course(s) first and the target course last. Quiz questions cover prerequisite topics.</small></label><button type="submit">Prepare quiz</button></form></details>
+      <form id="chat-form" class="composer" data-testid="chat-form"><label class="visually-hidden" for="message">Your message</label><textarea id="message" maxlength="8000" rows="2" required placeholder="Ask about courses or academic planning…"></textarea><button id="send" type="submit" data-testid="send-message">Send</button></form>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+</body></html>

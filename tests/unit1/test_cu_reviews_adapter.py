@@ -55,3 +55,28 @@ def test_identity_429_respects_retry_after_before_retry():
     assert route.call_count == 2
     assert 2.0 in waits
     assert result.completeness == Completeness.COMPLETE
+
+
+@pytest.mark.parametrize("identity", [{}, {"result": None}, {"result": {"courseId": []}}])
+@respx.mock
+def test_malformed_identity_response_is_safely_unavailable(identity):
+    respx.post(IDENTITY_URL).mock(return_value=httpx.Response(200, json=identity))
+    result = get_reviews(CourseIdentityQuery(subject="INFO", number="1200"), deadline=100,
+                         monotonic=lambda: 1.0, sleep=lambda _: None)
+    assert result.completeness == Completeness.UNAVAILABLE
+    assert result.issues[0].code.value == "response_invalid"
+
+
+@respx.mock
+def test_review_collection_keeps_valid_entries_and_marks_malformed_records():
+    respx.post(IDENTITY_URL).mock(return_value=httpx.Response(200, json={"result": {"_id": "c1"}}))
+    respx.post(REVIEWS_URL).mock(return_value=httpx.Response(200, json={"result": [
+        {"id": "ok", "text": "clear explanation", "difficulty": "2"},
+        {"id": "bad", "text": 42}, None,
+    ]}))
+    result = get_reviews(CourseIdentityQuery(subject="INFO", number="1200"), deadline=100,
+                         monotonic=lambda: 10.0, sleep=lambda _: None)
+    assert len(result.data) == 1
+    assert result.data[0].difficulty == 2
+    assert result.completeness == Completeness.PARTIAL
+    assert len(result.issues) == 2

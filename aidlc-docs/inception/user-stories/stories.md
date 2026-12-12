@@ -2,7 +2,7 @@
 
 > **Status:** Generated from the explicitly approved story-generation plan; stories and personas explicitly approved on 2026-11-21.
 
-> **Revision note (2026-12-11):** The team explicitly approved the plan-review acceptance criteria below, adding deterministic machine-checkable validation plus an evidence-grounded backup local model review.
+> **Revision note (2026-12-12):** The team selected hosted Ollama Cloud `gemma4:31b`. The plan-review acceptance criteria below use the same hosted model as an advisory reviewer; task-relevant context is disclosed to the student before inference.
 
 Stories are grouped by the three approved MVP journeys and labeled with a primary student persona. The sophomore considering Economics and the ORIE senior now have explicit story coverage within the requirement-checking journey. Each story describes a small student outcome, uses Given/When/Then acceptance scenarios, and traces to approved requirements. Thresholds are retained when the requirements define them. Course, rating, and requirement facts must remain grounded in retrieved or curated sources.
 
@@ -57,8 +57,8 @@ As a first-year student pursuing multiple programs, I want a cited plan that con
 - **Given** the student provides completed courses and selected major or minors, **when** the assistant maps program progress, **then** it distinguishes requirements represented as satisfied from those remaining and cites the curated requirement source.
 - **Given** sufficient source data and student constraints, **when** the assistant generates an MVP plan, **then** it covers no more than four semesters and explains each recommendation using relevant goals, constraints, requirement coverage, course information, and available review data.
 - **Given** a proposed plan contains unresolved prerequisite or forbidden-overlap issues, **when** the plan is presented, **then** the assistant flags them and does not label the plan validated.
-- **Given** deterministic checks have evaluated a proposed plan, **when** the backup local model review examines relevant roster and catalog evidence, **then** it returns any semantic concerns as separate cited advisory findings and cannot override deterministic violations or mark uncertain mappings satisfied.
-- **Given** the local model reviewer is unavailable or lacks evidence, **when** the plan is presented, **then** the assistant discloses that the advisory review was unavailable or inconclusive and preserves the deterministic result separately.
+- **Given** deterministic checks have evaluated a proposed plan, **when** the backup hosted model review examines relevant roster and catalog evidence, **then** it returns any semantic concerns as separate cited advisory findings and cannot override deterministic violations or mark uncertain mappings satisfied.
+- **Given** the hosted model reviewer is unavailable or lacks evidence, **when** the plan is presented, **then** the assistant discloses that the advisory review was unavailable or inconclusive and preserves the deterministic result separately.
 - **Given** an evaluated plan is counted against the approved plan-validity target, **when** validity is measured, **then** success requires at least 95% of evaluated plans to pass deterministic checks for machine-checkable prerequisites, forbidden overlaps, and explicitly represented requirement rules; advisory reviewer findings are evaluated separately.
 
 ### J1-S5 — Refine and recheck a plan
@@ -73,15 +73,16 @@ As a student, I want to change a course or constraint and ask why an option was 
 - **Given** a plan is revised, **when** deterministic checks and the backup evidence review rerun, **then** the response separates machine-check results from model-generated advisory concerns and cites the evidence for each concern.
 - **Given** the student asks why a course was recommended, **when** the assistant explains, **then** it ties the rationale to the student's stated goals, constraints, requirement coverage, and available cited source data.
 
-### J1-S6 — Keep academic planning private and local
+### J1-S6 — Keep academic planning transient and limited
 
-As a student sharing academic history, I want my profile and plan to stay within my active local session so that I can use the assistant without account or cloud storage.
+As a student sharing academic history, I want my profile and plan to remain transient and only the necessary context to be shared for inference, so that I can use the assistant without persistent accounts or history.
 
 **Requirements:** FR-05, NFR-07, NFR-08, NFR-09, NFR-10, NFR-11.
 
 **Acceptance criteria:**
 
-- **Given** a student enters academic information, **when** the assistant uses the local model and approved public data sources, **then** academic profile and plan information are not sent to a hosted LLM or external service.
+- **Given** a student enters academic information, **when** the assistant uses `gemma4:31b`, **then** only task-relevant context is sent to Ollama Cloud and the interface discloses hosted processing.
+- **Given** a student is about to use a model-powered feature, **when** the UI explains the service, **then** it clearly states that task-relevant academic context is processed by hosted Ollama Cloud `gemma4:31b`.
 - **Given** a student starts using the product, **when** profile details are requested, **then** the assistant does not request a name, NetID, Cornell credentials, or password.
 - **Given** the active session ends, **when** its state is cleared, **then** the profile and plan are discarded and are not available as cross-session history.
 

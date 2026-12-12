@@ -15,3 +15,4 @@ Define Unit 2 performance, privacy/security, maintainability, and testability re
 - [x] Generate Unit 2 `nfr-requirements.md` and `tech-stack-decisions.md`.
 - [x] Validate consistency, content, and extension compliance; present artifacts for explicit review approval.
 - [x] Receive explicit team approval of the Unit 2 NFR Requirements artifacts on 2026-12-11; record approval and advance to NFR Design.
+> **Model-change update (2026-12-12):** The local-only processing and no-student-data-transfer assumptions recorded below predate the selected hosted Ollama Cloud `gemma4:31b` reviewer. Unit 2 remains deterministic and makes no model call; Unit 3 may send task-relevant context to the hosted model under the current requirements.

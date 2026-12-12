@@ -4,7 +4,7 @@
 
 ### Scope
 - **Project type**: Greenfield; no application code exists yet.
-- **Primary changes**: Build a locally run conversational academic planning assistant, including its Streamlit interface, agent orchestration, data-source tools, requirement mapping, plan validation, and test suite.
+- **Primary changes**: Build a locally run conversational academic planning assistant, including its FastAPI-served local web interface, agent orchestration, data-source tools, requirement mapping, plan validation, and test suite.
 - **Affected components**: New application components only. No existing package or deployment stack requires migration.
 
 ### Change Impact Assessment
@@ -15,9 +15,9 @@
 - **NFR impact**: High relevance. Grounding, citations, local-only student data, input validation, privacy, performance, and evaluation targets shape design and implementation.
 
 ### Risk Assessment
-- **Risk level**: High. Incorrect prerequisite or requirement advice could mislead students; data sources and small local models impose uncertainty.
+- **Risk level**: High. Incorrect prerequisite or requirement advice could mislead students; public data gaps and hosted model uncertainty require citations, disclosure, and deterministic checks.
 - **Rollback complexity**: Easy for a local prototype; changes can be reverted without production migration.
-- **Testing complexity**: Complex. Requires deterministic validation and mocked integrations plus local-model scenario evaluation and manual usability/performance checks.
+- **Testing complexity**: Complex. Requires deterministic validation and mocked integrations plus hosted Gemma scenario evaluation and manual usability/performance checks.
 
 ## Workflow Visualization
 
@@ -101,7 +101,7 @@ flowchart TD
 - **Available effort**: Approximately 5 team hours per week.
 - **Planning window**: November 21 through December 16, 2026 (about 3.5 weeks, or approximately 17.5 team hours).
 - **Total planned stages**: 12 active stages, including always-execute Code Generation and Build and Test; Operations remains a placeholder.
-- **Schedule assumption**: This is a compressed estimate based on roughly 17.5 available team hours. It assumes prompt decisions at approval gates and a tightly scoped MVP; substantial local-model evaluation or integration issues may require reducing scope or revising the date.
+- **Schedule assumption**: This is a compressed estimate based on roughly 17.5 available team hours. It assumes prompt decisions at approval gates and a tightly scoped MVP; hosted-model evaluation or integration issues may require reducing scope or revising the date.
 
 ## Success Criteria
 

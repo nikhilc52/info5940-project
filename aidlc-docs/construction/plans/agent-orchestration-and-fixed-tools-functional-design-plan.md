@@ -1,5 +1,7 @@
 # Functional Design Plan: Agent Orchestration and Fixed Tools
 
+> **Superseded model baseline (2026-12-12):** This approved plan was written for local Ollama. Current functional design uses hosted Ollama Cloud `gemma4:31b` and task-relevant context transmission; completed checklist items below record the earlier design stage.
+
 ## Plan Status
 
 Functional Design artifacts, including the explicit Unit 3 placement quiz generation scope, were explicitly approved by the team on 2026-12-11. Unit 3 design scope includes grounded quiz and key/rubric generation, multi-turn agent orchestration, and its interfaces with Unit 2 evaluation and Unit 4 session/UI ownership.

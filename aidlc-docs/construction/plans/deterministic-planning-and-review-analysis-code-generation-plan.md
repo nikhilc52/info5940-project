@@ -13,7 +13,7 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 - **Documentation location:** `aidlc-docs/construction/deterministic-planning-and-review-analysis/code/` (Markdown only).
 - **Unit 2 responsibility:** Placement answer evaluation, requirement mapping, deterministic prerequisite/overlap/structured-rule validation, bounded plan assembly/refinement, and local review sentiment.
 - **Stories:** J1-S2, J1-S3, J1-S4, J1-S5, J2-S1 through J2-S6, and J3-S1, as applicable to Unit 2's capability boundary.
-- **Dependencies:** Unit 1 Pydantic contracts, citations, course/review/requirement records, source result states, and read-only active catalog repository. Unit 3 owns conversation/tool orchestration and the local Ollama Plan Evidence Review Agent. Unit 4 owns UI and active session state.
+- **Dependencies:** Unit 1 Pydantic contracts, citations, course/review/requirement records, source result states, and read-only active catalog repository. Unit 3 owns conversation/tool orchestration and the hosted Ollama Cloud `gemma4:31b` Plan Evidence Review Agent. Unit 4 owns UI and active session state.
 - **Integration:** Direct typed Python calls in one process. No REST/API layer, database, new source adapter, or separate deployment is part of Unit 2.
 - **Approved stack:** Python 3.12+, Pydantic 2.12, pytest 9.2, uv, and existing Hypothesis 6.148.2 development dependency. Do not add dependencies.
 - **NFR constraints:** Placement evaluation under 5 seconds after answers/evidence are available; complete multi-semester planning under 180 seconds including applicable retrieval and the provisional reviewer call. Reviewer call is Unit 3 scope, invoked once automatically per completed plan review, with no retry and a maximum of 30 seconds within the overall budget. Preserve deterministic results if review is inconclusive/unavailable. No student-content persistence or logging; only non-sensitive status/timing metadata may be logged.
@@ -50,7 +50,7 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 - [x] Create `src/aidvisor/planning/contracts.py` with immutable Pydantic request/result and finding types for mapping, plan validation/assembly/refinement, sentiment, placement assessment, and the separate advisory result.
 - [x] Reuse and type against Unit 1 `CourseRecord`, `ReviewRecord`, `ProgramRequirementRecord`/`RequirementGroup`, `SourceCitation`, `SourceIssue`, and source completeness rather than copying those models.
 - [x] Include explicit status and uncertainty/finding states, citations/provenance, user-entered versus roster-confirmed facts, and bounded inputs/results.
-- [x] Include the separate typed `AdvisoryPlanReviewResult` boundary approved in Unit 2 Functional Design. Do not implement the Unit 3 local model reviewer in Unit 2.
+- [x] Include the separate typed `AdvisoryPlanReviewResult` boundary approved in Unit 2 Functional Design. Do not implement the Unit 3 hosted model reviewer in Unit 2.
 
 ### Step 3 — Implement Deterministic Requirement Mapping
 
@@ -105,7 +105,7 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 ### Step 11 — Document Unit 2 Code and Boundaries
 
 - [x] Create `aidlc-docs/construction/deterministic-planning-and-review-analysis/code/code-generation-summary.md` describing modules, contracts, deterministic rules, story traceability, privacy/performance constraints, and known limitations.
-- [x] Document direct Unit 1 interface reuse and Unit 3/Unit 4 boundaries. State explicitly that Unit 2 does not implement local Ollama orchestration or UI rendering.
+- [x] Document direct Unit 1 interface reuse and Unit 3/Unit 4 boundaries. State explicitly that Unit 2 does not implement hosted Ollama orchestration or UI rendering.
 - [x] Describe how partial horizons, unknown evidence, sentiment sample size, placement uncertainty, and any approved advisory result status are exposed.
 
 ### Step 12 — Review Generated Deliverables Against the Approved Plan
@@ -119,7 +119,7 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 ## Explicit Exclusions
 
 - Unit 1 public-source adapters and curated catalog repository (already generated).
-- Unit 3 conversation/tools and local Ollama reviewer call/prompt; Unit 4 Streamlit UI and session ownership.
+- Unit 3 conversation/tools and hosted Ollama reviewer call/prompt; Unit 4 UI and session ownership (the original Streamlit decision is superseded by the current FastAPI revision).
 - Public source access, hosted services, database/persistence layer, REST API, production deployment, live-source tests, and running tests during Code Generation.
 - Unit 2 implements the approved typed advisory-result boundary only; all Ollama reviewer orchestration, prompts, and UI presentation remain in Unit 3/Unit 4.
 

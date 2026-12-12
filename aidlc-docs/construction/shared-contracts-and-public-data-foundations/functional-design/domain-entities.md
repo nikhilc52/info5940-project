@@ -99,7 +99,7 @@ Contains candidate ID, reviewer decision (`accepted` or `rejected`), review time
 
 ### `CuratedProgramRepository`
 
-Read-only runtime view over the currently active reviewed snapshot. Exposes `get_program(program_id)`, `list_programs()`, and `coverage_report()`; runtime consumers cannot mutate or activate snapshots.
+Read-only runtime view over the currently active reviewed snapshot. Exposes exact `get_program(program_id)`, bounded `search_programs(query, max_results)` over program titles and IDs, `list_programs()` for internal repository consumers, and `coverage_report()`; agent tools use search/exact lookup and do not expose the full listing to the model. Runtime consumers cannot mutate or activate snapshots.
 
 ## Invariants
 

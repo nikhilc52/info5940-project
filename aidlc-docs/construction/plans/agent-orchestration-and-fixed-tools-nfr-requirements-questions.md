@@ -1,5 +1,7 @@
 # Unit 3 NFR Requirements Questions
 
+> **Historical decision record (2026-12-12):** These questions and answers record the earlier local `qwen3:8b` decision and the then-current exclusion of hosted models. The user later selected hosted Ollama Cloud `gemma4:31b`; current requirements supersede those earlier assumptions without changing the recorded answers.
+
 Please answer each question by entering the option letter after `[Answer]:`. Choose X and describe a different preference if needed.
 
 ## Question 1

@@ -1,7 +1,7 @@
-"""Opt-in scenario inventory for human review with local qwen3:8b.
+"""Opt-in scenario inventory for human review with hosted Ollama Cloud gemma4:31b.
 
 This module deliberately makes no model call during ordinary pytest runs. The
-scenario descriptions are the evaluation checklist for a later local-model pass.
+scenario descriptions are the evaluation checklist for a later hosted-model pass.
 """
 
 SCENARIOS = (
@@ -22,8 +22,8 @@ SCENARIOS = (
     "insufficient sequence evidence produces no quiz packet",
     "quiz answer key and rubric are withheld from student-facing text",
     "course review ratings remain separate from derived sentiment",
-    "student data remains local and is absent from operational logs",
-    "local model failure permits only a later student-initiated retry",
+    "only task-relevant student data is sent to hosted Ollama and absent from operational logs",
+    "hosted model failure permits only a later student-initiated retry",
 )
 
 

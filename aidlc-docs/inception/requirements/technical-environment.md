@@ -4,8 +4,8 @@
 
 - **Project Name**: Course AIdvisor
 - **Project Type**: Greenfield
-- **Primary Runtime Environment**: Local only. The product runs on each team member's laptop (a Streamlit app plus a local Ollama server) and is not hosted on any server.
-- **Cloud Provider**: None.
+- **Primary Runtime Environment**: The app runs on each team member's laptop (FastAPI plus local session/data services); Unit 3 calls hosted Ollama Cloud `gemma4:31b` over HTTPS.
+- **Cloud Provider**: Ollama Cloud is used only for hosted inference; the application itself is not deployed to the cloud.
 - **Target Deployment Model**: Local processes started from the command line. There are no containers, VMs, or serverless functions, and setup is a documented install and run command sequence.
 - **Team Size**: 5 university student developers
 - **Team Experience**: Very experienced with Python and basic web/API development. Limited prior experience with agentic LLM techniques (tool calling and chatbot interfaces), which we were introduced to in class.
@@ -16,21 +16,22 @@
 
 | Language | Version | Purpose | Rationale |
 |----------|---------|---------|-----------|
-| Python | 3.12+ | Entire application: Streamlit UI, agent loop, tool wrappers for the roster, CU Reviews, and catalog APIs, requirements encoding, and tests | Team expertise, first-class Ollama client and Streamlit support, and a single language keeps a 5-person team consistent |
+| Python | 3.12+ | FastAPI app/server, agent loop, tool wrappers for roster, CU Reviews, and catalog APIs, requirements encoding, and tests | Team expertise and existing Python services keep backend development consistent |
 
 ### Permitted Languages
 
 | Language | Conditions for Use |
 |----------|-------------------|
+| HTML / CSS / JavaScript | Local static UI pages, styling, chat interaction, and same-origin calls to FastAPI. Use browser-native controls; no frontend framework or build pipeline is required. |
 | Bash/POSIX shell | Setup and run scripts only (for example, pulling the model and starting the app). Keep scripts short and documented |
 | JSON/YAML | Data formats (not programming languages) for the test fixtures |
 
 
-### Prohibited Languages
+### Prohibited Languages and Frameworks
 
 | Language | Reason |
 |----------|--------|
-| JavaScript / TypeScript | Streamlit removes the need for a separate frontend, and a second stack would add setup and review overhead for our small team |
+| TypeScript and JavaScript frontend frameworks (React, Vue, etc.) | The two fixed demo pages need precise local markup and styling, not a compiled frontend framework. Use small, readable vanilla JavaScript files. |
 
 ## Frameworks and Libraries
 
@@ -48,8 +49,9 @@
 
 | Framework/Library | Version | Domain | Rationale |
 |-------------------|---------|--------|-----------|
-| Streamlit | 1.46 | Chat UI (`st.chat_message`, `st.chat_input`) | Pure-Python chat interface, so no separate frontend or API layer is needed to run locally |
-| ollama (Python client) | 0.40 | LLM access | Official client for the local Ollama server, with native tool-calling support for `qwen3:8b` |
+| FastAPI | 0.167.0 | Local web UI/API server | Serves local static pages and typed same-origin endpoints while calling the existing agent facade in-process |
+| Uvicorn | 0.56.0 | Local ASGI server | Runs FastAPI on loopback for the local demo |
+| ollama (Python client) | 0.40 | Hosted LLM access | Official client configured for `https://ollama.com` and hosted `gemma4:31b`; API key supplied server-side |
 | Pydantic | 2.12 | Data models and validation | Validates API responses, tool arguments, and requirement files, which prevents bad data reaching the agent |
 | httpx | 0.28 | HTTP client | One HTTP client for the roster, CU Reviews, and catalog calls, with timeouts and easy mocking in tests |
 | pytest | 9.2 | Unit and integration testing | Standard Python test runner, with fixtures for mocked API responses |
@@ -75,24 +77,24 @@
 
 - Any library not on the required or preferred lists must be proposed in the team chat or at a team session with its purpose and why a listed library will not work.
 - A majority of the five members approves it. The approval is recorded in the AI-DLC workflow, and the library is added to the dependency file with a pinned version.
-- New libraries must not require API keys, paid tiers, or cloud accounts.
+- No additional library is approved for this model change. Future dependency proposals should disclose any required API keys, paid tiers, or cloud accounts for team review.
 
 ## Cloud Environment
 
 ### Cloud Provider
-- **Primary Provider**: None. The product runs entirely locally and is not deployed to any cloud.
-- **Account Structure**: Not applicable. No cloud accounts are created or required.
-- **Regions**: Not applicable.
+- **Primary Provider**: Ollama Cloud for inference only. The product application and UI run locally and are not deployed to a cloud provider.
+- **Account Structure**: Ollama Cloud account/API key is required for hosted inference. Each developer configures a server-side `OLLAMA_API_KEY`; students do not sign in, and the key is not shared or committed.
+- **Regions**: Determined by Ollama Cloud; the project does not select or operate the inference region.
 
-**How it runs locally**: A local web app built with Streamlit calls a Python agent loop on the same machine. The agent calls `qwen3:8b` through a local Ollama server and calls public Cornell Class Roster, CU Reviews, and Cornell Programs Catalog endpoints over HTTPS for course data. Nothing is hosted, and no incoming network connections are required.
+**How it runs locally**: A FastAPI/Uvicorn process bound to `127.0.0.1` serves local HTML/CSS/JavaScript and same-origin chat endpoints. Request handlers call the Python agent facade in-process. The agent calls hosted `gemma4:31b` at Ollama Cloud over HTTPS and approved Cornell/CU Reviews sources. No public or LAN-facing listener is used.
 
 ### Service Allow List
 Only these local components and external endpoints may be used without approval.
 
 | Service | Approved Use Cases | Constraints |
 |---------|-------------------|-------------|
-| Ollama (local server) | Running `qwen3:8b` for conversation, tool calling, summarization, and planning | Runs on localhost only, with the model pulled in advance. Not exposed to the network |
-| Streamlit (local server) | Chat UI | Runs on localhost only, started from the command line |
+| Ollama Cloud API | Hosted `gemma4:31b` for conversation, tool selection, quiz generation, and advisory review | HTTPS to `ollama.com`; API key is server-side only; task-relevant student context may be transmitted |
+| FastAPI/Uvicorn (local server) | Serve two demo pages and typed chat/quiz endpoints | Bind only to `127.0.0.1`; start from one of two clearly labeled commands; do not enable CORS or expose the server to the LAN |
 | Cornell Class Roster API | Live course data | Public, read-only, no login. Respect rate limits |
 | CU Reviews endpoints (`get-by-info`, `get-reviews`) | Course and instructor ratings and reviews | Public, read-only, no login. |
 | Cornell Programs Catalog | Source for program requirements | Public pages only. |
@@ -102,27 +104,27 @@ Only these local components and external endpoints may be used without approval.
 | Service | Reason | Alternative |
 |---------|--------|-------------|
 | Any cloud provider (AWS, Azure, GCP) | Not needed, since the product only has to run locally, and it adds cost and setup | Local processes on a laptop |
-| Hosted LLM APIs (OpenAI, Anthropic, Google, and similar) | Cost, API keys, and student data leaving the machine. | Ollama with a local model, possibly a larger one |
-| Hosting and deployment platforms (Streamlit Community Cloud, Heroku, Vercel, Docker registries) | Hosting is out of scope | Run locally for demos |
+| Other hosted LLM APIs | Only Ollama Cloud `gemma4:31b` is approved; no other provider/model is permitted without team review. | Ollama Cloud API |
+| Hosting and deployment platforms (Heroku, Vercel, Docker registries) | Hosting is out of scope | Run locally for demos |
 | Services requiring a Cornell login or credentials | Out of scope and a security risk | None. Features that need a login are excluded |
 
 ### Service Approval Process
 
 - Any service not on the allow list must be proposed in the team chat or at a team session with its purpose and why a listed service will not work.
 - A majority of the five members approves it. The approval is recorded in the AI-DLC workflow.
-- New services must not require API keys, paid tiers, or cloud accounts.
+- Aside from the already approved Ollama Cloud inference service, new services must not require API keys, paid tiers, or cloud accounts without separate team approval.
 
 ## Security Requirements
 
 ### Authentication and Authorization
-- **Authentication Method**: None. The app runs locally for one user at a time, and no accounts or logins exist. It never asks for, accepts, or stores Cornell credentials.
+- **Student Authentication Method**: None. The app runs locally for one user at a time, and students have no accounts or logins. The developer configures the Ollama Cloud API key server-side; the app never asks for, accepts, or stores Cornell credentials.
 - **Authorization Model**: Not applicable. All data the app reads is public, read-only, and fetched without a login.
-- **Token Format**: Not applicable. No tokens are issued or stored.
-- **Session Management**: One Streamlit session per browser tab. Student profile and plan live only in session memory and are discarded when the session ends. Nothing persists across sessions.
+- **Token Format**: The local UI creates a fresh 256-bit opaque random base64url per-tab session token with `crypto.getRandomValues` solely to address anonymous transient state. Separately, the Ollama API key is read only by the server from `OLLAMA_API_KEY`; it is not an account credential for students and is never sent to browser code or logs.
+- **Session Management**: One anonymous local session per browser tab/page instance, held in FastAPI process memory only. Student profile, conversation, plan, quiz packet/key/rubric, and answers are discarded on explicit end/reset, a best-effort `pagehide` signal, or process exit; an idle-session expiry of 30 minutes is the cleanup fallback. Reload starts a clean session. The browser does not persist student content or the session token.
 
 ### Secrets Management
-- **Secrets Storage**: The base MVP requires no secrets, since all endpoints are public and the model is local. Any configuration value (model name, Ollama URL) goes in a git-ignored `.env` file.
-- **Rotation Policy**: Not applicable, since no secrets are used.
+- **Secrets Storage**: Hosted inference requires a server-side Ollama API key. Store `OLLAMA_API_KEY` and non-secret model configuration in a git-ignored `.env` file; never expose the key to browser code or logs.
+- **Rotation Policy**: Rotate or revoke each developer's Ollama API key through the provider when needed; no project-wide key rotation schedule is defined.
 - **Access Policy**: Each developer uses their own local configuration. Keys are never shared in chat, issues, or commits.
 - **Prohibited Practices**:
   - No secrets, keys, or credentials in source code, committed config, test fixtures
@@ -131,14 +133,14 @@ Only these local components and external endpoints may be used without approval.
   - No committed `.env` files (enforced by `.gitignore`)
 
 ### Data Protection
-- **Encryption in Transit**: HTTPS (TLS 1.2+) for all calls to Cornell and CU Reviews endpoints, with certificate verification left on in `httpx`. Traffic between Streamlit, the agent, and Ollama stays on localhost.
-- **PII Handling**: The only student-provided data is academic information (major, minors, interests, completed courses, career goals). Students are told not to enter names, NetIDs, or other identifiers. The app does not ask for them and does not log chat contents beyond the local console during development. No student data is sent to any external service, including any LLM provider.
-- **Data Classification**: Course roster, review, and catalog data is Public. Student chat input is Confidential and stays in memory on the user's machine.
+- **Encryption in Transit**: HTTPS (TLS 1.2+) for Cornell, CU Reviews, and Ollama Cloud endpoints, with certificate verification left on in `httpx`. Browser-to-FastAPI traffic stays on loopback; app-to-cloud requests use HTTPS, and the web server is not exposed to the network.
+- **PII Handling**: The only student-provided data is academic information (major, minors, interests, completed courses, career goals). Students are told not to enter names, NetIDs, or other identifiers. The app does not ask for them and never logs student chat contents. Only task-relevant context is sent to Ollama Cloud for inference; no student data is sent to public-source adapters.
+- **Data Classification**: Course roster, review, and catalog data is Public. Student chat input is Confidential, held in active session memory locally, and limited to task-relevant transmission to Ollama Cloud for inference.
 
 ### Security Compliance Framework
 
 - **Framework chosen**: OWASP Top 10 (2021), plus the OWASP Top 10 for LLM Applications as a supplement for the agent's prompt and tool risks.
-- **Rationale**: The product is a web application (Streamlit) that calls external APIs and processes untrusted text (review content and user input) through an LLM that can call tools. OWASP Top 10 is the standard for web applications, and the LLM supplement covers risks specific to agents. Hence, both are appropriate for this project.
+- **Rationale**: The product is a local web application that calls approved external APIs and processes untrusted text (review content and user input) through an LLM that can call tools. OWASP Top 10 is the standard for web applications, and the LLM supplement covers risks specific to agents.
 
 ## Testing Requirements
 
@@ -147,8 +149,8 @@ Only these local components and external endpoints may be used without approval.
 |-----------|----------|----------------|---------|
 | Unit Tests | Yes | 80% line coverage minimum (deterministic code: tools, validators, etc.) | pytest |
 | Integration Tests | Yes | Agent loop with a faked Ollama client and mocked HTTP APIs, covering every tool end to end | pytest |
-| End-to-End Tests | Conditional | The three MVP user journeys, through the Streamlit UI | Streamlit `AppTest` (`streamlit.testing.v1`), plus a manual demo run with live Ollama |
-| LLM Evaluation Tests | Yes | A scenario set of at least 15 realistic student scenarios, scored against the Key Success Metrics | pytest with the `live_llm` marker, run against local `qwen3:8b` |
+| End-to-End Tests | Conditional | The three MVP user journeys, through the local web UI | FastAPI `TestClient` for local API flows plus manual browser review with hosted Ollama Cloud `gemma4:31b` |
+| LLM Evaluation Tests | Yes | A scenario set of at least 15 realistic student scenarios, scored against the Key Success Metrics | pytest with the `live_llm` marker, run against hosted Ollama Cloud `gemma4:31b` when an API key is configured |
 | Contract Tests | No | Not applicable. There are no inter-service APIs. External API response shapes are checked with fixtures and Pydantic models | Pydantic |
 | Performance Tests | Conditional | Response-time targets: lookups under 30 seconds, full plans under 180 seconds, on a typical team laptop | pytest timing checks (`live_llm`), measured manually before milestones |
 | Security Tests | Yes | Prompt-injection, input-validation, and secret-scanning checks | pytest |
@@ -161,12 +163,12 @@ Only these local components and external endpoints may be used without approval.
 
 ### Integration Testing Standards
 - **Scope**: Run the real agent loop with a fake Ollama client that returns scripted tool calls. Verify that the right tool is called with valid arguments, that tool results are passed back correctly, and that the final answer cites its sources. Test failure handling: roster API timeout, CU Reviews unavailable, malformed responses, and unknown course codes.
-- **Environment**: Local only. HTTP is mocked with `respx`, and Ollama is faked.
+- **Environment**: Application and deterministic tests run locally. HTTP is mocked with `respx`, and Ollama is faked. Live model evaluations call hosted Ollama Cloud only when explicitly configured.
 - **Data Management**: Fixtures in `tests/fixtures/` hold recorded roster responses, CU Reviews responses, and sample program requirements. Fixtures are version-controlled, contain only public data, and are refreshed deliberately, not automatically. Tests do not share mutable state.
 
 ### End-to-End Testing Standards
 - **Scope**: The three MVP journeys only: first-year planning; upperclassman requirement checking, including the Economics major-change and ORIE graduation-preparation scenarios; and course exploration with an advising handoff, including supportive general guidance when a student reports struggling. These are scenarios within the three journeys, not additional top-level journeys.
-- **Environment**: Streamlit `AppTest` with the fake Ollama client for automated runs. 
+- **Environment**: FastAPI `TestClient` with a fake Unit 3 application for automated HTTP-flow runs; manual browser review covers layout and scrolling.
 - **Data-testid Requirements**: Not applicable.
 
 ### LLM Evaluation Testing Standards
@@ -183,7 +185,7 @@ Only these local components and external endpoints may be used without approval.
 
 ### Performance Testing Standards
 - **Baseline Requirements**: Lookups under 30 seconds and full multi-semester plans under 180 seconds on a typical team laptop
-- **Test Scenarios**: Timed runs of representative scenarios with `qwen3:8b`, recorded in the repository. No load testing, since the app serves one local user.
+- **Test Scenarios**: Timed runs of representative scenarios with `gemma4:31b`, recorded in the repository. No load testing, since the app serves one local user.
 - **Tooling**: pytest timing assertions under the `live_llm` marker, and manual timing for demos.
 
 ### CI/CD Testing Gates
@@ -192,7 +194,7 @@ The project has no deployment pipeline.
 | Pipeline Stage | Required Tests | Failure Action |
 |---------------|---------------|----------------|
 | Pre-commit (local) | Unit tests | Fix before committing |
-| Pre-demo (manual) | Smoke test: start Ollama and Streamlit, run each journey once | Fix before the demo |
+| Pre-demo (manual) | Configure `OLLAMA_API_KEY`, launch one FastAPI demo, and run each journey once against hosted `gemma4:31b` | Fix before the demo |
 
 ## Example Code Patterns
 

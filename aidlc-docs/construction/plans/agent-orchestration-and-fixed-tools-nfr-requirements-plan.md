@@ -1,5 +1,7 @@
 # NFR Requirements Plan: Agent Orchestration and Fixed Tools
 
+> **Superseded model baseline (2026-12-12):** This approved plan's local model, no-hosted-model, and local-only student-data constraints are historical. Current Unit 3 requirements target hosted Ollama Cloud `gemma4:31b`; the original questions and answers remain in the record of the prior decision.
+
 ## Plan Status
 
 The NFR requirements and tech-stack decisions were explicitly approved by the team on 2026-12-11. The existing Python/Ollama stack and project-wide targets are the baseline; no new service or dependency is proposed.

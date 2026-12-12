@@ -160,10 +160,12 @@ class RequirementMappingResult(PlanningModel):
 class PlannedCourse(PlanningModel):
     course_code: str = Field(min_length=1, max_length=20)
     semester_index: int = Field(ge=1, le=8)
-    term: str | None = Field(default=None, pattern=r"^(FA|WI|SP|SU)\d{2}$")
-    record: CourseRecord | None = None
-    provenance: Literal["roster_confirmed", "user_proposed", "assumed"]
-    assumption_citation: SourceCitation | None = None
+    term: str | None = Field(default=None, pattern=r"^(FA|WI|SP|SU)\d{2}$", description="The term of the attached roster record for roster-confirmed offerings.")
+    record: CourseRecord | None = Field(default=None, description="For roster_confirmed offerings, include the exact CourseRecord returned by search_courses for this term.")
+    provenance: Literal["roster_confirmed", "user_proposed", "assumed"] = Field(
+        description="Use roster_confirmed for automatically generated plan offerings and include a matching record. Use assumed/user_proposed only when explicitly requested and supported by the corresponding basis."
+    )
+    assumption_citation: SourceCitation | None = Field(default=None, description="Required basis citation for assumed offerings; do not invent or omit it.")
 
     @field_validator("course_code")
     @classmethod
@@ -222,7 +224,10 @@ class ForbiddenOverlapRule(PlanningModel):
 
 
 class PlanValidationRequest(PlanningModel):
-    courses: tuple[PlannedCourse, ...] = Field(max_length=200)
+    courses: tuple[PlannedCourse, ...] = Field(
+        max_length=200,
+        description="Proposed semester courses. For generated plans, every offering must be roster_confirmed with its exact course record and matching term; do not substitute assumed courses when roster evidence is missing.",
+    )
     completed_course_codes: tuple[str, ...] = Field(default=(), max_length=200)
     selected_program_ids: tuple[str, ...] = Field(default=(), max_length=20)
     prerequisite_rules: tuple[PrerequisiteRule, ...] = Field(default=(), max_length=500)

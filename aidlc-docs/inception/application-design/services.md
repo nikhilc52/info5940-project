@@ -1,10 +1,10 @@
 # Services and Orchestration: Course AIdvisor
 
-All services are in-process Python interfaces. Streamlit and local Ollama are local runtime endpoints; Cornell and CU Reviews are approved public read-only sources.
+FastAPI serves the browser UI/API on loopback. Internal application services and the Unit 3 agent facade are in-process Python interfaces. Ollama Cloud is a hosted inference dependency; Cornell and CU Reviews are approved public read-only sources.
 
 ## Agent Service
 
-- Purpose: Manage conversation and, within Unit 3, compose the task-appropriate completed Unit 1/2 capabilities as fixed application tools selected through local Ollama.
+- Purpose: Manage conversation and, within Unit 3, compose the task-appropriate completed Unit 1/2 capabilities as fixed application tools selected through hosted Ollama Cloud `gemma4:31b`.
 - Inputs: Active session snapshot, current message, fixed tool definitions, and typed tool results.
 - Outputs: Assistant response with explanation, citations, uncertainty, and any plan findings.
 - Rules: Validate tool arguments with Pydantic; unknown tools fail closed; tools cannot choose hosts or arbitrary paths. Treat user messages and CU Reviews text as untrusted. The model may explain deterministic results but cannot override them.
@@ -41,9 +41,9 @@ Independently check represented requirement coverage, known prerequisite orderin
 
 ## Placement Quiz Generation and Assessment
 
-When prior knowledge is unclear and the student accepts placement support, the Unit 3 agent retrieves relevant course-sequence evidence through fixed Unit 1 interfaces, then uses local Ollama to generate a 10–15 question multiple-choice quiz designed to take about 10 minutes for someone experienced with the subject. It generates the answer key and score-band rubric with the questions, validates the packet against typed `PlacementQuiz`/`PlacementRubric` contracts, and ties each question to supplied sequence evidence. If the evidence cannot support grounded questions and a reviewable key, it discloses that limitation rather than inventing quiz content. The agent delivers questions through the conversation one at a time.
+When prior knowledge is unclear and the student accepts placement support, the Unit 3 agent retrieves relevant course-sequence evidence through fixed Unit 1 interfaces, then uses hosted Ollama Cloud `gemma4:31b` to generate a 10–15 question multiple-choice quiz designed to take about 10 minutes for someone experienced with the subject. It generates the answer key and score-band rubric with the questions, validates the packet against typed `PlacementQuiz`/`PlacementRubric` contracts, and ties each question to supplied sequence evidence. If the evidence cannot support grounded questions and a reviewable key, it discloses that limitation rather than inventing quiz content. Unit 4 displays all questions together in one form and captures answers in any order.
 
-Unit 4 renders the current question and choices and holds the quiz packet and answers in active session memory; it does not display the answer key/rubric. On completion, Unit 3 sends the generated packet, answers, and sequence evidence through `PlacementAssessmentRequest` to the Unit 2 evaluator. Unit 2 scores deterministically and returns a suggested starting course, rationale, citations, and uncertainty. Unit 3 explains the result without representing it as official placement. Declining or incomplete answers leave placement unresolved. Quiz content and answers are never persisted, logged, or sent to external data services.
+Unit 4 holds the quiz packet and answers in active session memory and never displays the answer key/rubric. On completion, Unit 3 sends the generated packet, answers, and sequence evidence through `PlacementAssessmentRequest` to the Unit 2 evaluator. Unit 2 scores deterministically and returns a suggested starting course, rationale, citations, and uncertainty. Unit 3 explains the result without representing it as official placement. Declining or incomplete answers leave placement unresolved. Quiz content and answers are never persisted, logged, or sent to external data services.
 
 ## Failure and Uncertainty
 
@@ -58,5 +58,5 @@ Unit 4 renders the current question and choices and holds the quiz packet and an
 
 - Student profile, completed courses, conversation, and plan remain in active local memory and are discarded at session end.
 - Do not persist or log student content. Public calls receive minimum lookup parameters; no student identity or full conversation is transmitted.
-- Requests use HTTPS with certificate verification and fixed approved hosts. Ollama and Streamlit bind to localhost.
+- Requests to Cornell and CU Reviews use HTTPS with certificate verification and fixed approved hosts. FastAPI binds to loopback; the app calls Ollama Cloud and approved public sources over HTTPS, while the browser uses the FastAPI same-origin API.
 - Validate tool arguments and source payloads. Treat user/source text as untrusted and endpoint configuration as outside model control.

@@ -63,9 +63,9 @@ Unit 1 does not implement mapping, plan validation, sentiment analysis, agent de
 ### Step 4 — Implement CU Reviews Adapter
 
 - [x] Create `sources/cu_reviews.py` with independent endpoint allowlist, read-only calls, timeout, retry, pacing, and bounded response policy.
-- [x] Implement the verified CU Reviews read flow as sequential JSON `POST` calls: send `{"subject": ..., "number": ...}` to `https://www.cureviews.org/api/courses/get-by-info`, read `result.courseId`, then send `{"courseId": ...}` to `https://www.cureviews.org/api/courses/get-reviews`; both success routes wrap data in `{"result": ...}`. Pass the same monotonic operation deadline through both calls. These POST routes are read operations and must not be replaced with write routes.
+- [x] Implement the verified CU Reviews read flow as sequential JSON `POST` calls: send `{"subject": ..., "number": ...}` to `https://www.cureviews.org/api/courses/get-by-info`, read the current course document's `result._id` (accept legacy `result.courseId`), then send `{"courseId": ...}` to `https://www.cureviews.org/api/courses/get-reviews`; both success routes wrap data in `{"result": ...}`. Cite the human-readable `https://www.cureviews.org/course/{subject}/{number}` page while keeping retrieval on the approved API routes. Pass the same monotonic operation deadline through both calls.
 - [x] Treat HTTP 404 from either CU Reviews route as an `unavailable` result with a typed CU Reviews issue; disclose the review lookup as unavailable and never infer that the Cornell course does not exist. The Cornell Class Roster remains the course-existence source of truth. This follows the team's answer in [the Code Generation clarification file](shared-contracts-and-public-data-foundations-code-generation-clarification-questions.md).
-- [x] Validate each returned record independently; preserve provenance, bound review text, mark it untrusted, and retain source-provided ratings without deriving sentiment.
+- [x] Validate each returned record independently; read current CU Reviews prose from `text` (retaining `reviewText` and `review` compatibility aliases), preserve provenance, bound and mark the text untrusted, and retain source-provided ratings without deriving sentiment.
 - [x] Represent unavailable or malformed results with typed issues and completeness status.
 
 ### Step 5 — Implement Programs Catalog Retrieval and Parsing
@@ -126,9 +126,13 @@ Unit 1 does not implement mapping, plan validation, sentiment analysis, agent de
 ## Explicit Exclusions
 
 - Unit 2 mapping, plan validation, planning, and sentiment scoring.
-- Unit 3 agent/tool orchestration and Unit 4 Streamlit UI/session implementation.
+- Unit 3 agent/tool orchestration and Unit 4 UI/session implementation (the original Streamlit decision is superseded by the current FastAPI revision).
 - Student data persistence, hosted services, Cornell authentication, database servers, cloud resources, concurrency, cross-operation caching, circuit breakers, cooldowns, and shared HTTP policy services.
 - Live-source test execution. A real catalog candidate must pass the lightweight human review before activation.
+
+## Local Program Search Follow-up
+
+- [x] Add bounded local search over curated program titles and IDs so runtime callers can retrieve selected records without supplying the complete catalog to the model.
 
 ## Approval Gate
 

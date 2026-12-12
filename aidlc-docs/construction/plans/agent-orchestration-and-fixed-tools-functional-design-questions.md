@@ -1,5 +1,7 @@
 # Unit 3 Functional Design Questions
 
+> **Model-change update (2026-12-12):** References below to a local Ollama model describe the former implementation. Current behavior uses hosted Ollama Cloud `gemma4:31b`; bounded failure, retry, tool, and evidence rules remain applicable.
+
 Please answer each question by entering the option letter after `[Answer]:`. Choose X and describe a different preference if needed.
 
 ## Question 1

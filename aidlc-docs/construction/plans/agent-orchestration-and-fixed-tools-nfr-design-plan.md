@@ -1,5 +1,7 @@
 # NFR Design Plan: Agent Orchestration and Fixed Tools
 
+> **Superseded model baseline (2026-12-12):** This approved plan records the earlier local `qwen3:8b` inference and local-only student-data assumptions. Current Unit 3 NFR design uses hosted Ollama Cloud `gemma4:31b`, with task-relevant context transmission and prompt-requested JSON validated against typed contracts.
+
 ## Plan Status
 
 Unit 3 NFR Requirements and tech-stack decisions were explicitly approved on 2026-12-11. The deadline clarification was answered, and the team explicitly approved the NFR Design on 2026-12-11. Code Generation planning is the next stage.

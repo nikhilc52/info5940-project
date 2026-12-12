@@ -4,8 +4,8 @@
 
 | Component | Depends on | Provides to |
 |---|---|---|
-| Streamlit UI and session state | Agent service; typed models | Agent with current message and in-memory snapshot |
-| Agent and fixed tool registry | Local Ollama client; tool handlers; typed models | Streamlit with response, citations, uncertainty, findings |
+| FastAPI UI/API and session state | Browser static assets; agent service; typed models | Browser receives typed response data; agent receives current message and in-memory snapshot |
+| Agent and fixed tool registry | hosted Ollama Cloud `gemma4:31b` client; tool handlers; typed models | FastAPI handler receives response, citations, uncertainty, findings |
 | Planning orchestrator | Roster adapter; CU Reviews adapter; catalog repository; mapping; validation | Tool handlers with typed results |
 | Roster adapter | httpx; fixed Cornell host; Pydantic models | Course discovery and planning |
 | CU Reviews adapter | httpx; fixed CU Reviews hosts; Pydantic models | Course discovery and planning |
@@ -14,7 +14,7 @@
 | Curated repository | Validated public records | Requirement mapping and orchestrator (read-only) |
 | Requirement mapping | Curated repository; course records; typed models | Orchestrator and fixed tools |
 | Plan validation | Proposed plan; course records; curated requirements | Orchestrator and fixed tools |
-| Placement quiz generation (Unit 3 agent) | Unit 1 course-sequence records and citations; local Ollama; bounded quiz/rubric contracts | Unit 4 UI for question display and Unit 2 evaluator through the agent |
+| Placement quiz generation (Unit 3 agent) | Unit 1 course-sequence records and citations; hosted Ollama Cloud `gemma4:31b`; bounded quiz/rubric contracts | Unit 4 UI for question display and Unit 2 evaluator through the agent |
 | Placement assessment (Unit 2) | Unit 3-generated quiz/key/rubric; student answers; cited course-sequence evidence | Agent service with suggested starting point, rationale, and uncertainty |
 | Shared domain models | Pydantic | All application components |
 
@@ -22,17 +22,17 @@
 
 - Direct Python calls with typed request/response models and explicit dependency injection.
 - No message broker, separately deployed service tier, or inter-service network APIs.
-- Streamlit session state is the only holder of active student profile and plan state; service calls receive snapshots and do not retain them.
-- For placement, Unit 3 retrieves relevant sequence evidence, generates and validates the quiz/key/rubric locally, and orchestrates delivery. Streamlit presents questions and holds the quiz packet and answers in active session memory; the agent routes completed answers through the typed Unit 2 evaluator, which returns the suggested starting point and uncertainty. Quiz data is not persisted or sent to external data services.
-- External adapters perform read-only HTTPS calls to fixed approved hosts. Ollama calls stay on localhost.
+- FastAPI process memory is the only server-side holder of active student profile, plan, transcript, and quiz key/rubric; service calls receive typed snapshots and do not retain them beyond that session.
+- For placement, Unit 3 retrieves relevant sequence evidence, sends only the required evidence and generation context to Ollama Cloud, validates the returned quiz/key/rubric, and orchestrates delivery. FastAPI returns only questions/choices for display and retains the key/rubric server-side; completed answers go through the typed Unit 2 evaluator. Quiz data is not persisted or sent to public-source adapters.
+- External adapters perform read-only HTTPS calls to fixed approved hosts. Ollama calls use authenticated HTTPS to ollama.com.
 
 ## Data Flow
 
 ```mermaid
 flowchart TD
-    Student[Student] --> UI[Streamlit UI and session memory]
+    Student[Student browser] --> UI[FastAPI loopback UI and session memory]
     UI --> Agent[Agent service and fixed tool registry]
-    Agent --> Ollama[Local Ollama]
+    Agent --> Ollama[hosted Ollama Cloud `gemma4:31b`]
     Agent --> Orchestrator[Planning orchestrator]
     Agent --> Placement[Placement assessment service]
     Placement --> Agent
@@ -54,11 +54,11 @@ flowchart TD
     UI --> Student
 ```
 
-Text alternative: Student messages enter Streamlit and are passed with an in-memory snapshot to the agent. For placement, Unit 3 uses local Ollama and cited Unit 1 course-sequence records to generate and validate a bounded quiz, answer key, and rubric. Streamlit renders questions and captures answers in active session memory without showing the key/rubric; Unit 2 scores completed answers deterministically and returns a suggested starting course, rationale, and uncertainty. For other planning, the agent calls the fixed registry and orchestrator, which obtains roster and review data through dedicated adapters, scores review sentiment locally, and reads curated structured catalog requirements. Separate mapping and validation services return typed, cited findings. Catalog ingestion scrapes the undergraduate program index and requirement pages, structures requirement text, validates coverage and legacy remarks, and requests human review before updating the public curated snapshot. The final cited, uncertainty-aware response returns to Streamlit. Student profile, plan, and quiz answers do not enter ingestion or persistent catalog data.
+Text alternative: Student messages enter the local FastAPI endpoint and are passed with an in-memory snapshot to the agent. Unit 3 sends only task-relevant context to hosted Ollama Cloud `gemma4:31b`. For placement, it combines cited Unit 1 course-sequence records with the request to generate a bounded quiz, answer key, and rubric, then validates the response. FastAPI renders questions and captures answers without sending the hidden key/rubric to the browser; Unit 2 scores completed answers deterministically and returns a suggested starting course, rationale, and uncertainty. For other planning, the agent calls the fixed registry and orchestrator, which obtains roster and review data through dedicated adapters, scores review sentiment locally, and reads curated structured catalog requirements. Separate mapping and validation services return typed, cited findings. Catalog ingestion scrapes the undergraduate program index and requirement pages, structures requirement text, validates coverage and legacy remarks, and requests human review before updating the public curated snapshot. The final cited, uncertainty-aware response returns to the browser. Student profile, plan, and quiz answers do not enter ingestion or persistent catalog data.
 
 ## Trust and Data Boundaries
 
-- Student data: Local session memory only; not persisted, logged, or sent to external sources. Only minimal lookup parameters are sent to public endpoints.
+- Student data: Active session data remains in local memory and is not persisted or logged. Only task-relevant context is sent to Ollama Cloud for inference; public-source adapters receive only minimal lookup parameters.
 - Public source data: Course, review, and catalog data is validated and carries source URLs and retrieval timing where available.
 - Review sentiment: A derived score is based on retrieved review text, includes citations and review count, and is distinct from source-provided ratings.
 - Catalog integrity: Structure requirement text into program and requirement records. Compare curated program IDs with the catalog's undergraduate program table. Flag missing/duplicate entries and ambiguous data. Preserve legacy remarks as potentially transitional context for straightforward human review on every re-scrape.
@@ -67,4 +67,4 @@ Text alternative: Student messages enter Streamlit and are passed with an in-mem
 
 ## Deployment and Process Boundary
 
-The Streamlit app, Python services, adapters, and repository run locally in one application process. Ollama is a local process reachable only through localhost. Approved Cornell and CU Reviews data is fetched over verified HTTPS. No cloud service, account, persistent student store, or new external service is introduced.
+The FastAPI app, Python services, adapters, and repository run locally in one application process. The browser connects only to `127.0.0.1`; model inference uses authenticated Ollama Cloud HTTPS. Approved Cornell and CU Reviews data is fetched over verified HTTPS. No cloud service beyond Ollama Cloud, student login/account, persistent student store, or public-facing app endpoint is introduced.

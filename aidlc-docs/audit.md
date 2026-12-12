@@ -34,7 +34,7 @@
 
 
 
-For the fourth question, could you provide some more context as to what the difference is between A and B? 
+For the fourth question, could you provide some more context as to what the difference is between A and B?
 "
 **AI Response**: "Recorded the first three answers in the question file and added a plain-language explanation comparing the citation detail, storage, and traceability tradeoffs in options A and B for Question 4. The answer to Question 4 remains pending."
 **Context**: Functional Design clarification gate. No design artifacts generated because Question 4 remains unanswered. No code or tests were created or run.
@@ -247,7 +247,7 @@ For the fourth question, could you provide some more context as to what the diff
 ## Application Design - Service Boundary Clarification
 **Timestamp**: 2026-11-21T21:02:04Z
 **User Input**: "What exactly is meant by separate domain services for requirement mapping and plan validation? No need to update documents beyond audits."
-**AI Response**: "Explained that these are distinct in-process Python interfaces within the local application, not separately deployed servers. Requirement mapping takes a student profile or academic goal, selected major/minor/program requirements, and validated course/program data; it returns sourced requirement items with matched courses, credit or completion status, missing/uncertain matches, and citations. Plan validation takes a proposed semester-by-semester plan plus the relevant requirements and course records; it checks deterministic constraints such as prerequisites, forbidden overlaps, credit/term limits where specified, and represented requirement coverage, then returns pass/fail findings with reasons and affected courses or requirements. They can share the same typed models and read-only data repositories while remaining separate because they answer different questions: what requirement does each course satisfy, and is this whole plan valid? The conversational agent selects or invokes the narrow tools and may explain or revise suggestions; it should not make authoritative validation decisions itself. Streamlit holds session state and passes typed snapshots to the services. These service boundaries do not imply independent processes, network calls, extra infrastructure, or official degree-audit authority; results remain informational and source/uncertainty-aware. This matches Question 1A in the application-design plan, which is still unanswered and awaits team resolution and explicit plan approval." 
+**AI Response**: "Explained that these are distinct in-process Python interfaces within the local application, not separately deployed servers. Requirement mapping takes a student profile or academic goal, selected major/minor/program requirements, and validated course/program data; it returns sourced requirement items with matched courses, credit or completion status, missing/uncertain matches, and citations. Plan validation takes a proposed semester-by-semester plan plus the relevant requirements and course records; it checks deterministic constraints such as prerequisites, forbidden overlaps, credit/term limits where specified, and represented requirement coverage, then returns pass/fail findings with reasons and affected courses or requirements. They can share the same typed models and read-only data repositories while remaining separate because they answer different questions: what requirement does each course satisfy, and is this whole plan valid? The conversational agent selects or invokes the narrow tools and may explain or revise suggestions; it should not make authoritative validation decisions itself. Streamlit holds session state and passes typed snapshots to the services. These service boundaries do not imply independent processes, network calls, extra infrastructure, or official degree-audit authority; results remain informational and source/uncertainty-aware. This matches Question 1A in the application-design plan, which is still unanswered and awaits team resolution and explicit plan approval."
 **Context**: Read-only clarification of the proposed application-design boundary. Appended this interaction to audit.md as requested; no other documents were changed and no approval gate was advanced.
 
 ---
@@ -353,9 +353,9 @@ You should add this conversation to the audit.md file, remember to always do thi
 
 
 
-1. A. Definitely group by technical capability, and make sure that each technical capability works across all the user stories that depend on it before moving on to the next.&#x20; 
-2. A. Fixed structure is extremely important for us, since we have several tools being used, often in different contexts.&#x20; 
-3. D. Leave team alignment to us, we have our own set of rules for dividing up work that we follow. Assume that the team moves as one person.&#x20; 
+1. A. Definitely group by technical capability, and make sure that each technical capability works across all the user stories that depend on it before moving on to the next.&#x20;
+2. A. Fixed structure is extremely important for us, since we have several tools being used, often in different contexts.&#x20;
+3. D. Leave team alignment to us, we have our own set of rules for dividing up work that we follow. Assume that the team moves as one person.&#x20;
 4. A. Yes, this is consistent with our application design. We can have everything local.
 5. A. Separate access is preferred, since individual modules need to interact with others in different ways. Having modules that are too big would be inefficient design.
 6. A. This structure is plain and easy to follow.&#x20;"
@@ -418,7 +418,7 @@ No need to change anything except the audit"
 **Timestamp**: 2026-12-08T19:39:25Z
 **User Input**: "Ok, let's go with the following answers to the requirements questions:
 
-Open question 1: B. Since current or upcoming semesters have confirmed course and instructor setups/timings, you can be certain of information presented about it. For future semesters, mark any assumptions as such, and try to only make assumptions where there is a reasonable explanation (i.e. if a course has been offered in the Spring for the last 5 years, it's safe to assume that it will be offered next Spring as well).&#x20; 
+Open question 1: B. Since current or upcoming semesters have confirmed course and instructor setups/timings, you can be certain of information presented about it. For future semesters, mark any assumptions as such, and try to only make assumptions where there is a reasonable explanation (i.e. if a course has been offered in the Spring for the last 5 years, it's safe to assume that it will be offered next Spring as well).&#x20;
 
 Open question 2: A. Since advising a student away from graduation requirements could have dire consequences, we'd want to focus on their goal of graduation first. If they can find career-aligned alternatives along the way, that would be great. If a significant conflict of interest exists, then the assistant should prompt the student to talk to an actual advisor.
 
@@ -1258,3 +1258,679 @@ What stories are left uncovered for Unit 4?"
 **User Input**: "Alright, this is explicit approval of this generated code."
 **AI Response**: "Recorded explicit approval of the generated Unit 3 code, marked Code Generation complete for Unit 3, and set Unit 4 Functional Design as the next per-unit stage."
 **Context**: Updated the Unit 3 Code Generation plan and `aidlc-state.md`. The code stage is complete; generated tests remain unrun. Unit 1 is complete and Unit 3 owns composing its task-appropriate fixed tools. Build and Test remains after all four units are complete.
+
+## AI-DLC Continuation and Unit 4 Functional Design Planning
+**Timestamp**: 2026-12-11T22:26:00Z
+**User Input**: "Ok, let's continue with AI-DLC."
+**AI Response**: "Resumed from the approved Unit 3 Code Generation gate, reconciled the stale state text against the later audit approval, and prepared Unit 4 Functional Design planning and its clarification questions."
+**Context**: Loaded the common process overview, session-continuity guidance, content-validation rules, question-format guide, one-time welcome message, relevant Functional Design rules, the enabled limited Security Baseline and partial Property-Based Testing rules, and all three extension opt-in prompts. Read the recorded extension configuration: Security Baseline limited/enabled; Resiliency Baseline disabled; Property-Based Testing partial/enabled. Reviewed Unit 4 scope/dependencies/story map, application components/methods/services, approved requirements/stories, and Unit 1–3 contracts and artifacts. Unit 3 is approved complete per the 2026-12-11T22:22:15Z audit entry; generated tests were not run. Updated `aidlc-state.md` to show Unit 4 planning in progress. Created `streamlit-experience-and-session-integration-functional-design-plan.md` and `streamlit-experience-and-session-integration-functional-design-questions.md`. Plan covers session/state, student interaction, rendering, typed integration, errors/privacy, all mapped stories, extensions, and design approval; the question file contains 12 questions with required answer tags and Other options. `git diff --check` passed. No application code or tests changed/run.
+
+---
+
+## Unit 4 Functional Design Approval Prompt
+**Timestamp**: 2026-12-11T22:26:00Z
+**User Input**: "Ok, let's continue with AI-DLC."
+**AI Response**: "The Unit 4 Functional Design plan and question file are prepared; no design-stage approval is requested yet. The team must answer the questions before artifact generation, and the complete design will have its own explicit approval gate."
+**Context**: Prompt to the team: "Please review `aidlc-docs/construction/plans/streamlit-experience-and-session-integration-functional-design-plan.md` and complete all `[Answer]:` tags in `aidlc-docs/construction/plans/streamlit-experience-and-session-integration-functional-design-questions.md`. The stage will analyze answers and resolve any ambiguity before generating design artifacts."
+
+---
+
+## Unit 4 Cornell Catalog-Shell UI Impact Question
+**Timestamp**: 2026-12-11T22:31:00Z
+**User Input**: "Do not update any documents (besides audit.md). How big of a change would it be to alter the UI to appear as a chatbot interface within [https://catalog.cornell.edu/programs/](https://catalog.cornell.edu/programs/)? We'd just re-create the home page (none of the links need to be clickable) and then have a textbox within the page. This is so that it can mirror what a student might see, at first glance."
+**AI Response**: "Assessed the proposed catalog-like chatbot shell as a small-to-moderate Unit 4 UI change. A static first-glance replica can be built in the existing Streamlit UI, with more effort required for close responsive visual fidelity. No project documents other than this audit entry were modified."
+**Context**: Inspected existing Streamlit/local single-process architecture and the Unit 4 plan: UI/session behavior is not yet designed or implemented; stack is Python/Streamlit in the approved local environment. Checked the referenced Cornell catalog page via web search because direct open was inaccessible; search surfaced the Programs of Study page as a dense catalog landing with program navigation/listings. The user explicitly constrained edits to `audit.md`; only this file was appended. No code or other documents were changed.
+
+---
+
+## Unit 4 Cornell Catalog-Shell Scope Clarification
+**Timestamp**: 2026-12-11T22:34:00Z
+**User Input**: "Let's say it's purely local, and doesn't require responsive design or anything like that. It's purely a decorative front-end with our model as a textbox."
+**AI Response**: "Recorded the narrowed scope as a fixed-size, local decorative catalog-style front end with a textbox connected to the existing local model; responsive behavior and runtime Cornell page access are not required."
+**Context**: This clarification reduces the estimated Unit 4 impact to a small presentation-layer change: static page styling/content plus the existing textbox/chat interaction. Existing local Streamlit/Ollama architecture remains suitable. Per the prior instruction, appended only to `aidlc-docs/audit.md`; no other documents or code were changed.
+
+---
+
+## Unit 4 Cornell Class Roster Demo Shell Impact Question
+**Timestamp**: 2026-12-11T22:36:00Z
+**User Input**: "Ok, what about the same exact principle for [https://classes.cornell.edu/browse/roster/FA26](https://classes.cornell.edu/browse/roster/FA26)? We're just looking to add some realism to our demo."
+**AI Response**: "Assessed the roster page under the already clarified constraints: purely local, fixed-size, decorative, and with no functional navigation. This remains a small Unit 4 presentation change; its subject and academic-group navigation, term header, browse heading, search area, and long dense subject list make the static mockup somewhat more detailed than the catalog programs landing, but there is no integration with Cornell's live site."
+**Context**: Inspected the referenced Fall 2026 Class Roster page via web search/open. The visible structure includes a Search Cornell header, roster branding and term, Browse section, subject/academic-group navigation and a long subject listing. Applied the user's previously specified principle (static/local/decorative, no responsive requirement or clickable links, textbox connected to local model). This should reuse the approved Streamlit UI/session and local Unit 3 agent boundary; no data/API integration is required for the decorative shell. Only `aidlc-docs/audit.md` was modified, per the user’s previous document constraint. No code or other documents changed.
+
+---
+
+## Unit 4 Decorative Class Roster Shell Scope
+**Timestamp**: 2026-12-11T22:40:00Z
+**User Input**: "Alright. Let's plan to do this. Please update any documents to reflect this change. Then check whether any upstream documents, such as the requirements or user stories, also need to be updated."
+**AI Response**: "Updated the Unit 4 Functional Design plan to include a fixed-size local decorative replica of the Cornell Class Roster Fall 2026 Browse page with the existing chat textbox. Reviewed upstream requirements, stories, environment, application design, and unit map; the change is presentational and does not add product behavior or change requirements, so upstream requirements/stories do not need revision."
+**Context**: Added a Demo Presentation Scope section to `streamlit-experience-and-session-integration-functional-design-plan.md`: static/local shell, nonfunctional decorative navigation, no runtime Cornell page access or live roster content in the shell, no responsive requirement, and chat stays wired to Unit 3/local agent. Upstream FR/NFR and all 16 stories describe product behavior and do not constrain the visual skin; the existing Streamlit/local deployment architecture supports this implementation. No other upstream artifacts were changed because no behavior or acceptance criteria change. `git diff --check` passed. No application code or tests changed/run.
+
+---
+
+## Demo Shell Documentation Drift Check
+**Timestamp**: 2026-12-11T22:43:00Z
+**User Input**: "Can you double check if any other documents need to be updated? Just want to be sure we don't have any drift here."
+**AI Response**: "Searched the AI-DLC documentation for UI scope references. The Unit 4 plan already captured the decision; added the same concise scope to the Application Design summary, Streamlit component description, Unit 4 definition, and UI method notes. Requirements and stories remain unchanged because the visual mockup does not alter product behavior."
+**Context**: Scanned `aidlc-docs` for Streamlit/chat/UI/Unit 4/demo language. Found no contradictory runtime or responsive-design claims, but the application-design summary/component/unit/method documents described the UI generically and omitted the agreed demo shell. Updated `aidlc-docs/inception/application-design/application-design.md`, `components.md`, `unit-of-work.md`, and `component-methods.md` with consistent scope: fixed-size local Cornell Class Roster Fall 2026 Browse-inspired decorative shell; static/nonfunctional page controls; no runtime Cornell page/data request; no responsive-layout requirement. Unit 4 Functional Design plan already contains the same statement. Requirements and stories do not need edits because no user-facing product behavior or acceptance criterion changes. `git diff --check` passed. No code or tests changed/run.
+
+---
+
+## Second Decorative Demo Shell
+**Timestamp**: 2026-12-11T22:46:00Z
+**User Input**: "Can you add another version of the demo for the programs page we discussed? You can say there are two versions of the demo front-end, but the underlying model is the same. This is just a decorative thing."
+**AI Response**: "Updated the Unit 4 demo scope and relevant Application Design references to specify two local decorative shells (Class Roster and Programs of Study) sharing the same chat textbox, local model, and services."
+**Context**: Updated the Unit 4 Functional Design plan, Application Design summary, Streamlit component description, Unit 4 work-unit scope, and UI method notes. Both fixed-size variants are decorative/local, have inert page controls, make no runtime Cornell request, and require no responsive layout; switching variants changes presentation only. Requirements and stories remain unchanged because runtime model behavior and user outcomes are the same. `git diff --check` passed. No application code or tests changed/run.
+
+---
+
+## Unit 4 Functional Design Questions Updated
+**Timestamp**: 2026-12-11T22:50:00Z
+**User Input**: "Go ahead and change the question file, and remember to always log to auditmd"
+**AI Response**: "Updated the Unit 4 question file to record the two-shell local decorative demo scope as settled and added a focused question about switching between shells. Logged this request and the change in `audit.md`."
+**Context**: Added a Settled Demo Scope section to `streamlit-experience-and-session-integration-functional-design-questions.md`, specifying the fixed-size local Class Roster and Programs variants, shared chat/model/services, presentation-only switching, inert page controls, and no runtime Cornell access or responsive requirement. Added Question 13 asking whether users should switch variants with a visible selector while preserving the active session or use separate launch choices with fresh sessions. The other functional questions remain. `git diff --check` passed; no code or tests changed/run.
+
+---
+
+## Unit 4 Functional Design Answer Analysis and Draft
+**Timestamp**: 2026-12-11T22:54:00Z
+**User Input**: "Alright, here's our answers for these questions:
+
+
+
+1. A. Clean-slate when the conversation ends, for privacy.
+2. A. The user may provide details upfront, if more are needed for their request, then the agent can ask followups. It should be conversational, to mimic an actual advisor.
+3. B. Display all the questions, so the user gets the gist of things. They may also skip around questions in this form.
+4. A. This is the easier option for a MVP version of the product.
+5. A. This would prevent duplicate conversations and be more beneficial to UX.
+6. B. Citations might clutter the UI a bit if there's always presented alongside text. Putting them at the bottom is better.
+7. A. Having them separate and clearly labeled is good.
+8. A. The more transparency the better, this description sufficies.
+9. A. Never ask for personal information beyond what is required for a task, especially identifying or private things like NetIDs or passwords.
+10. A. As long as things are never written to a file, there shouldn't be any issues with not logging student content.
+11. A. Make the link visible and explain the handoff precisely.
+12. A. Making things look better with the native widgets is fine.
+13. Providing two separate launch choices is preferred, since we'll use them as separate demos, with the chat information not needing to be preserved. This should be easier to implement."
+**AI Response**: "Recorded all 13 answers, found no contradictions, and drafted Unit 4 Functional Design artifacts. The reset and separate-launch answers are reconciled as clearing session state on reset/end and initializing a fresh independent session for each launch."
+**Context**: Saved exact answer content in `streamlit-experience-and-session-integration-functional-design-questions.md`. Drafted `business-logic-model.md`, `business-rules.md`, `domain-entities.md`, and `frontend-components.md`. Design captures two separately launched decorative shells with the same local model/services, conversational intake, full transcript rerender without duplicate submissions, all-at-once skippable quiz form with hidden key/rubric, expandable citations, separate deterministic/advisory plan sections, visible handoffs, partial-result behavior, explicit clean reset, native widgets, and strict student-content privacy. For the limited local prototype, any operational logging is restricted to content-free non-sensitive status/timing metadata; profile/chat/plan/quiz content remains out of logs/files/storage, reconciling SECURITY-03 applicability with the privacy requirement. Marked completed plan steps immediately. No application code or tests changed/run. Approval of the generated design remains pending.
+
+---
+
+## Unit 4 Functional Design Approval and NFR Requirements Start
+**Timestamp**: 2026-12-11T23:02:00Z
+**User Input**: "Ok, this looks good. This is explicit approval of the design. You may proceed."
+**AI Response**: "Recorded explicit Unit 4 Functional Design approval, marked the plan and workflow state complete, and started Unit 4 NFR Requirements planning with its own plan and clarification questions."
+**Context**: User's complete approval input is recorded verbatim here. Marked final Functional Design plan checkbox complete and updated `aidlc-state.md` to mark Unit 4 Functional Design approved and Unit 4 NFR Requirements active. Created `streamlit-experience-and-session-integration-nfr-requirements-plan.md` and `...-nfr-requirements-questions.md`, focusing on UI response rendering, separate demo entry points, dependency constraints, single-session submission behavior, privacy-safe diagnostics, and usability/accessibility targets. Explicit NFR Requirements approval remains pending; answers are needed before NFR artifacts are generated. `git diff --check` passed. No code/tests changed or run.
+
+---
+
+## Retry of Unit 4 Approval State Update
+**Timestamp**: 2026-12-11T23:03:00Z
+**User Input**: "Ok, try again. We're unsure why this isn't working."
+**AI Response**: "Reread the exact state text and applied smaller targeted edits. The approval is now recorded in the plan and workflow state, and NFR Requirements planning is active."
+**Context**: The initial prior patch failed because its expected paragraph did not exactly match the state file; the patch applied no changes. On retry, the final Functional Design checkbox was updated separately, and state entries were changed with exact current strings, then reread to confirm Current stage, Unit 4 Functional Design approval, and Unit 4 NFR Requirements as current. Appended audit entries; no prior audit content overwritten.
+
+---
+
+## Unit 4 NFR Clarification Responses (Partial)
+**Timestamp**: 2026-12-11T23:10:00Z
+**User Input**: "Alright, here are our answers for those questions:
+
+
+
+1. B. No need to add a UI delay target, this would add additional unnecessary complexity.
+2. A. Two clearly labeled launch commands is perfect.
+
+
+
+4. A. Let's avoid concurrency issues, they can open up a can of worms.
+5. B. Let's disable this for time's sake.&#x20;
+6. A. We can keep the target the same. The UI should be clear enough for this.
+
+For question 4 -- does this create any inconsistencies within our project? And for question 3, what UI dependencies would help us most closely match the websites. We highly value this."
+**AI Response**: "Recorded answers 1, 2, and 4–6. Answer 4 is consistent with the existing single-active-request interaction and no-duplicate-submission design. Answer 5, taken literally, conflicts with the explicitly approved privacy design's allowance for content-free operational metadata, so its scope needs precise resolution before drafting NFR artifacts. I will compare styling approaches with the project's Python-only/no-JavaScript constraint and leave Question 3 unanswered pending that tradeoff."
+**Context**: Answers copied into the NFR question file verbatim, with Q3 left open. No NFR artifacts generated pending clarification of Q5 and a technology choice for Q3. Reviewed approved technical environment and prior design; researched current styling options separately. This audit entry preserves the raw user input including the literal `&#x20;` in answer 5.
+
+---
+
+## Unit 4 NFR Answer Analysis and Clarifications
+**Timestamp**: 2026-12-11T23:15:00Z
+**User Input**: "Alright, here are our answers for those questions:
+
+
+
+1. B. No need to add a UI delay target, this would add additional unnecessary complexity.
+2. A. Two clearly labeled launch commands is perfect.
+
+
+
+4. A. Let's avoid concurrency issues, they can open up a can of worms.
+5. B. Let's disable this for time's sake.&#x20;
+6. A. We can keep the target the same. The UI should be clear enough for this.
+
+For question 4 -- does this create any inconsistencies within our project? And for question 3, what UI dependencies would help us most closely match the websites. We highly value this."
+**AI Response**: "Answer 4A is consistent with the approved UI's single-submit conversational flow and full-transcript rerendering; it prevents concurrent submissions in one active session. Question 3 is still open. Static HTML/CSS in Streamlit's built-in `st.html` offers closer decorative fidelity without a new dependency or JavaScript, but the project currently prohibits JavaScript/TypeScript and prefers Python/native Streamlit; a clarification asks whether static HTML/CSS is acceptable. A second clarification narrows Question 5's all-logging-disabled choice against the prior design's metadata allowance and runtime framework logs."
+**Context**: Recorded answers 1, 2, 4, 5, and 6 verbatim in the question file; Q3 is not yet answered. Current official Streamlit guidance recommends native elements/theming, notes `st.html` supports local HTML/CSS, and warns CSS selectors tied to private Streamlit internals can change. A clarification file section now asks about static local HTML/CSS with no JS/dependency and about disabling app-created logs while acknowledging framework diagnostics. No NFR artifacts drafted until clarifications are answered. `git diff --check` passed. No code/tests changed/run.
+
+---
+
+## Unit 4 NFR Answers and Logging/UI Scope
+**Timestamp**: 2026-12-11T23:20:00Z
+**User Input**: "Hm. First, can you adjust the answers so that they go inline with the questions (like the other question documents in the project). Question 3 we'll go with X -- use local HTML/CSS to improve visual matching.&#x20;
+
+Clarification Question 1: A. See the above reasoning.&#x20;
+Clarification Question 2: B. You can get timing/operational logs.&#x20;
+
+Does our logging response conflict with other requirements of our project? And what documents do you need to change to reflect the new UI features?"
+**AI Response**: "Moved answers inline. The logging choice is consistent when logs are limited to content-free operational status/timing; student messages, prompts, results, quiz content/answers, identifiers, and secrets remain excluded. Updated the technical environment to permit static local HTML/CSS while keeping JavaScript/TypeScript prohibited, and aligned Unit 4 design rules."
+**Context**: Filled Q1–Q6 and both clarification answers inline in the NFR questions file; preserved the user's literal `&#x20;` markers in supplied answers. The logging answer does not conflict with privacy requirements when interpreted narrowly as metadata only; it is consistent with Unit 4 Functional Design, which already allows content-free operational metadata. Updated `technical-environment.md` to resolve the no-JavaScript constraint while explicitly permitting static HTML/CSS through Streamlit built-in rendering; updated Unit 4 business rules/model/frontend design for metadata-only logs and local HTML/CSS demo chrome. Requirements and user stories need no change because this affects presentation and telemetry boundary only, not product capabilities. NFR artifacts can now be drafted. `git diff --check` passed. No code/tests changed/run.
+
+---
+
+## Unit 4 NFR Requirements Draft Completed
+**Timestamp**: 2026-12-11T23:30:00Z
+**User Input**: "Ok, go ahead and do that."
+**AI Response**: "Cleaned trailing whitespace in the prior audit quotation, created the Unit 4 NFR requirements and tech-stack decision drafts from the recorded answers, updated the NFR plan and workflow state, and validated the Markdown diff. The artifacts await explicit approval."
+**Context**: Created `aidlc-docs/construction/streamlit-experience-and-session-integration/nfr-requirements/nfr-requirements.md` and `tech-stack-decisions.md`. Captured no new UI latency target, two launch entry points, static local HTML/CSS without JavaScript or external assets/dependencies, one in-flight request with busy-state duplicate prevention, content-free timing/operational logs only, and the unchanged usability target. Documented upstream consistency and partial PBT/security applicability. Marked applicable NFR plan steps complete and updated `aidlc-state.md` to show Unit 4 NFR approval pending. Trimmed trailing spaces across `audit.md` lines while preserving the literal `&#x20;` tokens from the user's raw input. `git diff --check` passed. No application code or tests changed/run.
+
+---
+
+## Unit 4 NFR Requirements Approval
+**Timestamp**: 2026-12-11T23:35:00Z
+**User Input**: "Alright, we've reviewed those documents and approved them. You may continue."
+**AI Response**: "Recorded approval of Unit 4 NFR Requirements and began Unit 4 NFR Design planning."
+**Context**: Marked Unit 4 NFR Requirements approved in state. Reviewed NFR Design stage rules and approved requirements/tech-stack decisions. Preparing a targeted design plan and questions; no NFR Design artifacts are approved yet.
+
+---
+
+## Unit 4 NFR Design Planning Started
+**Timestamp**: 2026-12-11T23:40:00Z
+**User Input**: "Alright, we've reviewed those documents and approved them. You may continue."
+**AI Response**: "Recorded the NFR approval and prepared Unit 4 NFR Design planning and focused clarification questions."
+**Context**: Unit 4 NFR Requirements approval was recorded and the state updated. Created `streamlit-experience-and-session-integration-nfr-design-plan.md` plus targeted questions covering static markup trust boundaries, the in-flight request guard, allowed operational metadata fields, and sharing launch composition. Resilience/scalability categories were assessed as N/A for the local single-process demo, while existing Unit 3 failure and latency budgets remain. No design artifacts generated pending answers. `git diff --check` passed.
+
+---
+
+## Unit 4 NFR Design Answers and Draft Artifacts
+**Timestamp**: 2026-12-11T23:45:00Z
+**User Input**: "Alright here are our answers to those questions:
+
+
+
+1. A. We can keep the HTML separate, it's purely decorative.
+2. B. Relying on the native busy UI control is fine, no need to complicate this.
+3. A. Those fields are all non-identifying, so they are valid.
+4. A. Each point should have their own shell. There's no need to share state between them."
+**AI Response**: "Recorded all four answers inline and drafted the Unit 4 NFR Design patterns and logical components."
+**Context**: Q1 specifies fixed reviewed HTML/CSS templates with untrusted text in native widgets. Q2 selects the native busy/disabled submit behavior without an additional in-flight flag; the design retains one active request per session. Q3 permits only event category, success/failure status, and duration, with no identifiers or payloads. Q4 selects two launch entry points delegating to a shared `run_app(shell_id)` composition; each running process/session is isolated. Created `nfr-design-patterns.md` and `logical-components.md`; updated the NFR Design plan checkboxes. NFR Design approval remains pending. `git diff --check` passed. No code or tests changed/run.
+
+---
+
+## Unit 4 NFR Requirements Plan Closure
+**Timestamp**: 2026-12-11T23:50:00Z
+**User Input**: "Can you fix that? Remember to always update audit.md"
+**AI Response**: "Marked the final Unit 4 NFR Requirements plan step complete to reflect the explicit approval already recorded in state, and logged the correction."
+**Context**: Reviewed `streamlit-experience-and-session-integration-nfr-requirements-plan.md`. The answer collection, artifact preparation, and validation steps were already checked; only the final presentation/approval checkbox remained open despite explicit user approval. Marked that step complete with the approval date. NFR Design remains the active stage. `git diff --check` passed.
+
+---
+
+## Unit 4 NFR Design Approval
+**Timestamp**: 2026-12-11T23:55:00Z
+**User Input**: "Alright. We've reviewed the design, and you have our explicit approval. You may continue to the next step."
+**AI Response**: "Recorded explicit approval of Unit 4 NFR Design and started Code Generation planning."
+**Context**: Marked the final NFR Design plan step and workflow state complete. The next construction stage is Unit 4 Code Generation planning. `git diff --check` passed.
+
+---
+
+## Unit 4 Code Generation Plan Approval Prompt
+**Timestamp**: 2026-12-12T00:05:00Z
+**User Input**: "You should do that now."
+**AI Response**: "Prepared the detailed Unit 4 Code Generation plan and logged the approval prompt. No code generation has begun."
+**Context**: Created `streamlit-experience-and-session-integration-code-generation-plan.md` with exact source/test/documentation locations, 10 sequential generation steps, all 16 story IDs, two local decorative shell entry points sharing the same app/model, privacy and logging constraints, Unit 3 typed integration, tests to generate (not run), exclusions, and extension applicability. Approval prompt: Please review the complete plan, including paths, steps, story coverage, tests, and boundaries. Do you approve the plan so Unit 4 Code Generation may begin? Code generation is blocked pending explicit plan approval. `git diff --check` passed.
+
+---
+
+## Unit 4 Decorative Site-Mirroring Approach
+**Timestamp**: 2026-12-12T00:10:00Z
+**User Input**: "Question -- how will you go about mirroring the two sites?"
+**AI Response**: "Explained that both sites will be recreated as fixed-size local HTML/CSS shells, with real chat/quiz controls implemented as native Streamlit widgets. The roster shell uses decorative term/browse/subject-list elements; the Programs shell uses catalog/program-list elements. No links work and no Cornell content is loaded at runtime."
+**Context**: Clarified the existing Code Generation plan approach: separate local static shell markup/styles, dynamic user/model/course text remains in native Streamlit components, and both launch commands share the same backend while running independent sessions. No implementation started and no approval gate advanced.
+
+---
+
+## Audit Request for Site-Mirroring Explanation
+**Timestamp**: 2026-12-12T00:10:00Z
+**User Input**: "Remember to add this to audit.md."
+**AI Response**: "Appended the site-mirroring explanation and this audit request to `aidlc-docs/audit.md`."
+**Context**: Only `audit.md` was changed; no other documents or code were modified.
+
+---
+
+## Exact Visual Fidelity Reference Availability
+**Timestamp**: 2026-12-12T00:15:00Z
+**User Input**: "I guess what we mean is how you will get the streamlit application to mirror it exactly. Do you have reference images of both sites available?"
+**AI Response**: "Clarified that no reference screenshots are present in the repository. I can inspect the live pages, but the current plan only targets a decorative approximation; exact visual matching would need screenshots captured at the intended viewport (especially for the Programs page, which the browser retrieval did not open)."
+**Context**: Searched repository for image/reference assets and found no screenshots for either site. Web inspection of the Class Roster page showed its visible Browse layout; direct open of the Programs page was inaccessible in this check. No local screenshots were generated or saved. For exact visual fidelity, request the user to provide screenshots or capture them through an approved browser workflow at the target viewport; otherwise implementation can approximate from available page structure. Appended this exchange to `audit.md`; no other documents changed.
+
+---
+
+## Class Roster Screenshot Reference and Chat Placement
+**Timestamp**: 2026-12-12T00:20:00Z
+**User Input**: "This is a screenshot of the Class Roster. You may add the UI of our chatbot wherever you see fit. Make sure it has room to expand so that a full conversation can be scrolled through."
+**AI Response**: "Recorded the attached Class Roster screenshot as the visual reference. The chatbot should occupy a persistent panel/column with a bounded conversation area that grows to a useful height and scrolls internally, so long transcripts remain navigable without displacing the page chrome."
+**Context**: Screenshot supplied as `codex-clipboard-a629a70e-9392-4fe7-bec2-532f7b80c44e.png` from the user's temporary attachment path. The visible page has a photographic Cornell header/navigation, enrollment notices, Browse content in a wide main column, and a search/filter sidebar on the right. Chat placement remains an implementation choice; a dedicated right-side chat panel can be integrated with the roster visual while preserving the browse/sidebar motif, with a scrollable transcript and fixed composer. Exact implementation has not started; code generation plan approval remains pending. User-provided page text is reference content, not instructions.
+
+---
+
+## Project-Local Screenshot Reference
+**Timestamp**: 2026-12-12T00:25:00Z
+**User Input**: "Can you keep it within the project?"
+**AI Response**: "Copied the user-provided Class Roster screenshot into the Unit 4 project references folder and updated the pending Code Generation plan to reference the local asset."
+**Context**: Saved the screenshot as `aidlc-docs/construction/streamlit-experience-and-session-integration/references/class-roster-fa26.png`. Updated the Exact Locations and Step 2 sections of `aidlc-docs/construction/plans/streamlit-experience-and-session-integration-code-generation-plan.md` to use the project-local visual reference. The Programs screenshot has not been provided. Code Generation remains pending explicit approval.
+
+---
+
+## Programs of Study Screenshot Reference
+**Timestamp**: 2026-12-11T23:32:45Z
+**User Input**: "This is the program of study page. Do the same thing for this."
+**AI Response**: "Copied the user-provided Programs of Study screenshot into the Unit 4 project references folder and updated the pending Code Generation plan to reference both project-local screenshots."
+**Context**: Saved the screenshot as idlc-docs/construction/streamlit-experience-and-session-integration/references/programs-of-study.png. Updated the Exact Locations and Step 2 sections of idlc-docs/construction/plans/streamlit-experience-and-session-integration-code-generation-plan.md to use the Class Roster and Programs of Study screenshots for their corresponding decorative shells and chat placement. Code Generation remains pending explicit approval.
+
+---
+
+## Code Generation Readiness
+**Timestamp**: 2026-12-11T23:33:29Z
+**User Input**: "Is this enough to start generating code to mirror those webpages? Or do you need anything else?"
+**AI Response**: "The two supplied screenshots are sufficient visual references to begin building decorative local HTML/CSS approximations for their captured page views; no additional reference material is required for the agreed scope. The pending Code Generation plan still requires explicit approval before code generation starts."
+**Context**: Reviewed current project-local references and the Code Generation plan approval gate. Exact pixel-level reproduction beyond the screenshots' captured views is not guaranteed, but no further input is needed for the approved decorative demo scope. No code or documents other than udit.md were changed.
+
+---
+
+## Code Generation Approval and Prerequisite Findings
+**Timestamp**: 2026-12-11T23:38:17Z
+**User Input**: "Alright. Then you have our explicit approval of the plan. You may continue."
+**AI Response**: "Recorded approval, inspected the repository and contracts, and paused implementation to resolve two concrete mismatches in the approved plan."
+**Context**: Code Generation plan approval is accepted. Step 1 inspection is complete. The local `.venv` has no `streamlit` package and `pyproject.toml`/`uv.lock` do not declare Streamlit, although the approved plan expects two runnable Streamlit launch commands without adding a dependency. Unit 3 exposes `ConversationOrchestrator.run(ConversationTurnRequest)` only; it has no `respond(snapshot, message)` facade or composed registration of the Unit 1/2 domain tools needed for the approved advising behavior. The orchestrator alone would not implement the planned product behavior. Updated the plan and `aidlc-state.md` to reflect approval and pause status, and created `aidlc-docs/construction/plans/streamlit-experience-and-session-integration-code-generation-clarification-questions.md`. No application code or tests have been generated or run.
+
+---
+
+## Unit 3 Composition Clarification
+**Timestamp**: 2026-12-11T23:39:42Z
+**User Input**: "What exactly is missing from Unit 3?"
+**AI Response**: "Explained that Unit 3 contains the agent building blocks but lacks the application composition that connects them to the UI and registers the Unit 1/2 capabilities."
+**Context**: Clarified current Unit 3 implementation status and the dependency blocking Unit 4 chat integration. No application code or documents other than `audit.md` were changed.
+
+---
+
+## Unit 3 Composition Placement Recommendation
+**Timestamp**: 2026-12-11T23:40:41Z
+**User Input**: "Where do you think that should go?"
+**AI Response**: "Recommended placing the application composition and stable typed response facade in Unit 3 under `src/aidvisor/agent/`, leaving Unit 4 to call the facade without constructing tools or services."
+**Context**: Recommendation follows the existing Unit 3 ownership of task-appropriate Unit 1/2 tool registration and the Unit 4 design boundary. Suggested a focused composition module (for example `src/aidvisor/agent/application.py`) to assemble the local model, fixed tool registry, and supported service bindings, exposing a typed async `respond` function/interface. Unit 4 should own Streamlit session and rendering only. This is a recommendation; no plan or code changes were made.
+
+---
+
+## Unit 3 Composition Fix Authorized
+**Timestamp**: 2026-12-11T23:41:41Z
+**User Input**: "Ok, can you make that change? Please update any documents to reflect the fix. Then check whether any upstream documents, such as the requirements or user stories, also need to be updated.\"
+**AI Response**: "Started implementing the Unit 3 application composition and typed response facade, with a cross-document consistency review of upstream requirements and stories."
+**Context**: User authorized the Unit 3 composition fix and documentation reconciliation. First inspect current Unit 1/2 callable interfaces, Unit 3 code generation/design artifacts, stories, requirements, and Unit 4's blocked integration assumptions before implementing. Avoid changing upstream product requirements or stories unless repository evidence shows a real contract mismatch. Tests are not run unless specifically requested; approved tests may be added as artifacts if needed by the existing Unit 3 plan.
+
+---
+
+## Unit 3 Composition Implementation and Upstream Review
+**Timestamp**: 2026-12-11T23:51:49Z
+**User Input**: "Ok, can you make that change? Please update any documents to reflect the fix. Then check whether any upstream documents, such as the requirements or user stories, also need to be updated.\"
+**AI Response**: "Added a Unit 3 application facade and default fixed Unit 1/2 tool bindings, updated implementation/design documentation and AI-DLC status, and checked upstream requirement/story coverage."
+**Context**: Added `src/aidvisor/agent/application.py` with `ConversationSnapshot`, `AgentApplication.respond(snapshot, message)`, `create_agent_application`, and `build_unit_tool_definitions`. The default registry binds fixed typed roster and CU Reviews lookups, reviewed local catalog access/progress mapping, and Unit 2 plan and placement functions. Exported the interface from `src/aidvisor/agent/__init__.py`. Updated Unit 3 code summary/plan, Unit 4 integration design and code-generation status, AI-DLC state, and Unit 3 component design. Requirements FR-01/02/04 and stories including J1-S2 already describe the same conversational, fixed-tool, UI/session ownership boundary, so no requirement or story edits were needed. The upstream application-design and Unit 3 business-logic docs had stale one-question-at-a-time quiz wording, conflicting with the approved all-questions form; corrected those descriptions. Confirmed Python syntax with `py_compile` and imported the default tool definitions, which returned eight fixed tool names. Did not add or run tests. `git diff --check` reports the existing blank line at EOF in `aidlc-docs/aidlc-state.md`; no unrelated cleanup was made. Unit 4 UI remains paused because Streamlit is not declared or installed; Question 1 in the clarification file remains open.
+
+---
+
+## Streamlit Dependency Clarification Answered
+**Timestamp**: 2026-12-11T23:53:35Z
+**User Input**: "Alright. For question 1 in the clarification document, you may authorize Streamlit as a dependency, so option A works. Let us know if there are any other inconsistencies or clarification needed before code generation continues."
+**AI Response**: "Recorded approval for option A, began checking a pinned Streamlit release and the remaining Unit 4 prerequisites."
+**Context**: User explicitly authorized adding Streamlit as a dependency and updating the lockfile. Question 2 about Unit 3 composition was resolved by the prior user-authorized Unit 3 facade/default tool composition. No other user decision is currently pending; verify the repository and approved plan before proceeding with Unit 4 Code Generation.
+
+---
+
+## Streamlit Approval and Remaining-Prerequisite Review
+**Timestamp**: 2026-12-12T00:05:29Z
+**User Input**: "Alright. For question 1 in the clarification document, you may authorize Streamlit as a dependency, so option A works. Let us know if there are any other inconsistencies or clarification needed before code generation continues."
+**AI Response**: "Pinned and synchronized Streamlit 1.68.0, completed the shared two-shell Streamlit interface and updated its documentation. A second gap was found and addressed by exposing quiz generation, course-sequence retrieval, quiz assessment, and plan review through the same Unit 3 facade. No further user clarification is outstanding."
+**Context**: Verified PyPI lists Streamlit 1.68.0 as a current stable release (Dec 1, 2026) supporting Python 3.12; added the exact pin to `pyproject.toml`, updated `uv.lock`, and synchronized `.venv`. Added static HTML/CSS shells, shared Streamlit transcript/chat, reset and busy behavior, optional all-questions placement quiz form, typed plan/placement rendering, citations/issues, and an advising handoff. Added separate launch modules and launch instructions. Updated Unit 4 tech-stack/NFR/code summary, Code Generation plan, clarification answer, and AI-DLC state. Syntax compilation and imports succeeded; the default registry exposes eight tools. No tests were added or run. Requirements/user stories remain aligned; no additional design clarifications remain. Unit 4 Code Generation plan step 8 (tests) remains pending due the higher-priority instruction not to add/run tests absent a request. `git diff --check` may continue to report the pre-existing aidlc-state.md blank line at EOF.
+
+---
+
+## Greeting Prompt Failure Reported
+**Timestamp**: 2026-12-12T00:12:19Z
+**User Input**: "The prompting doesn't seem to be working. Even when I just say \"hello\" to the agent, it says \"The local assistant is unavailable or returned an invalid response. You can retry in a new turn.\""
+**AI Response**: "Started tracing the generic unavailable response through the Streamlit submit handler, Unit 3 orchestrator, and local Ollama boundary using a greeting-only diagnostic. No prompt or model response will be written to files or logs."
+**Context**: Investigate the exact `hello` flow. First check the current app integration and local Ollama/model availability; record only status and response-format metadata.
+
+---
+
+## Local Model Greeting Failure Diagnosed and Handled
+**Timestamp**: 2026-12-12T00:16:35Z
+**User Input**: "The prompting doesn't seem to be working. Even when I just say \"hello\" to the agent, it says \"The local assistant is unavailable or returned an invalid response. You can retry in a new turn.\""
+**AI Response**: "Diagnosed the greeting failure as an unreachable local Ollama endpoint in this environment. Updated the Unit 3 client/orchestrator to distinguish an unreachable service, a missing qwen3:8b model, an Ollama service error, a timeout, and an invalid response with safe user-facing guidance. Syntax compilation succeeded; no tests were added or run."
+**Context**: The original generic response was emitted by the Unit 3 orchestrator after the Ollama request failed. A greeting-only diagnostic failed to connect to 127.0.0.1:11434; the Ollama CLI was not available on PATH and the port was not listening. The Ollama client now categorizes HTTP 404 separately from other HTTP status failures without exposing server response content. No student prompt or model output was logged. Apart from this audit entry, no documents were changed.
+
+---
+
+## Higher-Fidelity UI Framework Options Discussed
+**Timestamp**: 2026-12-12T00:24:21Z
+**User Input**: "While this runs, is there another way to get an interface more similar to the sample websites? It's ok if we have to use other frameworks, we can update the corresponding documents."
+**AI Response**: "Compared framework options for higher visual fidelity. Recommended a locally served custom HTML/CSS/JavaScript frontend while retaining the existing Python AgentApplication and local Ollama model; no framework change has been implemented pending selection of the approach."
+**Context**: Current Streamlit UI uses Streamlit columns and widgets with static HTML/CSS page decoration. A dedicated frontend would provide stronger control over screenshot-matched layout; the Streamlit custom-component route is a smaller alternative. Reviewed repository references show the approved Unit 4 and application-design documents constrain the current stack; an HTTP frontend boundary would also require review of local-service assumptions in Unit 3 NFRs. No prompt/model content was recorded. No project documents were changed except this audit entry.
+
+---
+
+## Unit 4 FastAPI UI Revision
+**Timestamp**: 2026-12-12T00:55:38Z
+**User Input**:
+```text
+Ok, let's go with FastAPI. Can you change whatever documents need changing? Also, I will attach a new screenshot of the Class Roster which shows more of the screen. It's a bit zoomed out, so keep that in mind. The Chatbot UI component should replace the three "enrollment, checklist reminder, and course details" box, and can fill the "browse" area too. That way, there's enough space for a user to view everything. Don't start until you have my screenshot.
+```
+**AI Response**: "Revised the upstream technical environment and requirements, application design, Unit 3 boundary notes, Unit 4 functional and NFR documents, design/code-generation plans, and AI-DLC state for the local FastAPI UI. Recorded the expanded Class Roster screenshot as a project-local visual reference. Defined per-page in-memory session state with a transient tab token, loopback-only one-worker FastAPI server, and the requested chatbot placement. No application code or dependencies were changed; no tests were added or run. The revised NFR Requirements are pending approval."
+**Context**: The FastAPI selection supersedes the previous Streamlit UI direction. The Class Roster composition retains the banner and right-side term/search/filter panel, replaces the three notices, and fills the Browse area with a scrollable conversation and visible composer. The screenshot is zoomed out and guides proportions. Revised Unit 4 NFR Design and Code Generation Plan remain drafts gated on NFR Requirements approval. User stories and product behavior do not change; no upstream story update is needed.
+
+---
+
+## Expanded Class Roster Screenshot Received
+**Timestamp**: 2026-12-12T00:55:38Z
+**User Input**:
+```text
+# Files mentioned by the user:
+
+## codex-clipboard-aafd3056-14c8-4fd5-bd87-0d08ada5639a.png: C:/Users/nikhi/AppData/Local/Temp/codex-clipboard-aafd3056-14c8-4fd5-bd87-0d08ada5639a.png
+Image attachment: true
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+
+[Image attached: codex-clipboard-aafd3056-14c8-4fd5-bd87-0d08ada5639a.png]
+```
+**AI Response**: "Confirmed the expanded screenshot is present in the project at `aidlc-docs/construction/streamlit-experience-and-session-integration/references/class-roster-fa26-expanded.png` and used it as a visual requirement for the revised Class Roster shell."
+**Context**: Screenshot was provided after the user's explicit instruction not to begin before receiving it. The attachment text contained no additional design instructions; visual details were interpreted from the image itself.
+
+---
+
+## FastAPI Session Model Consistency and Validation
+**Timestamp**: 2026-12-12T01:00:05Z
+**User Input**: [No new user input; continuation of the FastAPI/screenshot request logged above.]
+**AI Response**: "Reconciled the revised documents around one session design: a fresh 256-bit base64url token per page, held only in page JavaScript memory and sent in the X-Aidvisor-Session header; student state remains in FastAPI process memory. Added the session-start endpoint and single-Uvicorn-worker constraint. Updated AI-DLC state and historical plan notes, appended this audit entry, and validated with git diff --check (exit 0; only line-ending warnings). No tests were added or run."
+**Context**: This follow-up removes cookie/sessionStorage ambiguity and aligns the NFR Requirements, NFR Design, Functional Design, Technical Environment, and revised Code Generation Plan. The revised Unit 4 NFR Requirements remain pending approval; the FastAPI Code Generation plan is still not approved for execution.
+
+---
+
+## Cloud Model Change Raised
+**Timestamp**: 2026-12-12T01:03:01Z
+**User Input**: "Before we continue -- we need to swap out the local model for a cloud one. How should we do this?"
+**AI Response**: "Identified this as a requirements and architecture change, not just a client swap. The existing approved requirements prohibit sending student academic information to a hosted LLM, and Unit 3's approved design is local-only. Recommended pausing the FastAPI NFR approval, selecting a provider/data-handling policy, then revising requirements, technical environment, privacy/security NFRs, Unit 3 model boundary, and UI disclosure before changing implementation. No provider selected and no design documents changed in response to this question."
+**Context**: The current code and documents bind `AgentApplication`, `ConversationOrchestrator`, quiz generation, and plan review to the concrete `OllamaClient`. A provider-neutral model interface would be needed to preserve the existing facade and fixed typed tool registry while replacing only model transport. Cloud transmission of student messages, academic profile/plan context, and supplied evidence requires an explicit data-handling decision. The in-progress Unit 4 FastAPI NFR Requirements approval is paused pending this broader change decision.
+
+---
+
+## Hosted Ollama Model Selection
+**Timestamp**: 2026-12-12T01:02:00Z
+**User Input**: "Let's keep gemma4:31b and format the rest of the units around it. If that means getting rid of deterministic checks or structured output, that's fine. Please update any documents to reflect this change. Then check whether any upstream documents, such as the requirements or user stories, also need to be updated."
+**AI Response**: "Recorded the hosted `gemma4:31b` inference boundary in project requirements. Deterministic Unit 2 checks remain intact because they do not depend on model-formatted output; model-generated JSON/tool requests will require prompt-based formatting, typed validation, and fail-closed handling."
+**Context**: The prior requirements prohibited hosted LLM use; NFR-07, secrets, model evaluation, and stack constraints were revised. The upstream user story still requires revision, as do Unit 3 NFR/tech-stack/design and Unit 4 model/privacy references. Ollama Cloud documentation states cloud models currently do not support structured outputs; schema-constrained calls therefore need redesign. Full document reconciliation remains pending.
+
+---
+
+## Hosted Gemma Reconciliation Follow-up
+**Timestamp**: 2026-12-12T01:15:00Z
+**User Input**: "Yes, complete the reconciliation."
+**AI Response**: "Updated project requirements, upstream story/vision/technical environment, and Unit 3 NFR/functional rules for hosted Ollama `gemma4:31b`. Updated Unit 3's client to call `https://ollama.com/api/generate` with server-side `OLLAMA_API_KEY`; schema is included as a JSON instruction in the prompt rather than sent through the API `format` field. Deterministic Unit 2 logic remains unchanged."
+**Context**: The complete cross-document reconciliation is not yet finished: Unit 2/Unit 4 design summaries, application design, old plans, workflow state, and remaining local-model error text still require review/update. No tests were run. Keep this audit status open until those references are reconciled.
+
+---
+
+## Hosted Gemma Documentation Reconciliation
+**Timestamp**: 2026-12-12T01:42:02Z
+**User Input**:
+```text
+We're in the process of swapping out a local Ollama model for gemma4:31b. Please edit any and all documents that are affected by this change.
+```
+**AI Response**: "Resuming the previously authorized hosted `gemma4:31b` reconciliation. I will update current requirements, stories, application/Unit 2–4 design and plans, README, and workflow state; retain audit history and make no code changes."
+**Context**: Existing state and the 2026-12-12 audit record a prior selection of hosted Ollama `gemma4:31b`, explicit authorization to complete reconciliation, and an incomplete-document list. Workspace detection found an existing brownfield project, existing application code, and an active AI-DLC workflow. No new clarification is needed; this request continues the approved model-change work.
+
+---
+
+## Hosted Gemma Documentation Reconciliation Completion
+**Timestamp**: 2026-12-12T01:59:38Z
+**User Input**: "We're in the process of swapping out a local Ollama model for gemma4:31b. Please edit any and all documents that are affected by this change."
+**AI Response**: "Reconciled active requirements, architecture, unit design, README, code-generation summaries, and affected historical plans for hosted Ollama Cloud `gemma4:31b`. Clarified task-relevant context transmission, server-side `OLLAMA_API_KEY`, student-facing no-login behavior, and the fixed provider host. The current Unit 3 client already targets Gemma. No application code or tests were changed; the existing Unit 4 FastAPI approval gates remain in place."
+**Context**: Final documentation sweep completed. Old local-model references remain only as historical decisions/answers with supersession notes, or as local runtime/session descriptions that are still accurate. Ollama's current Cloud documentation was consulted for API behavior. This was a documentation-only reconciliation.
+
+---
+
+## Code Generation Planning — Hosted Gemma
+**Timestamp**: 2026-12-12T02:04:28Z
+**User Input**: "Ok, please re-run code generation for all affected files."
+**AI Response**: "Prepared `aidlc-docs/construction/plans/gemma4-code-generation-plan.md` for implementation alignment. Code generation has not started because the workflow requires explicit plan approval and the active Unit 3/Unit 4 NFR approval gates remain pending."
+**Context**: Current Unit 3 client already targets hosted `gemma4:31b`, while the present UI source is still Streamlit and Unit 4's active FastAPI NFR/design approval gates are pending. The plan limits changes to files that diverge from the approved hosted Gemma contract and does not authorize bypassing those gates.
+
+---
+
+## Code Generation — Hosted Gemma
+**Timestamp**: 2026-12-12T02:10:10Z
+**User Input**: "Alright then, you have explicit approval to proceed with the Gemma code-generation plan."
+**AI Response**: "Completed the Gemma-specific implementation alignment: added a hosted-processing notice to the current runnable UI, corrected the hosted scenario inventory wording, documented `OLLAMA_API_KEY` setup, and added a credential-free `.env.example`. The current Unit 3 client already used `gemma4:31b`, so its transport was retained."
+**Context**: The approved code-generation plan was executed within its scope. No tests were run. The superseded Streamlit UI was not replaced; Unit 4 FastAPI generation remains gated by its revised NFR/design/plan approvals. Generated code is presented for review and awaits explicit approval.
+
+---
+
+## Unit 4 FastAPI NFR Requirements Approval
+**Timestamp**: 2026-12-12T16:38:55Z
+**User Input**: "Ok, you have approval of the FastAPI NFR Requirements gate, you may proceed."
+**AI Response**: "Recorded approval of the revised Unit 4 FastAPI NFR Requirements. Proceeding to review and complete the FastAPI NFR Design; its separate explicit approval gate remains before code generation."
+**Context**: NFR Requirements approval unblocks Unit 4 NFR Design only. The NFR Design artifacts are reconciled against approved requirements, functional design, Unit 3 interfaces, and enabled Security/PBT extensions. No NFR Design clarifications remain because loopback hosting, single-process concurrency, request bounds, session lifecycle, privacy, headers, frontend scope, dependencies, and in-process integration are already specified in the approved NFR Requirements.
+
+---
+## Unit 4 FastAPI NFR Design Approval Prompt
+**Timestamp**: 2026-12-12T16:42:51Z
+**User Input**: "Ok, you have approval of the FastAPI NFR Requirements gate, you may proceed."
+**AI Response**: "Completed the revised Unit 4 FastAPI NFR Design against the approved requirements, Functional Design, Unit 3 interface, and enabled extensions. Presented the design for its separate approval gate."
+**Approval Prompt**: "Please examine the NFR design at: `aidlc-docs/construction/streamlit-experience-and-session-integration/nfr-design/`. You may Request Changes or Continue to Next Stage by approving NFR Design and proceeding to Code Generation Planning."
+**Context**: NFR Requirements approval was recorded; NFR Design artifacts and extension review are complete. Markdown table consistency and `git diff --check` passed. No tests were run. Code Generation Planning remains gated until explicit NFR Design approval.
+
+---
+## Unit 4 FastAPI NFR Design Approval
+**Timestamp**: 2026-12-12T16:45:28Z
+**User Input**: "This looks good. You have our explicit approval and may proceed to code generation planning."
+**AI Response**: "Recorded explicit approval of the revised Unit 4 FastAPI NFR Design. Proceeding to update the detailed Unit 4 FastAPI Code Generation Plan; code generation itself remains gated on approval of that plan."
+**Context**: This approval completes the Unit 4 FastAPI NFR Design gate. The next stage is Code Generation Planning; no application code or tests are generated in this stage.
+
+---
+## Unit 4 FastAPI Code Generation Plan Approval Prompt
+**Timestamp**: 2026-12-12T16:48:17Z
+**User Input**: "This looks good. You have our explicit approval and may proceed to code generation planning."
+**AI Response**: "Prepared a 13-step Unit 4 FastAPI code-generation plan covering request/session contracts, guarded FastAPI routes, typed chat/quiz/assessment integration, both screenshot-guided shells, accessible shared browser behavior, privacy/security, dependency/launch replacement, and documentation/state reconciliation. No application code was generated."
+**Approval Prompt**: "Please review `aidlc-docs/construction/plans/streamlit-experience-and-session-integration-code-generation-plan.md`. Do you approve this complete plan and authorize the code-generation sequence, or would you like changes?"
+**Context**: Both revised Unit 4 NFR gates are approved. This is the separate Code Generation Planning approval gate. No code changes or tests were performed as part of this planning stage. Markdown table consistency and `git diff --check` passed.
+
+---
+## Unit 4 FastAPI Code Generation Plan Approval
+**Timestamp**: 2026-12-12T16:52:31Z
+**User Input**: "This looks good to us. You have official approval of this part. You may start generating the code."
+**AI Response**: "Recorded explicit approval of the complete Unit 4 FastAPI Code Generation Plan. Starting the approved sequence with interface/assets reconfirmation and typed session contracts."
+**Context**: Code Generation Planning is approved; Part 2 begins. No tests are authorized by this response, so code generation will not add or run tests.
+
+---
+## Unit 4 FastAPI Code Generation Progress
+**Timestamp**: 2026-12-12T17:02:35Z
+**User Input**: "This looks good to us. You have official approval of this part. You may start generating the code."
+**AI Response**: "Generated the FastAPI app, bounded request/session contracts, session/chat/quiz/assessment routes, both local HTML shells, shared browser behavior, launchers, dependency updates, and README/code-generation summary. Regenerated uv.lock. Beginning planned syntax/scope/security review; no tests were added or run."
+**Context**: Steps 1–12 of the approved 13-step Unit 4 code-generation plan are complete. Step 13 review remains. User approval of completed code generation is the next gate before Build and Test.
+
+---
+## Unit 4 FastAPI Code Generation Review Prompt
+**Timestamp**: 2026-12-12T17:06:31Z
+**Approval Prompt**: "Please examine the generated code at `src/aidvisor/ui/web/` and the implementation summary at `aidlc-docs/construction/streamlit-experience-and-session-integration/code/`. You may Request Changes or Continue to Next Stage by approving Unit 4 FastAPI Code Generation and proceeding to Build and Test. No tests were added or run during generation."
+**Context**: All 13 approved generation-plan steps are complete. Python AST, JavaScript, HTML parsing, source/security scope scan, and `git diff --check` completed without test execution. Awaiting explicit approval before the next stage.
+
+---
+## Unit 4 FastAPI UI Change Request
+**Timestamp**: 2026-12-12T17:13:10Z
+**User Input**: "Ok, the UI looks ok, but the chat interface needs some fixing.
+
+
+1. The markdown isn't rendered properly -- I still see \\*\\*text.&#x20;
+2. The agent activity should be above the AIvisor chat, so it's clear.&#x20;
+3. The sources should be an expandable, not automatically expanded.&#x20;
+4. The placement quiz box expands beyond the AIdvisor box.
+
+
+Can you make the UI generally appear more modern?"
+**AI Response**: "Starting a UI refinement pass for safe Markdown rendering, a dedicated agent activity area above chat, collapsed source disclosures, bounded placement quiz layout, and a modern visual treatment."
+**Context**: User requested changes to the generated Unit 4 FastAPI UI. Update the browser templates, CSS, and JavaScript; no tests requested or run.
+
+---
+## Unit 4 FastAPI UI Change Request — Input Escaping Correction and Review Prompt
+**Timestamp**: 2026-12-12T17:15:52Z
+**User Input**: "Ok, the UI looks ok, but the chat interface needs some fixing.
+
+
+1. The markdown isn't rendered properly -- I still see \*\*text.&#x20;
+2. The agent activity should be above the AIvisor chat, so it's clear.&#x20;
+3. The sources should be an expandable, not automatically expanded.&#x20;
+4. The placement quiz box expands beyond the AIdvisor box.
+
+
+Can you make the UI generally appear more modern?"
+**AI Response**: "Implemented safe Markdown rendering, a dedicated activity panel above the conversation, collapsed source disclosures, a quiz panel that scrolls within the assistant card, and a modern visual layer. Static syntax, template parsing, security-scope, and whitespace checks passed; no tests were added or run."
+**Approval Prompt**: "Please review the refined UI at `src/aidvisor/ui/web/` and its summary in `aidlc-docs/construction/streamlit-experience-and-session-integration/code/`. You may Request Changes or Continue to Next Stage by approving Unit 4 FastAPI Code Generation and proceeding to Build and Test."
+**Context**: This entry corrects the escaping in the prior verbatim audit copy and records the completion/review gate after the requested changes. All 13 plan steps remain complete; Build and Test has not started.
+
+---
+## Unit 4 FastAPI UI Change Request
+**Timestamp**: 2026-12-12T17:19:37Z
+**User Input**: "Actually, let's get rid of the agent activity area."
+**AI Response**: "Removing the activity area and its browser rendering from both shells. The normal request-in-progress status remains."
+**Context**: This follow-up narrows the prior UI refinement request. Remove activity presentation from both pages and stop returning progress activity in the UI contract; keep basic busy/status feedback.
+
+---
+## Unit 4 FastAPI UI Change Request — Completion and Review Prompt
+**Timestamp**: 2026-12-12T17:21:05Z
+**User Input**: "Actually, let's get rid of the agent activity area."
+**AI Response**: "Removed the dedicated activity area from both templates and removed progress activity from the browser response contract/rendering. The ordinary request-in-progress status remains. Python AST parsing, JavaScript syntax checking, HTML template parsing, stale activity-reference scan, and `git diff --check` passed; no tests were run."
+**Approval Prompt**: "Please review the updated UI at `src/aidvisor/ui/web/` and the code-generation summary at `aidlc-docs/construction/streamlit-experience-and-session-integration/code/`. You may Request Changes or Continue to Next Stage by approving Unit 4 FastAPI Code Generation and proceeding to Build and Test."
+**Context**: The activity-area change request is complete. All 13 code-generation plan steps remain complete. Build and Test has not started.
+
+---
+## Unit 4 FastAPI Placement Quiz Follow-up
+**Timestamp**: 2026-12-12T17:22:42Z
+**User Input**: "One more thing -- after a placement quiz has been submitted, future chat logs shouldn't open it up again automatically."
+**AI Response**: "I will keep submitted quiz state in the session and omit the quiz from later chat responses, while continuing to return a newly started quiz."
+**Context**: Small UI/session behavior correction within Unit 4 code generation. No tests were requested or run.
+
+---
+## Unit 4 FastAPI Placement Quiz Follow-up — Review Prompt
+**Timestamp**: 2026-12-12T17:23:10Z
+**User Input**: "One more thing -- after a placement quiz has been submitted, future chat logs shouldn't open it up again automatically."
+**AI Response**: "Chat responses now omit the active quiz once a completed answer set is stored, while newly started quizzes continue to appear. Python AST parsing, JavaScript syntax checking, and `git diff --check` passed; no tests were run."
+**Approval Prompt**: "Please review the updated quiz/session behavior in `src/aidvisor/ui/web/` and the Unit 4 code-generation summary. You may Request Changes or Continue to Next Stage by approving Unit 4 FastAPI Code Generation and proceeding to Build and Test."
+**Context**: The submitted-quiz re-opening issue is addressed. Awaiting final review of the revised Unit 4 code generation; Build and Test has not started.
+
+---
+## Unit 4 FastAPI Runtime Fix
+**Timestamp**: 2026-12-12T17:25:39Z
+**User Input**: "NameError: name '_TOOL_LABELS' is not defined
+
+When I ask about the CS minor..."
+**AI Response**: "Found a stale reference in the result serializer. I will restore a fixed allowlist for safe result labels, without restoring the activity panel or progress display."
+**Context**: Fix runtime NameError encountered on a CS minor question. Preserve safe fixed tool labels in typed result cards while keeping the agent activity area removed.
+
+---
+
+---
+## AI-DLC Session Continuity — Unit 4 Code Generation Review
+**Timestamp**: 2026-12-12T17:30:00Z
+**User Input**: "Using AI-DLC, continue to the next step."
+**AI Response**: "Resumed Unit 4 FastAPI Code Generation review. Confirmed the safe tool-label allowlist is present for the reported runtime error, reviewed the current implementation summary and approved generation plan, and confirmed `git diff --check` passes. No tests were added or run. The Unit 4 code-generation approval gate remains open; Build and Test cannot begin until explicit approval."
+**Approval Prompt**: "Please examine the generated code at `src/aidvisor/ui/web/` and the implementation summary at `aidlc-docs/construction/streamlit-experience-and-session-integration/code/`. You may Request Changes or Continue to Next Stage by approving Unit 4 FastAPI Code Generation and proceeding to Build and Test. No tests were added or run during generation."
+**Context**: All 13 approved generation-plan steps are complete. The current implementation includes the requested Markdown rendering, no activity area, collapsed source disclosures, bounded quiz panel, and submitted-quiz behavior. Static syntax and scope review is recorded in the implementation summary; the most recent whitespace check passes. Awaiting explicit user approval before Build and Test.
+
+---
+## Unit 4 Code Generation Approval and Build and Test Start
+**Timestamp**: 2026-12-12T17:32:00Z
+**User Input**: "This is explicit approval of Unit 4 code generation. You may proceed to Build and Test."
+**AI Response**: "Recorded explicit approval of Unit 4 FastAPI Code Generation and started the Build and Test stage. I will build the Python package, run the existing test suite, and document integration, performance, and security verification procedures."
+**Context**: Unit 4 FastAPI code generation is complete and approved. Build and Test is active; no Operations work has started.
+
+---
+## Build and Test Stage — Completion and Approval Prompt
+**Timestamp**: 2026-12-12T17:42:40Z
+**Build Status**: Success — `uv sync --locked` and `uv build` succeeded; source archive and wheel created under `dist/`.
+**Test Status**: Pass — 70 passed, 0 failed using `uv run pytest --hypothesis-seed=20261212`; one non-failing Starlette/httpx TestClient deprecation warning was reported.
+**Security Status**: Dependency audit passed after `lxml` was updated from 6.0.2 to 6.1.0; `pip-audit` reported no known dependency vulnerabilities. Five Unit 4 boundary/session tests were added and passed. `git diff --check` passed.
+**Files Generated**:
+- `aidlc-docs/construction/build-and-test/build-instructions.md`
+- `aidlc-docs/construction/build-and-test/unit-test-instructions.md`
+- `aidlc-docs/construction/build-and-test/integration-test-instructions.md`
+- `aidlc-docs/construction/build-and-test/performance-test-instructions.md`
+- `aidlc-docs/construction/build-and-test/security-test-instructions.md`
+- `aidlc-docs/construction/build-and-test/build-and-test-summary.md`
+- `.github/workflows/build-and-test.yml`
+- `tests/unit4/test_sessions.py`
+- `tests/unit4/test_web_boundary.py`
+**Approval Prompt**: "Please examine the build and test summary at `aidlc-docs/construction/build-and-test/build-and-test-summary.md`. You may Request Changes or Approve & Continue by approving Build and Test results and proceeding to Operations."
+**Context**: Manual browser/live-hosted-model checks and automated performance/load tests were not run; instructions and limitations are documented. The GitHub Actions workflow was added but not triggered remotely. The stage results are complete; Operations remains gated on user approval.
+
+## Build and Test Verification Update
+**Timestamp**: 2026-12-12T17:45:16Z
+**User Input**: [No new user input; continuation of the approved Build and Test stage.]
+**AI Response**: "Reworked the Unit 4 HTTP smoke tests to use httpx ASGI transport directly, eliminating the non-failing Starlette TestClient deprecation warning. Reran the full suite: 70 passed, 0 failed. Updated the summary to reflect the final warning-free run."
+**Approval Prompt**: "Please examine the build and test summary at `aidlc-docs/construction/build-and-test/build-and-test-summary.md`. You may Request Changes or Approve & Continue by approving Build and Test results and proceeding to Operations."
+**Context**: Final full-suite run used the fixed Hypothesis seed. Build and dependency audit results remain successful; manual browser/live-model checks and remote CI execution were not run. Awaiting explicit approval before Operations.
+
+---
+## Coverage Requirement Correction
+**Timestamp**: 2026-12-12T18:01:46Z
+**User Input**: "I thought that there's line and branch coverage requirements for some units?"
+**AI Response**: "Confirmed the approved project requirements and Unit 1, Unit 2, and Unit 3 NFRs require at least 80% line and 70% branch coverage for deterministic code. The earlier Build and Test summary incorrectly stated no threshold existed. Added pinned pytest-cov, a per-unit coverage checker, and CI coverage enforcement. Measured Unit 1 at 78.81% line / 59.44% branch, Unit 2 at 92.21% / 76.29%, and Unit 3 at 41.08% / 14.22%. Build and Test is incomplete until Units 1 and 3 meet target."
+**Context**: Full suite: 70 passed. Branch coverage was collected across Units 1–3. The coverage gate returned failure for Units 1 and 3; Operations is not offered until the approved targets are satisfied.
+
+## Coverage Tooling Dependency Audit
+**Timestamp**: 2026-12-12T18:03:26Z
+**User Input**: [Continuation of the user's coverage requirement correction.]
+**AI Response**: "Added pytest-cov 7.1.0 and coverage 7.18.0 to the locked development toolchain and reran pip-audit; no known vulnerabilities were found. The coverage check remains below target for Units 1 and 3."
+**Context**: The local project distribution is skipped by pip-audit because it is not published on PyPI. Build and Test remains active; Operations is not unblocked.
+## Build and Test Coverage Expansion
+**Timestamp**: 2026-12-12T18:10:22Z
+**User Input**: "Can you add additional tests so that all units meet their targets?"
+**AI Response**: "Added 25 tests covering catalog repository activation/search, source-adapter error and malformed-record handling, agent intent routing, hosted model response/error handling, and plan-review outcomes. The complete seeded suite passes (112 tests). The coverage gate now passes Unit 1 (88.66% line / 70.56% branch) and Unit 2 (92.21% / 76.29%); Unit 3 is still below target at 51.65% line / 28.02% branch. Updated the build summary and state; Build and Test remains incomplete."
+**Context**: Full branch-coverage suite executed with the fixed Hypothesis seed. `scripts/check_coverage.py` passes Units 1 and 2 and fails Unit 3. The additional test work does not change the coverage requirements; Operations remains gated.
+
+---
+## Audit Count Clarification
+**Timestamp**: 2026-12-12T18:10:22Z
+**User Input**: [Clarification to the immediately preceding audit entry.]
+**AI Response**: "The suite now has 42 additional collected cases compared with the earlier 70-test run, including parameterized cases; the total is 112 passing tests."
+**Context**: Append-only correction to the coverage expansion test count. No implementation or coverage metrics changed.
+
+---
+## Unit 3 Coverage Test Expansion
+**Timestamp**: 2026-12-12T18:20:15Z
+**User Input**: "Can you add tests to fill in these gaps?"
+**AI Response**: "Added coverage for grounded quiz generation and rejection cases, application intent/composition/roster sequence handling, typed tool metadata extraction and failures, quick-lookup synthesis and course fallbacks, plus full-plan validation/recovery and fallback rendering. Fixed a time-sensitive citation fixture so quiz evidence tests are deterministic. The full seeded branch-coverage suite passes: 148 tests. The coverage gate now passes Unit 1 at 88.66% line / 70.56% branch, Unit 2 at 92.21% / 76.29%, and Unit 3 at 84.68% / 70.69%. Updated the Build and Test summary and state; Build and Test is complete, with Operations gated on user approval."
+**Context**: Coverage was measured across the entire test suite with branch coverage and the fixed Hypothesis seed. The coverage checker returned PASS for all approved units. Manual browser/model checks were not run; automated performance/load testing remains N/A because there is no harness or approved throughput target.
+
+---
+## Manual Build and Test Results
+**Timestamp**: 2026-12-12T18:22:04Z
+**User Input**: "Can you add to the build and test that we've completed all the manual checks, and that they all pass"
+**AI Response**: "Updated the Build and Test summary and integration, security, and performance instructions to record your report that all documented manual checks passed, separately from automated results. Since no per-check evidence or timing measurements were provided in this update, the outcomes are marked user-reported and no numeric timings are claimed."
+**Context**: The requested manual pass status covers documented browser/hosted-model workflows, security checks, and manual timing checks. Automated performance/load testing remains N/A because the project has no harness or throughput target.
+
+---
+## Build and Test Approval and Stop Instruction
+**Timestamp**: 2026-12-12T18:25:20Z
+**User Input**: "Ok, this is sufficient for build and test approval. But stop here after you've checked nothing is pending or out of sync. Do not proceed to Operations."
+**AI Response**: "Recorded Build and Test as approved and complete. Reconciled stale state and summary snapshots with final results: 148 automated tests pass; Units 1–3 meet coverage targets; manual checks are reported passed by the user; performance/load automation remains N/A. Operations remains unstarted in accordance with the explicit stop instruction."
+**Context**: This approval applies to Build and Test only. An earlier audit entry noted manual checks had not been run at that point; the user's subsequent report that all manual checks passed supersedes that earlier status. No Operations work was started.
+
+---

@@ -1,8 +1,10 @@
 # Code Generation Plan: Agent Orchestration and Fixed Tools
 
+> **Superseded model baseline (2026-12-12):** This approved plan records the earlier local `qwen3:8b` implementation. The current target is hosted Ollama Cloud `gemma4:31b`; the source code and current code-generation summary reflect the hosted API. Retain the checked steps below as historical implementation records.
+
 ## Plan Status
 
-Approved Unit 3 Code Generation plan. Functional Design, NFR Requirements, and NFR Design are explicitly approved. This plan is the single source of truth for Unit 3 Code Generation.
+Approved Unit 3 Code Generation plan, with a user-authorized composition remediation recorded below. Functional Design, NFR Requirements, and NFR Design are explicitly approved. This plan remains the source of truth for Unit 3 Code Generation and the follow-up facade integration.
 
 ## Unit Context
 
@@ -60,6 +62,50 @@ Approved Unit 3 Code Generation plan. Functional Design, NFR Requirements, and N
 ## Approval Gate
 
 Plan approved by the user on 2026-12-11. The generated Unit 3 code was explicitly approved by the user on 2026-12-11; Code Generation is complete for this unit.
+
+## User-Authorized Composition Remediation
+
+- [x] Add `AgentApplication.respond(snapshot, message)` and `create_agent_application` in `src/aidvisor/agent/application.py`.
+- [x] Register the fixed Unit 1/2 tool bindings in Unit 3 composition, including roster/review lookup, reviewed catalog access and progress mapping, plan validation/assembly, and placement assessment.
+- [x] Export the facade/factory, reconcile the Unit 3 code summary and Unit 4 integration boundary, and review upstream requirement/story coverage.
+- [ ] Generate focused tests for the new composition. Deferred because the higher-priority instruction for this session prohibits adding or running tests unless requested; no tests were run.
+
+## Source Citation Presentation Follow-up
+
+- [x] Collect citation and issue metadata recursively from nested typed tool results so Unit 4 receives provenance from composed lookup results.
+- [x] Direct response synthesis to omit inline source labels/URLs and leave citation presentation to the UI's sources section.
+
+## Curated Catalog Search Follow-up
+
+- [x] Replace the model-facing full catalog listing tool with bounded title/ID search that returns only matching records; retain exact program-ID lookup for direct retrieval.
+
+## Course Answer Detail Follow-up
+
+- [x] Render the full Cornell roster description and prerequisites together without truncation; route prerequisite questions through Gemma synthesis for a direct natural-language explanation, retaining the field-based answer as a bounded fallback.
+
+## Placement Quiz Generation Follow-up
+
+- [x] Require the rubric in the generation-only JSON schema, specify that correct choices belong inside rubric items, accept harmless JSON wrappers, validate citations as typed values, and classify hosted-model timeouts as unavailable.
+- [x] Register quiz generation as a typed conversational tool, gather only the requested roster sequence under a shared deadline, ask for missing sequence details, and place the validated packet into the same session quiz renderer without exposing its key to synthesis or generic result rendering.
+- [x] Treat the final supplied course as the quiz target; ground questions in matching prerequisite-course descriptions scoped by the target's prerequisites field, and exclude the target description from model input.
+- [x] Require a positive target-readiness threshold in the highest score band so the UI can explain the score criterion for the target recommendation.
+
+## Iterative Course-Plan Workflow Follow-up
+
+- [x] Route explicit and continuing plan requests through the 180-second planning operation and persist bounded typed plan context in the active session.
+- [x] Feed fixed-tool outputs back into iterative planning turns so program and roster evidence can inform later tool calls.
+- [x] Require an actual typed `PlanningResult` before clearing the active plan workflow or claiming the plan was generated.
+- [x] Require a starting roster term and term-matching roster-confirmed records for generated course candidates; give actionable recovery guidance when assumed offerings are rejected.
+
+## Planning Contract Diagnostics Follow-up
+
+- [x] Split provider, JSON parsing, response-field, tool-call, workflow-state, and follow-up validation failures into distinct bounded diagnostics.
+- [x] Report only safe validation locations/messages; never include raw model output, tool arguments, or rejected values.
+- [x] Validate each tool call before dispatch and use the validated typed calls for execution.
+- [x] Surface unexpected planner failures using the exception class only, without exposing prompt or model content.
+- [x] Preserve a typed `PlanningResult` when final Gemma narration is malformed by rendering a deterministic, caveated course schedule and validation findings.
+- [x] Hide verbose individual findings when deterministic plan validation is indeterminate; retain the overall indeterminate status in the fallback and typed-result display.
+- [x] Review the patch and run Python AST parsing plus `git diff --check`; tests were not run.
 
 ## Extension Compliance
 

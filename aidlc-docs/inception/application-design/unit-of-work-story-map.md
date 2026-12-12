@@ -13,7 +13,7 @@ Every story is supported by the full dependency chain for the capabilities it us
 | J1-S3 | Discover courses and compare sourced course/review information | Units 1, 2, 3, 4 | Roster and review adapters supply evidence; sentiment analysis is local and labeled as derived. |
 | J1-S4 | Show cited course and requirement coverage in a four-semester plan | Units 1, 2, 3, 4 | Catalog records, deterministic mapping/validation, separate local evidence review, explanation, and presentation are all needed. |
 | J1-S5 | Refine and recheck a plan | Units 2, 3, 4 | Domain planning rechecks deterministic rules; the agent reruns the advisory evidence review; UI maintains the active plan and shows both results separately. |
-| J1-S6 | Keep academic planning private and local | Units 1, 3, 4 | UI session state is not persisted; agent uses local Ollama; source adapters receive only minimal public lookup parameters. |
+| J1-S6 | Keep academic planning transient and limit context sharing | Units 1, 3, 4 | UI session state is not persisted; agent sends only task-relevant context to hosted Ollama Cloud `gemma4:31b`; source adapters receive only minimal public lookup parameters. |
 
 ## Journey 2: Upperclassman Checks Requirements and Finishes a Minor
 
@@ -40,10 +40,10 @@ Every story is supported by the full dependency chain for the capabilities it us
 - **Story count:** 16 stories mapped (J1-S1 through J1-S6; J2-S1 through J2-S6; J3-S1 through J3-S4).
 - **No unmapped stories:** Every approved story ID in `stories.md` appears exactly once in the map.
 - **Shared capability coverage:** Unit 1 contracts, provenance, and public records support relevant downstream paths; Unit 3 and Unit 4 provide the conversational and presentation layer across the product.
-- **Trust and privacy:** Citation, uncertainty, validation, and local-session requirements are represented in the affected unit boundaries and integration chain.
+- **Trust and privacy:** Citation, uncertainty, validation, transient local-session handling, hosted-processing disclosure, and task-relevant context transmission are represented in the affected unit boundaries and integration chain.
 
 ## Extension Compliance
 
-- **Security Baseline (limited prototype scope):** Compliant. Story coverage respects local student state, fixed source boundaries, citations, validation, and uncertainty.
+- **Security Baseline (limited prototype scope):** Compliant. Story coverage respects transient local student state, fixed source boundaries, hosted-model disclosure, citations, validation, and uncertainty.
 - **Resiliency Baseline:** N/A; disabled by team decision.
 - **Property-Based Testing (partial):** N/A for story mapping; test design will be addressed in applicable construction stages.

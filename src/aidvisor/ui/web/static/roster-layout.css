@@ -1,0 +1,4 @@
+.roster-layout{grid-template-columns:minmax(0,1fr) minmax(210px,270px)}
+.roster-layout .filters{grid-column:2;grid-row:1}
+.roster-layout .assistant-card{grid-column:1;grid-row:1}
+@media(max-width:900px){.roster-layout{grid-template-columns:1fr}.roster-layout .filters,.roster-layout .assistant-card{grid-column:1;grid-row:auto}}

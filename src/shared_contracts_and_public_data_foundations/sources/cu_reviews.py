@@ -66,11 +66,16 @@ def get_reviews(query: CourseIdentityQuery, *, deadline: float,
         _check_size(identity_response)
         identity_payload = identity_response.json()
         course_data = identity_payload["result"]
-        course_id = course_data["courseId"]
+        if not isinstance(course_data, dict):
+            raise ValueError("invalid course identity")
+        # Current CU Reviews returns a Mongo course document with `_id`; accept
+        # the prior `courseId` envelope alias for compatibility with fixtures/older responses.
+        course_id = course_data.get("courseId") or course_data.get("_id")
         if not isinstance(course_id, (str, int)) or len(str(course_id)) > 100:
             raise ValueError("invalid course id")
         retrieved = now_utc()
-        identity_citation = SourceCitation(source_name=SOURCE, url=IDENTITY_URL, retrieved_at=retrieved)
+        course_page_url = f"https://www.cureviews.org/course/{query.subject}/{query.number}"
+        identity_citation = SourceCitation(source_name=SOURCE, url=course_page_url, retrieved_at=retrieved)
         identity = CourseReviewIdentity(course_id=str(course_id), subject=query.subject, number=query.number, citation=identity_citation)
         review_response = _post(REVIEWS_URL, {"courseId": identity.course_id}, http, deadline, monotonic, sleep)
         if review_response.status_code == 404:
@@ -88,13 +93,15 @@ def get_reviews(query: CourseIdentityQuery, *, deadline: float,
     citations = [identity_citation]
     reviews: list[ReviewRecord] = []
     issues: list[SourceIssue] = []
-    review_citation = SourceCitation(source_name=SOURCE, url=REVIEWS_URL, retrieved_at=now_utc())
+    review_citation = SourceCitation(source_name=SOURCE, url=course_page_url, retrieved_at=now_utc())
     citations.append(review_citation)
     for i, raw in enumerate(raw_reviews):
         try:
             if not isinstance(raw, dict):
                 raise ValueError
-            text = raw.get("reviewText") or raw.get("review") or ""
+            # Current CU Reviews review documents store their prose as `text`;
+            # retain older aliases so existing response variants still parse.
+            text = raw.get("text") or raw.get("reviewText") or raw.get("review") or ""
             if not isinstance(text, str) or len(text) > 4000:
                 raise ValueError("review text exceeds bounds or is not text")
             reviews.append(ReviewRecord(review_id=str(raw["id"])[:100] if raw.get("id") is not None else None,

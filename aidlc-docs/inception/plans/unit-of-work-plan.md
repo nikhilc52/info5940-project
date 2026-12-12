@@ -3,7 +3,7 @@
 ## Context Loaded
 
 - Approved requirements, personas, and user stories.
-- Explicitly approved Application Design: one local Streamlit/Ollama application, direct Python interfaces, logical modules, dedicated public-source adapters, curated structured program requirements, requirement mapping, plan validation, and local review sentiment scoring.
+- Previously approved Application Design: one local web application with Ollama, direct Python interfaces, logical modules, dedicated public-source adapters, curated structured program requirements, requirement mapping, plan validation, and local review sentiment scoring. On 2026-12-12 the team superseded Streamlit with a local FastAPI server and screenshot-guided HTML/CSS/JavaScript frontend; the user stories and domain units remain unchanged.
 - Greenfield Python 3.12+ project with a five-person team; no application code currently exists.
 - Security Baseline is enabled at limited prototype-standard scope. Resiliency is disabled. Property-Based Testing is partially enabled; applicable testing details will be handled in later stages.
 

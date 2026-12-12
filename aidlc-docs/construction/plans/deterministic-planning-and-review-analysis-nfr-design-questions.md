@@ -1,5 +1,7 @@
 # Unit 2 NFR Design Questions
 
+> **Model-change update (2026-12-12):** The reviewer call described below now targets hosted Ollama Cloud `gemma4:31b` through Unit 3; the no-retry choice and deterministic-result preservation still apply.
+
 Please answer each question by entering the option letter after `[Answer]:`. Choose X and describe another preference if none of the options fit.
 
 ## Question 1 — Resilience Patterns
@@ -56,3 +58,4 @@ B) Invoke it only when the student or caller explicitly requests a second opinio
 X) Other (please describe after [Answer]: tag below)
 
 [Answer]: A. That agent should be invoked automatically, and its status should be returned. That way, everything is transparent.
+> **Model-change update (2026-12-12):** The local Ollama call referenced in this historical question is now hosted Ollama Cloud `gemma4:31b` in Unit 3. Unit 2 deterministic results remain independent of model availability.

@@ -1,6 +1,6 @@
 # Requirements: Course AIdvisor
 
-> **Revision note (2026-12-11):** The team explicitly approved the plan-review revisions to FR-14, FR-24, NFR-02, and NFR-15: deterministic checks handle machine-checkable rules, with a separate backup local model review for evidence-grounded semantic concerns.
+> **Revision note (2026-12-12):** The team selected hosted Ollama `gemma4:31b` through the Ollama API. Student context needed for model calls may be sent to Ollama Cloud; UI/session state, deterministic services, and source adapters remain local.
 
 ## Intent Analysis
 
@@ -44,7 +44,7 @@ Course AIdvisor is a locally run conversational academic planning assistant for 
 - **FR-12** The system shall compare a student's entered completed courses and proposed courses with the selected program requirements and identify requirements represented as satisfied and remaining.
 - **FR-13** The system shall generate a semester-by-semester plan for up to four semesters (two years) for one or more majors and several minors, subject to available source data and the student's constraints. For the current or upcoming semester, it shall distinguish confirmed course offerings, instructors, and meeting times retrieved for that semester from uncertain information. For future semesters, it may make an offering assumption only when there is a reasonable basis, such as a consistent recent offering pattern; it shall label the assumption and explain its basis. It shall not present an assumed future offering, instructor, or meeting time as confirmed.
 - **FR-14** The system shall deterministically check machine-checkable prerequisite problems, forbidden course overlaps, and explicitly represented requirement rules. It shall flag unresolved violations and shall not represent a plan as validated when such deterministic issues remain unresolved. Deterministic results shall be distinguished from the advisory model review in FR-24.
-- **FR-24** The system shall invoke a dedicated Plan Evidence Review Agent within Unit 3 for each proposed or revised plan as a backup check for semantic requirement-fit concerns or unsupported claims. It shall run locally through the existing Ollama service and receive only the plan, deterministic validation findings, and relevant retrieved/curated roster and catalog evidence. It shall have no network access or tool-dispatch authority. Its bounded, typed findings shall reference supplied evidence or be marked uncertain, and shall be displayed separately from deterministic validation. It shall not override deterministic violations, convert uncertain mappings to satisfied, or by itself establish that a plan is validated. If the review is unavailable or cannot support a conclusion from the provided evidence, the system shall disclose that limitation.
+- **FR-24** The system shall invoke a dedicated Plan Evidence Review Agent within Unit 3 for each proposed or revised plan as an advisory check for semantic requirement-fit concerns or unsupported claims. It shall send only the plan, deterministic validation findings, and relevant retrieved/curated roster and catalog evidence to hosted Ollama Cloud `gemma4:31b`. The reviewer has no tool-dispatch authority or arbitrary network access. Its bounded, typed findings shall reference supplied evidence or be marked uncertain, and shall be displayed separately from deterministic validation. It shall not override deterministic violations, convert uncertain mappings to satisfied, or by itself establish that a plan is validated. If the review is unavailable or cannot support a conclusion from the provided evidence, the system shall disclose that limitation.
 - **FR-15** The system shall explain the rationale for each recommendation, including relevant student goals, constraints, requirement coverage, course information, and review data when available. When career goals compete with major or minor graduation requirements, it shall prioritize graduation progress, show career-aligned alternatives when feasible, and prompt the student to consult an academic advisor when a significant conflict exists.
 - **FR-16** The system shall allow conversational plan refinement, including swapping a course, changing a constraint, and asking why a course was recommended, and shall re-check the revised plan.
 - **FR-17** The system may extend planning beyond four semesters, up to eight semesters, only if feasible; the four-semester plan is the defined MVP baseline.
@@ -71,27 +71,27 @@ Course AIdvisor is a locally run conversational academic planning assistant for 
 
 ### Privacy and Security
 
-- **NFR-07 Local operation**: The application, student profile, and plan shall run locally. No student academic information shall be sent to a hosted LLM, cloud service, or other external service.
+- **NFR-07 Local application with hosted inference**: The app, UI, session state, deterministic services, and source adapters run locally. Task-relevant student context may be sent only to Ollama Cloud for `gemma4:31b` inference. The interface discloses hosted processing.
 - **NFR-08 Data minimization**: The application shall not request or store names, NetIDs, Cornell credentials, or passwords. Students enter academic information manually; transcript import is out of scope.
 - **NFR-09 Session handling**: Student profile and plan data shall remain in memory for the active session and be discarded when the session ends. The product shall have no accounts or cross-session profile storage.
-- **NFR-10 Network security**: Requests to approved public Cornell and CU Reviews endpoints shall use HTTPS with certificate verification enabled. The local Ollama service shall not be exposed to the network.
-- **NFR-11 Secrets**: The MVP shall require no secrets. Local configuration, if needed, shall be kept in a git-ignored environment file; credentials and keys shall not be committed or logged.
+- **NFR-10 Network security**: Requests to approved public Cornell and CU Reviews endpoints and Ollama Cloud shall use HTTPS with certificate verification enabled. The local app makes authenticated outbound requests only to the fixed Ollama Cloud API host; the FastAPI server binds to loopback and is not exposed to the network.
+- **NFR-11 Secrets**: Supply the Ollama API key through server-side environment configuration or a git-ignored file. Never commit it, expose it to browser code, or log it.
 - **NFR-12 Prototype security**: Apply standard prototype security practices, including validated tool inputs, fixed allow-listed endpoint hosts, safe handling of untrusted review text and user input, and tests for prompt injection and secret exposure. The security extension is enabled at the limited prototype-standard scope selected by the team.
 
 ### Maintainability and Testability
 
 - **NFR-13 Test coverage**: Deterministic code shall target at least 80% line coverage and 70% branch coverage.
 - **NFR-14 Test isolation**: Unit and integration tests shall mock external HTTP calls and the Ollama client; recorded fixtures shall contain public data only.
-- **NFR-15 LLM evaluation**: Maintain at least 15 realistic scenarios mapped to grounding, citations, tool use, out-of-scope handling, and evidence-bounded plan-review behavior, evaluated with the local model. Plan-review scenarios shall check that concerns cite supplied roster/catalog evidence, unsupported claims are identified as uncertain, and the reviewer does not override deterministic findings or claim authority it does not have.
+- **NFR-15 LLM evaluation**: Maintain at least 15 realistic scenarios mapped to grounding, citations, tool use, out-of-scope handling, and evidence-bounded plan-review behavior, evaluated with hosted `gemma4:31b` when configured. Review scenarios check citations, uncertainty, and non-interference with deterministic findings.
 - **NFR-16 Testing strategy**: Include unit, integration, and security tests. End-to-end and performance tests are conditional as described in the Technical Environment. Apply property-based tests selectively to functions where example-based tests are difficult to create; when the appropriate test style is uncertain, the team will decide before writing those tests.
 
 ## Technical Constraints and Interfaces
 
-- Python 3.12 or later is the application language; Streamlit provides the local chat UI and Ollama provides local LLM access using `qwen3:8b` (with a larger local model as a possible fallback).
+- Python 3.12 or later is the application language; local FastAPI serves the UI/API and Unit 3 calls Ollama Cloud over HTTPS using `gemma4:31b` and a server-side key. The browser makes same-origin requests only to the loopback app.
 - Use `uv` for dependency management, with `pyproject.toml`, a committed `uv.lock`, and `.python-version` as specified in the Technical Environment.
 - Use Pydantic for validation, `httpx` for HTTP requests, and `pytest` for tests. New libraries require approval by a majority of the five-person team and must not require API keys, paid tiers, or cloud accounts.
 - Approved public data sources are the Cornell Class Roster API, CU Reviews `get-by-info` and `get-reviews` endpoints, and the Cornell Programs Catalog. Respect source rate limits and use only public, unauthenticated access.
-- The application runs as local processes started from the command line. Cloud hosting, containers, Cornell login, authenticated data, and hosted LLM APIs are outside the MVP environment.
+- The application runs locally. Cloud hosting, containers, Cornell login, and authenticated student data are outside scope; Ollama Cloud is the sole approved hosted inference service.
 
 ## MVP Scope Boundaries
 
