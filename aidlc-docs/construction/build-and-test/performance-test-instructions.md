@@ -10,4 +10,4 @@ Use synthetic prompts and record elapsed time for a simple lookup, quiz generati
 
 ## Status
 
-The user reports completing the documented manual timing checks and that all passed. No elapsed-time measurements were supplied, so no numeric timing results are recorded. No automated performance/load test was run; no throughput or stress-test result is claimed.
+The user reports completing the documented manual timing checks and that all passed. No elapsed-time measurements were supplied, so no numeric timing results are recorded. Automated load testing is intentionally omitted per the approved [Technical Environment](../../inception/requirements/technical-environment.md), which specifies no load testing because this app serves one local user.

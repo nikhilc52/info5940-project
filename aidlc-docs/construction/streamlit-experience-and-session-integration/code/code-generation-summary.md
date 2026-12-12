@@ -2,7 +2,7 @@
 
 ## Status
 
-The approved FastAPI replacement for the prior Streamlit implementation has been generated, then refined in response to the user's UI review. Markdown is rendered safely, there is no student-facing agent activity area, source lists are collapsed disclosures, and the quiz panel scrolls within the assistant card. All 13 plan steps are complete; the updated implementation is awaiting user review and approval. No tests were added or run.
+The approved FastAPI replacement for the prior Streamlit implementation has been generated, refined in response to the user's UI review, and explicitly approved. Markdown is rendered safely, there is no student-facing agent activity area, source lists are collapsed disclosures, and the quiz panel scrolls within the assistant card. All 13 plan steps are complete. No tests were added or run during code generation; subsequent Build and Test added Unit 4 boundary/session tests and the final full-suite results are recorded in `../build-and-test/build-and-test-summary.md`.
 
 ## Generated Application Paths
 
@@ -28,7 +28,7 @@ The approved FastAPI replacement for the prior Streamlit implementation has been
 ## Review Scope
 
 - Final review completed: Python AST parsing passed for 8 UI Python files, JavaScript syntax check passed, both HTML templates parsed, and `git diff --check` passed. The source scan found no `unsafe-inline`, `unsafe-eval`, browser persistence, `innerHTML`, or obsolete Streamlit references in the active UI/launch/readme/dependency paths.
-- No test files were added and no tests were run, per the active instruction. Build and Test remains a separate later workflow stage.
+- Code generation added no tests and ran none, as directed at that stage. Build and Test has since completed and been approved; final automated and user-reported manual results are in `../build-and-test/build-and-test-summary.md`.
 - Security Baseline is applicable to loopback binding, bounded requests, session ownership, safe rendering, headers, and content-free logging. Resiliency Baseline is disabled (N/A). Partial PBT guidance is deferred because no tests are authorized in this pass.
 
 ## Approved Replacement Direction

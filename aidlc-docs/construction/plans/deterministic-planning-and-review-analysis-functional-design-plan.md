@@ -26,7 +26,7 @@ Functional Design artifacts were explicitly approved by the team on 2026-12-11, 
 - [x] Record and assess the team's four answers; reconcile prose interpretation with deterministic validation and FR-15's graduation priority.
 - [x] Record the sample-size clarification and update sentiment behavior to use all available reviews while always showing each sample size.
 - [x] Update Functional Design artifacts with the selected matching boundary, sentiment categories/minimum, visible sample size, and preference-based tie-breaking.
-- [ ] Receive explicit team review approval of the updated Functional Design artifacts.
+- [x] Receive explicit team review approval of the updated Functional Design artifacts; approval is recorded in the audit trail and project state.
 
 ## Design Decisions Carried Forward
 

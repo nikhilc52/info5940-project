@@ -61,6 +61,8 @@ C) Other (please describe after [Answer]: tag below)
 ### Question 3: Supplemental advisor persona
 How should academic advisors appear in the generated personas and stories?
 
+> Decision clarification: The recorded answer C is authoritative. Advisors are supplemental readers of student journeys; no separate advisor persona or story is in scope. The `(recommended)` marker on option A was a template recommendation, not the team's selected answer.
+
 A) Include advisors as a supplemental persona only for preparation and student handoff; student users remain primary (recommended)
 
 B) Treat advisors as a co-primary persona with their own preparation workflow

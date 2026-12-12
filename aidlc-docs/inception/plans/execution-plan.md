@@ -3,8 +3,8 @@
 ## Detailed Analysis Summary
 
 ### Scope
-- **Project type**: Greenfield; no application code exists yet.
-- **Primary changes**: Build a locally run conversational academic planning assistant, including its FastAPI-served local web interface, agent orchestration, data-source tools, requirement mapping, plan validation, and test suite.
+- **Project type**: Greenfield; the approved application has since been implemented and verified.
+- **Delivered scope**: A locally run conversational academic planning assistant, including its FastAPI-served local web interface, agent orchestration, data-source tools, requirement mapping, plan validation, and test suite.
 - **Affected components**: New application components only. No existing package or deployment stack requires migration.
 
 ### Change Impact Assessment
@@ -32,13 +32,13 @@ flowchart TD
     WP["Workflow Planning<br/>COMPLETED"]
     AD["Application Design<br/>COMPLETED"]
     UG["Units Generation<br/>COMPLETED"]
-    FD["Functional Design<br/>EXECUTE"]
-    NR["NFR Requirements<br/>EXECUTE"]
-    ND["NFR Design<br/>EXECUTE"]
-    ID["Infrastructure Design<br/>SKIP: local prototype"]
-    CG["Code Generation<br/>EXECUTE"]
-    BT["Build and Test<br/>EXECUTE"]
-    OPS["Operations<br/>PLACEHOLDER"]
+    FD["Functional Design<br/>COMPLETED"]
+    NR["NFR Requirements<br/>COMPLETED"]
+    ND["NFR Design<br/>COMPLETED"]
+    ID["Infrastructure Design<br/>SKIPPED: local prototype"]
+    CG["Code Generation<br/>COMPLETED"]
+    BT["Build and Test<br/>COMPLETED and APPROVED"]
+    OPS["Operations<br/>INTENTIONALLY NOT STARTED"]
     End(["Complete"])
     Start --> WD --> RA --> US --> WP --> AD --> UG --> FD --> NR --> ND --> CG --> BT --> End
     RE -.-> RA
@@ -52,20 +52,20 @@ flowchart TD
     style WP fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
     style AD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
     style UG fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style FD fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
-    style NR fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
-    style ND fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
+    style FD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
+    style NR fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
+    style ND fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
     style ID fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
-    style CG fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
-    style BT fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
+    style CG fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
+    style BT fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
     style OPS fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
     style End fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000
 ```
 
 ### Text Alternative
 1. INCEPTION: workspace detection, requirements analysis, user stories, workflow planning, application design, and units generation completed; reverse engineering skipped because this is greenfield.
-2. CONSTRUCTION: execute Functional Design, NFR Requirements, NFR Design, Code Generation, and Build and Test. Skip Infrastructure Design because deployment is local and no infrastructure changes are required.
-3. OPERATIONS: placeholder only; no deployment or monitoring stage is planned.
+2. CONSTRUCTION: Functional Design, NFR Requirements, NFR Design, Code Generation, and Build and Test are complete; Build and Test was explicitly approved. Infrastructure Design was skipped because deployment is local and no infrastructure changes were required.
+3. OPERATIONS: intentionally not started at the user's direction; deployment and monitoring remain outside the approved work.
 
 ## Phases to Execute
 
@@ -79,15 +79,15 @@ flowchart TD
 - [x] Units Generation — **COMPLETED**. Approved artifacts define dependency-ordered units, story coverage, and code organization.
 
 ### CONSTRUCTION
-- [ ] Functional Design — **EXECUTE**. Requirement mapping, sequencing, conflict checks, citations, and conversational refinement contain meaningful business rules.
-- [ ] NFR Requirements — **EXECUTE**. The approved requirements include concrete grounding, privacy, security, performance, coverage, and evaluation targets.
-- [ ] NFR Design — **EXECUTE**. Local-only data flow, allow-listed integrations, validation, and testing controls must be reflected in the component design.
-- [ ] Infrastructure Design — **SKIP**. The prototype runs as local processes and has no cloud, container, or deployment infrastructure to design.
-- [ ] Code Generation — **EXECUTE (always)**. Required to implement the approved product scope.
-- [ ] Build and Test — **EXECUTE (always)**. Required to document and perform build and verification activities after implementation.
+- [x] Functional Design — **COMPLETED** for all four units; approved design artifacts are recorded under `aidlc-docs/construction/`.
+- [x] NFR Requirements — **COMPLETED** for all four units; approved requirements and stack decisions are recorded under `aidlc-docs/construction/`.
+- [x] NFR Design — **COMPLETED** for all four units; approved logical components and patterns are recorded under `aidlc-docs/construction/`.
+- [x] Infrastructure Design — **SKIPPED**. The prototype runs as local processes and has no cloud, container, or deployment infrastructure to design.
+- [x] Code Generation — **COMPLETED** for all four units; generated code was reviewed and approved.
+- [x] Build and Test — **COMPLETED and APPROVED**. See `aidlc-docs/construction/build-and-test/build-and-test-summary.md` for results and limits.
 
 ### OPERATIONS
-- [ ] Operations — **PLACEHOLDER**. Deployment and monitoring workflow is not available in this AI-DLC version; cloud deployment is outside MVP scope.
+- [ ] Operations — **INTENTIONALLY NOT STARTED** at the user's direction. Deployment and monitoring remain outside MVP scope.
 
 ## Extension Applicability
 
@@ -97,11 +97,11 @@ flowchart TD
 
 ## Estimated Timeline
 
-- **Target completion date**: December 16, 2026.
+- **Original target completion date**: December 16, 2026; all approved inception and construction work completed on December 12, 2026.
 - **Available effort**: Approximately 5 team hours per week.
 - **Planning window**: November 21 through December 16, 2026 (about 3.5 weeks, or approximately 17.5 team hours).
-- **Total planned stages**: 12 active stages, including always-execute Code Generation and Build and Test; Operations remains a placeholder.
-- **Schedule assumption**: This is a compressed estimate based on roughly 17.5 available team hours. It assumes prompt decisions at approval gates and a tightly scoped MVP; hosted-model evaluation or integration issues may require reducing scope or revising the date.
+- **Total planned stages**: The inception plan covered the initial project lifecycle; all approved inception and construction work is now complete, while Operations remains intentionally unstarted.
+- **Schedule assumption at plan approval**: This was a compressed estimate based on roughly 17.5 available team hours. The approved inception and construction work is now complete; any future Operations work is outside this plan and requires a new direction.
 
 ## Success Criteria
 

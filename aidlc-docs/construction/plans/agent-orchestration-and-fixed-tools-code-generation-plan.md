@@ -68,7 +68,7 @@ Plan approved by the user on 2026-12-11. The generated Unit 3 code was explicitl
 - [x] Add `AgentApplication.respond(snapshot, message)` and `create_agent_application` in `src/aidvisor/agent/application.py`.
 - [x] Register the fixed Unit 1/2 tool bindings in Unit 3 composition, including roster/review lookup, reviewed catalog access and progress mapping, plan validation/assembly, and placement assessment.
 - [x] Export the facade/factory, reconcile the Unit 3 code summary and Unit 4 integration boundary, and review upstream requirement/story coverage.
-- [ ] Generate focused tests for the new composition. Deferred because the higher-priority instruction for this session prohibits adding or running tests unless requested; no tests were run.
+- [x] Generate focused tests for the new composition. The composition tests were added and subsequently run as part of Build and Test; final results are recorded in `aidlc-docs/construction/build-and-test/build-and-test-summary.md`.
 
 ## Source Citation Presentation Follow-up
 

@@ -120,7 +120,7 @@ Unit 1 does not implement mapping, plan validation, sentiment analysis, agent de
 
 - [x] Check each plan deliverable exists at its exact planned path and no student data, arbitrary external host, or unapproved service/library has been introduced.
 - [x] Check cross-module interfaces against Functional Design and NFR Design, story traceability, policy boundaries, deadline propagation, and extension requirements.
-- [x] Do not run tests in Code Generation; test execution and build verification belong to the later Build and Test stage.
+- [x] Do not run tests in this Code Generation pass; test execution and build verification were performed in the subsequent Build and Test stage. See its summary for final results.
 - [x] Update plan checkboxes immediately as each generation step is completed and update `aidlc-state.md` progress.
 
 ## Explicit Exclusions

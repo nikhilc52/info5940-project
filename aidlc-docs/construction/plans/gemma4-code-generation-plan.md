@@ -2,7 +2,7 @@
 
 ## Plan Status
 
-Approved by the user on 2026-12-12. This plan covers implementation alignment for the selected hosted Ollama Cloud `gemma4:31b`. The existing Unit 3 client already targets the hosted model. Unit 4 FastAPI UI generation remains outside this pass and gated by its revised NFR Requirements, NFR Design, and Code Generation Plan approvals.
+Approved by the user on 2026-12-12. This plan covers implementation alignment for the selected hosted Ollama Cloud `gemma4:31b`. The existing Unit 3 client already targeted the hosted model when this plan was executed. At that point, Unit 4 FastAPI UI generation was outside the plan and awaiting its separate approvals; those approvals were later received and the FastAPI implementation and Build and Test are now complete.
 
 ## Scope
 
@@ -14,21 +14,21 @@ Approved by the user on 2026-12-12. This plan covers implementation alignment fo
 
 ## Generation Steps
 
-- [x] Review current Unit 3 and Unit 4 implementation, active NFR/design approval status, `.env` handling, and user-visible disclosure requirements. The Unit 3 client already satisfies the hosted Gemma contract; the current Streamlit UI remains the runnable UI while the FastAPI revision is gated.
+- [x] Review the then-current Unit 3 and Unit 4 implementation, NFR/design approval status, `.env` handling, and user-visible disclosure requirements. At this plan's execution, Streamlit remained the runnable UI and the FastAPI revision awaited separate approvals; the later FastAPI implementation is complete and approved.
 - [x] Confirm Unit 3 model configuration/client/composition match hosted Gemma contract; no transport changes were needed.
 - [x] Add a visible hosted-processing disclosure to the current runnable UI; no replacement UI was generated.
 - [x] Add a safe environment-variable reference and launch configuration guidance; no credential value was added.
 - [x] Update the code-generation summary, this plan's checkboxes, `aidlc-state.md`, and append the outcome to `audit.md`.
-- [x] Review the diff and whitespace. Tests were not run; Build and Test remains a later gated stage.
+- [x] Review the diff and whitespace. Tests were not run during this code-generation pass; the later Build and Test stage has since completed and been approved. See its summary for final results.
 
 ## Out of Scope
 
-- Changing Unit 2 deterministic logic, adding model providers/fallbacks, transmitting more than task-relevant context, adding credential values, or bypassing the Unit 4 approval gates.
+- Changing Unit 2 deterministic logic, adding model providers/fallbacks, transmitting more than task-relevant context, adding credential values, or proceeding without the required Unit 4 approvals.
 - Treating this plan approval as approval of pending NFR/design artifacts.
 
 ## Approval Gate
 
-The user explicitly approved this plan on 2026-12-12. Unit 4 FastAPI generation remains gated by approval of its revised NFR Requirements, NFR Design, and Code Generation Plan. Runtime feedback corrections are tracked below and do not authorize the gated FastAPI generation.
+The user explicitly approved this plan on 2026-12-12. The subsequent Unit 4 FastAPI NFR Requirements, NFR Design, and Code Generation Plan were approved, and FastAPI generation was completed and approved. Runtime feedback corrections and final verification are recorded in the Unit 4 code summary and Build and Test summary.
 
 ## Runtime Feedback Corrections
 

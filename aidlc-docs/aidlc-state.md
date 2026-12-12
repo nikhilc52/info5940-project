@@ -39,13 +39,18 @@
 - [x] Unit 2 Functional Design revision: deterministic/advisory boundary, result contracts, and review rules explicitly approved by the user on 2026-12-11.
 - [x] NFR Design — Unit 2: five clarification answers incorporated; artifacts explicitly approved by the user on 2026-12-11.
 - [x] Code Generation Planning — Unit 2: detailed plan explicitly approved by the user on 2026-12-11.
-- [x] Code Generation — Unit 2: all 12 approved generation steps completed and the generated code explicitly approved by the user on 2026-12-11. Tests were not run.
+- [x] Code Generation — Unit 2: all 12 approved generation steps completed and the generated code explicitly approved by the user on 2026-12-11. Tests were not run during generation; later Build and Test covered Unit 2 and met its approved coverage targets.
 - [x] Functional Design — Unit 3: design artifacts, including evidence-grounded placement quiz generation, explicitly approved by the team on 2026-12-11.
 - [x] NFR Requirements — Unit 3: all three clarifications answered; NFR and tech-stack artifacts explicitly approved by the team on 2026-12-11.
 - [x] NFR Design — Unit 3: deadline clarification answered; design artifacts explicitly approved by the team on 2026-12-11.
 - [x] Code Generation Planning — Unit 3: detailed plan explicitly approved by the user on 2026-12-11.
-- [x] Code Generation — Unit 3: implementation and focused tests generated; generated code explicitly approved by the user on 2026-12-11. Tests were not run.
+- [x] Code Generation — Unit 3: implementation and focused tests generated; generated code explicitly approved by the user on 2026-12-11. Tests were not run during generation; later Build and Test covered Unit 3 and met its approved coverage targets.
 - [x] Functional Design — Unit 4: all 13 clarification answers incorporated; artifacts explicitly approved by the user on 2026-12-11.
+- [x] NFR Requirements — Unit 4: original and FastAPI revision artifacts explicitly approved.
+- [x] NFR Design — Unit 4: original and FastAPI revision artifacts explicitly approved.
+- [x] Code Generation Planning — Unit 4: original and FastAPI revision plans explicitly approved.
+- [x] Code Generation — Unit 4 FastAPI: all 13 steps completed and generated code explicitly approved; the original Streamlit implementation is superseded.
+- [x] Build and Test: completed and approved; final results and user-reported checks are summarized below and in the build summary.
 
 ## Document Setup Plan
 
@@ -83,7 +88,7 @@ The approved requirements set minimums of 80% line and 70% branch coverage for d
 - **Stages assessed to skip**: Reverse Engineering (greenfield, already assessed), Infrastructure Design (local prototype), Operations (placeholder).
 - **Current gate**: Build and Test is complete and approved. Operations remains unstarted at the user's explicit direction.
 
-## Current Unit 4 FastAPI Revision Gate
+## Unit 4 FastAPI and Build/Test Completion
 
 Unit 1–3 are complete. Unit 4 FastAPI Functional Design, NFR Requirements, NFR Design, Code Generation Plan, and generated code were explicitly approved on 2026-12-12. The initial Build and Test run passed its package build, 70-test suite, and dependency audit; coverage was initially short of target. After additional tests, the full 148-test suite passes and all three units meet coverage targets. The user approved Build and Test on 2026-12-12. Operations is intentionally not started.
 
@@ -95,7 +100,7 @@ Unit 1–3 are complete. Unit 4 FastAPI Functional Design, NFR Requirements, NFR
 - [x] Unit 4 NFR Design revision — FastAPI session/API/security patterns: artifacts explicitly approved by the user on 2026-12-12.
 - [x] Unit 4 Code Generation Planning revision — FastAPI implementation: detailed plan explicitly approved by the user on 2026-12-12.
 - [x] Unit 4 Code Generation — FastAPI version: all 13 plan steps and requested UI refinements are complete; explicitly approved by the user on 2026-12-12.
-- [x] Build and Test: package build and dependency audit pass; the expanded full suite has 148 passing tests. All Units 1–3 meet approved 80% line / 70% branch targets (U1 88.66% / 70.56%; U2 92.21% / 76.29%; U3 84.68% / 70.69%). Coverage instrumentation and CI enforcement are configured. Awaiting explicit approval before Operations.
+- [x] Build and Test: package build and dependency audit pass; the expanded full suite has 148 passing tests. All Units 1–3 meet approved 80% line / 70% branch targets (U1 88.66% / 70.56%; U2 92.21% / 76.29%; U3 84.68% / 70.69%). The user reports the GitHub Actions workflow passed. Automated load testing was omitted per the Technical Environment's single-local-user rationale; manual timing checks were reported passing. Operations is intentionally not started.
 ## Hosted Gemma Documentation Reconciliation
 
 - [x] Inventory current model assumptions and distinguish active documents from historical decisions/plans.
@@ -114,7 +119,7 @@ Current decision: hosted Ollama Cloud `gemma4:31b` is the only supported model. 
 - [x] Confirm current Unit 3 Ollama client and model composition already target hosted `gemma4:31b`; no transport rewrite was needed.
 - [x] Add hosted-processing notice to the current runnable UI and update the model evaluation inventory wording.
 - [x] Document server-side `OLLAMA_API_KEY` configuration and provide a credential-free `.env.example` reference.
-- [x] Add direct formatting for single-tool course lookups and user-safe live tool progress/status display; do not expose hidden reasoning or tool arguments.
+- [x] Add direct formatting for single-tool course lookups and safe tool-status display without exposing hidden reasoning or arguments. A later UI follow-up removed the dedicated agent activity area and tool progress display; ordinary busy status remains.
 - [x] Reconcile code summary, plan, state, and audit trail.
 - [x] Review diff and whitespace; tests not run.
 - [x] Follow up on CU Reviews sentiment feedback by mapping the current review `text` field into the typed review record and preserving older text aliases.

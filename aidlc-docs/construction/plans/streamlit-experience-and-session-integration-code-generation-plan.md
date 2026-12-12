@@ -67,7 +67,7 @@ Approved by the user on 2026-12-12. This plan covers replacing the superseded St
 
 - No changes to Unit 1/2 business logic, Unit 3 agent/model policy, public-source adapters, or course-planning behavior.
 - No React/Vue or npm toolchain, remote assets, live Cornell page/content loading from the browser UI, accounts, persistence, cloud hosting, or responsive-layout work.
-- No test files are added and no tests are run in this pass. Build and Test remains a later workflow stage, subject to the active instruction governing test execution.
+- No test files were added and no tests were run during this code-generation pass. The later Build and Test stage added boundary/session tests, completed the full suite, and was explicitly approved; see its summary for final results.
 
 ## Security and Extension Applicability
 

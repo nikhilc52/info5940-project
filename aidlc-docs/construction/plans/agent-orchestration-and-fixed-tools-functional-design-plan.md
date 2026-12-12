@@ -9,7 +9,7 @@ Functional Design artifacts, including the explicit Unit 3 placement quiz genera
 ## Unit Context
 
 - **Unit:** Unit 3 — Agent Orchestration and Fixed Tools.
-- **Dependencies:** Unit 1 typed course-sequence records and public data/source interfaces; Unit 2 deterministic placement evaluator, mapping/planning services and advisory result contracts; Unit 4 session/UI interface; local Ollama client.
+- **Dependencies:** Unit 1 typed course-sequence records and public data/source interfaces; Unit 2 deterministic placement evaluator, mapping/planning services and advisory result contracts; Unit 4 session/UI interface; model client (then local Ollama, now hosted Ollama Cloud `gemma4:31b`).
 - **Stories:** Supports conversational intake, follow-up, explanation, refinement, and advising handoff across all three journeys, especially J1-S1, J1-S5, J2-S4, J2-S5, J2-S6, J3-S2, J3-S3, and J3-S4.
 - **Boundary:** Local multi-turn conversation service, evidence-grounded placement quiz/key/rubric generation and delivery orchestration, fixed tool registry, typed argument validation and dispatch, evidence/citation/uncertainty preservation, and a separate Plan Evidence Review Agent. No UI/session ownership, source adapters, deterministic planning logic, arbitrary network access, or official academic decisions.
 - **Relevant requirements:** FR-01 through FR-04, FR-10, FR-13 through FR-16, FR-18 through FR-24; NFR-01 through NFR-05, NFR-07 through NFR-12, and NFR-15.

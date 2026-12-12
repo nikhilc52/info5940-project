@@ -12,9 +12,10 @@
 | Unit 2 coverage | **92.21% line / 76.29% branch — meets target** |
 | Unit 3 coverage | **84.68% line / 70.69% branch — meets target** |
 | Dependency audit | Passed; no known vulnerabilities in scanned dependencies |
+| GitHub Actions workflow | **Passed (user-reported successful run)** |
 | Whitespace check | Passed with `git diff --check` |
 | Manual browser, hosted-model, security, and timing checks | **Passed (user-reported completion)** |
-| Automated performance/load tests | N/A; no harness or throughput target is defined |
+| Automated load testing | Not required; Technical Environment specifies no load testing for a single-user local app |
 
 The dependency audit initially reported `lxml 6.0.2` as vulnerable (fixed version `6.1.0`). The direct dependency and lockfile were updated to `lxml 6.1.0`; the subsequent audit found no known vulnerabilities. The local project package itself was skipped by pip-audit because it is not published on PyPI.
 
@@ -35,7 +36,8 @@ The dependency audit initially reported `lxml 6.0.2` as vulnerable (fixed versio
 ## Integration, Performance, and Security
 
 - No dedicated integration-test directory or automated load-test harness exists. Full-suite tests exercise cross-module contracts. The user reports that the documented browser smoke scenarios and manual timing checks passed; these were not independently rerun for this update.
-- A GitHub Actions workflow now runs locked sync, the full suite with a fixed Hypothesis seed, package build, and pinned pip-audit on pushes and pull requests. The workflow was not triggered remotely during this local run.
+- The user reports that the GitHub Actions workflow successfully ran. Its configured gates are locked dependency sync, the seeded full suite and coverage gate, package build, and pinned pip-audit.
+- Automated load testing was deemed unnecessary by the approved [Technical Environment](../../inception/requirements/technical-environment.md), which states that the app serves one local user. Manual timing checks were reported as passing above.
 - `pip-audit` reported no known vulnerabilities after the lxml update.
 
 ## Extension Compliance

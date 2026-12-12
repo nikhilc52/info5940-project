@@ -9,8 +9,8 @@ The NFR requirements and tech-stack decisions were explicitly approved by the te
 ## Unit Context
 
 - **Unit:** Unit 3 — Agent Orchestration and Fixed Tools.
-- **Scope:** Local Ollama conversation orchestration, fixed tool dispatch, evidence-grounded placement quiz/key/rubric generation, and the dedicated advisory Plan Evidence Review Agent.
-- **Dependencies:** Unit 1 source records/interfaces; Unit 2 typed planning and placement evaluation contracts; Unit 4 conversation/session interface; local Ollama.
+- **Scope:** Conversation orchestration, fixed tool dispatch, evidence-grounded placement quiz/key/rubric generation, and the dedicated advisory Plan Evidence Review Agent. The plan's local Ollama assumption is superseded by hosted Ollama Cloud `gemma4:31b`.
+- **Dependencies:** Unit 1 source records/interfaces; Unit 2 typed planning and placement evaluation contracts; Unit 4 conversation/session interface; hosted Ollama Cloud `gemma4:31b` (superseding the original local model assumption).
 - **Approved cross-unit targets:** Simple lookups under 30 seconds and complete multi-semester plans under 180 seconds on a typical team laptop; one local plan-review call with a maximum 30-second timeout inside the overall plan budget; 100% citations for factual course/requirement/rating claims; at least 95% appropriate tool selection; at least 15 local-model evaluation scenarios; privacy, no hosted model, no student-content logging/persistence; deterministic code coverage targets.
 
 ## Execution Steps
