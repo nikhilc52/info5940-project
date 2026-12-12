@@ -82,4 +82,4 @@ Unit 1 is complete and supplies the typed source adapters, records, queries, and
 |---|---|---|
 | Security Baseline (limited prototype scope) | Compliant | Concepts enforce typed allowlists, evidence provenance, no arbitrary network/code execution, and transient student content. |
 | Resiliency Baseline | N/A | Disabled by the team's recorded decision. |
-| Property-Based Testing (partial) | Applicable in implementation | Registry validation and result-preservation invariants can inform selective tests; model output is evaluated by scenarios. |
+| Property-Based Testing (partial) | Applicable in implementation | Registry validation and result-preservation invariants can inform selective tests; model output is not a deterministic property oracle, and the current scenario checklist is not an executed evaluator. |

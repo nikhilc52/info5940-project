@@ -4,6 +4,8 @@
 
 ## Plan Status
 
+**Hosted revision approval reconciliation (2026-12-12):** The team confirmed on 2026-12-12 that the hosted revisions had already been approved but that AI-DLC omitted the approval from its record, and explicitly reaffirmed approval now. The earlier approval time was not supplied; the current confirmation is recorded in audit.md.
+
 The NFR requirements and tech-stack decisions were explicitly approved by the team on 2026-12-11. The existing Python/Ollama stack and project-wide targets are the baseline; no new service or dependency is proposed.
 
 ## Unit Context
@@ -11,7 +13,7 @@ The NFR requirements and tech-stack decisions were explicitly approved by the te
 - **Unit:** Unit 3 — Agent Orchestration and Fixed Tools.
 - **Scope:** Conversation orchestration, fixed tool dispatch, evidence-grounded placement quiz/key/rubric generation, and the dedicated advisory Plan Evidence Review Agent. The plan's local Ollama assumption is superseded by hosted Ollama Cloud `gemma4:31b`.
 - **Dependencies:** Unit 1 source records/interfaces; Unit 2 typed planning and placement evaluation contracts; Unit 4 conversation/session interface; hosted Ollama Cloud `gemma4:31b` (superseding the original local model assumption).
-- **Approved cross-unit targets:** Simple lookups under 30 seconds and complete multi-semester plans under 180 seconds on a typical team laptop; one local plan-review call with a maximum 30-second timeout inside the overall plan budget; 100% citations for factual course/requirement/rating claims; at least 95% appropriate tool selection; at least 15 local-model evaluation scenarios; privacy, no hosted model, no student-content logging/persistence; deterministic code coverage targets.
+- **Approved cross-unit targets at plan time:** Simple lookups under 30 seconds and complete multi-semester plans under 180 seconds on a typical team laptop; one plan-review call with a maximum 30-second timeout inside the overall plan budget; citation and tool-selection quality targets; at least 15 model-quality scenario topics; privacy and no student-content logging/persistence; deterministic code coverage targets. The later hosted Gemma decision supersedes the original local-model assumption. The current 19-item artifact is an inventory checklist, not an executable evaluation suite or scored result set.
 
 ## Execution Steps
 
@@ -22,6 +24,7 @@ The NFR requirements and tech-stack decisions were explicitly approved by the te
 - [x] Create Unit 3 `nfr-requirements.md` and `tech-stack-decisions.md`; reuse existing dependencies and services unless the team explicitly approves a change.
 - [x] Record extension compliance, traceability, and validation.
 - [x] Obtain explicit team review approval (team approved on 2026-12-11).
+- [x] Record the team’s confirmation of prior hosted Gemma revision approval and current reaffirmation on 2026-12-12; close the approval-record omission.
 
 ## Extension Applicability
 

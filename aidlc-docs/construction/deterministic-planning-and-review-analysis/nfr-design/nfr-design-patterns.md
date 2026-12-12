@@ -42,7 +42,7 @@ Invoke the advisory reviewer automatically once per completed plan review, after
 
 - Test deterministic functions with in-memory typed records and fixtures. Mock Unit 1 access and the Unit 3 Ollama boundary; ordinary tests must not depend on public services or a running model.
 - Use example-based regression cases for business-critical outcomes and selective Hypothesis properties for pure mapping, validation, scoring, and aggregation invariants. Preserve generators, shrinking, and reproducible seed/failure reporting. The configured PBT-08 CI integration remains later implementation/build work because no CI workflow currently exists.
-- Evaluate the model reviewer using a separate suite of at least 15 realistic hosted-model scenarios as specified by NFR-U2-17; do not use model outputs as a deterministic property oracle.
+- Maintain the separate reviewer topics in the project scenario checklist as specified by NFR-U2-17; the current inventory check does not run hosted scenarios or score reviewer outputs. Do not use model outputs as a deterministic property oracle.
 - Verify placement latency locally against 5 seconds, and full multi-semester planning against the under-180-second target including applicable retrieval and the provisional reviewer call. The reviewer makes one call with a maximum 30-second budget inside the overall 180-second cap. On timeout/failure, do not retry; disclose the reviewer status and retain deterministic results.
 
 ## Extension Compliance

@@ -5,7 +5,7 @@
 1. Unit 3 owns generation of the quiz questions, answer choices, answer key, and score-band rubric; Unit 2 owns deterministic scoring; Unit 4 owns rendering, answer capture, and active-session state.
 2. Generate a quiz only when the student opts into placement support because prior knowledge is unclear. Target 10–15 multiple-choice questions, designed for about 10 minutes for someone experienced with the subject.
 3. Use hosted Ollama Cloud `gemma4:31b` and relevant Unit 1 records with prerequisite course(s) listed before the target course. Assess knowledge from the prerequisite-course descriptions, scoped by the target course's prerequisites field; exclude the target course description from quiz generation. When the prerequisites field names course codes, use only supplied records matching those codes. Each question must cite prerequisite-course evidence supporting its learning objective/content. Do not make course facts or requirements from unsupported knowledge.
-4. Generate the matching key/rubric alongside the questions and validate the full packet against the shared typed contract before delivery. Question IDs, choice IDs, key references, score bands, count bounds, and evidence references must be internally consistent. Require the highest score band to recommend the target course with a positive minimum score so its readiness criterion is explicit. Keep answer keys/rubric items out of student-visible output. Schema validation checks structure; it does not prove academic correctness. Evaluate quiz generation with placement scenarios in the existing hosted-model evaluation suite, checking grounding and key/rubric alignment.
+4. Generate the matching key/rubric alongside the questions and validate the full packet against the shared typed contract before delivery. Question IDs, choice IDs, key references, score bands, count bounds, and evidence references must be internally consistent. Require the highest score band to recommend the target course with a positive minimum score so its readiness criterion is explicit. Keep answer keys/rubric items out of student-visible output. Schema validation checks structure; it does not prove academic correctness. The placement scenario checklist records grounding and key/rubric alignment topics; it is not an executed hosted-model evaluation suite.
 5. If the target has no prerequisite information or supplied prerequisite-course evidence cannot support a grounded quiz and reviewable scoring key, disclose insufficiency and let the student skip, provide more context, or choose another supported sequence; do not fall back to the target description or fabricate questions.
 6. Unit 4 holds the generated packet, including the hidden key/rubric, and submitted answers in active session memory only. On completion Unit 3 passes the packet, answers, and cited sequence records to Unit 2 for deterministic evaluation. An incomplete/declined quiz remains unresolved.
 7. The generated result is an informational starting-point suggestion only, not official placement, eligibility, prerequisite clearance, or enrollment permission.
@@ -32,6 +32,12 @@ For curated program questions, expose bounded title/ID search and exact-ID looku
 5. Do not invent courses, requirements, offerings, ratings, citations, tool outputs, or official determinations. Unsupported and official requests receive a clear boundary statement and Cornell advising handoff when relevant.
 6. Keep each source-derived factual claim attached to citations supplied by Unit 1/2. General conversation may not be phrased as a sourced course or requirement fact.
 7. Preserve Unit 2 deterministic validation independently from model-generated advisory content. Explanations cannot rewrite deterministic status, suppress a known violation, or elevate an uncertain mapping.
+
+## Generated-Plan Offering Boundary
+
+1. Schedule a course in a generated or revised plan only when its validated Unit 1 roster record matches the planned term.
+2. Do not schedule user-proposed or assumed future offerings without a matching roster record. If matching evidence is unavailable, leave the course unscheduled and disclose the limitation.
+3. A future offering pattern may be described separately as a cited, explicitly labeled possibility; it is not part of the generated schedule or a confirmed offering.
 
 ## Plan Evidence Review Agent
 

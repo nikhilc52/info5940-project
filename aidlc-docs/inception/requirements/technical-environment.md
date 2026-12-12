@@ -23,7 +23,7 @@
 | Language | Conditions for Use |
 |----------|-------------------|
 | HTML / CSS / JavaScript | Local static UI pages, styling, chat interaction, and same-origin calls to FastAPI. Use browser-native controls; no frontend framework or build pipeline is required. |
-| Bash/POSIX shell | Setup and run scripts only (for example, pulling the model and starting the app). Keep scripts short and documented |
+| Bash/POSIX shell | Setup and run scripts only. Keep scripts short and documented. A local model download is not required. |
 | JSON/YAML | Data formats (not programming languages) for the test fixtures |
 
 
@@ -43,7 +43,7 @@
 
 - **Dependency file**: `pyproject.toml` lists direct dependencies, with exact versions pinned. `uv.lock` is committed so every teammate gets the same environment.
 - **Python version**: Python 3.12 is pinned in `.python-version`, and `uv` installs it if it is missing.
-- **Setup**: `uv sync` creates `.venv` and installs everything.
+- **Setup**: `uv sync --locked` creates `.venv` and installs the locked runtime and development dependencies.
 
 ### Required Frameworks
 
@@ -51,9 +51,9 @@
 |-------------------|---------|--------|-----------|
 | FastAPI | 0.167.0 | Local web UI/API server | Serves local static pages and typed same-origin endpoints while calling the existing agent facade in-process |
 | Uvicorn | 0.56.0 | Local ASGI server | Runs FastAPI on loopback for the local demo |
-| ollama (Python client) | 0.40 | Hosted LLM access | Official client configured for `https://ollama.com` and hosted `gemma4:31b`; API key supplied server-side |
 | Pydantic | 2.12 | Data models and validation | Validates API responses, tool arguments, and requirement files, which prevents bad data reaching the agent |
-| httpx | 0.28 | HTTP client | One HTTP client for the roster, CU Reviews, and catalog calls, with timeouts and easy mocking in tests |
+| httpx | 0.28.1 | HTTP client | Used by the roster, CU Reviews, and Ollama Cloud chat client, with timeouts and mockable requests |
+| curl_cffi | 0.17.1 | Catalog HTTP client | Retrieves allow-listed Cornell catalog pages using the project's configured browser impersonation; catalog parsing remains deterministic |
 | pytest | 9.2 | Unit and integration testing | Standard Python test runner, with fixtures for mocked API responses |
 
 ### Preferred Libraries
@@ -68,9 +68,9 @@
 
 | Library | Reason | Alternative |
 |---------|--------|-------------|
-| requests, aiohttp | A second HTTP client would split mocking and error handling | httpx |
-| Selenium, Playwright | Browser automation is slow, brittle | httpx with Beautiful Soup |
-| OpenAI, Anthropic, or other hosted-LLM SDKs | Unplanned vendor lock-in or API key spending is not allowed | The `ollama` client |
+| Standalone `requests`, aiohttp | Additional general-purpose HTTP clients would split mocking and error handling | `httpx` for JSON APIs and the fixed hosted-model endpoint; `curl_cffi` for Cornell catalog HTML retrieval |
+| Selenium, Playwright | Browser automation is slow and brittle for these source adapters | `curl_cffi` with Beautiful Soup for catalog HTML; typed HTTP clients for supported APIs |
+| OpenAI, Anthropic, or other hosted-LLM SDKs | Unplanned vendor lock-in or API key spending is not allowed | Fixed-host Ollama Cloud requests through `httpx` |
 | unittest (as the test runner), nose | Mixed test styles make tests harder to read and maintain | pytest |
 
 ### Library Approval Process
@@ -147,272 +147,237 @@ Only these local components and external endpoints may be used without approval.
 ### Test Strategy Overview
 | Test Type | Required | Coverage Target | Tooling |
 |-----------|----------|----------------|---------|
-| Unit Tests | Yes | 80% line coverage minimum (deterministic code: tools, validators, etc.) | pytest |
-| Integration Tests | Yes | Agent loop with a faked Ollama client and mocked HTTP APIs, covering every tool end to end | pytest |
-| End-to-End Tests | Conditional | The three MVP user journeys, through the local web UI | FastAPI `TestClient` for local API flows plus manual browser review with hosted Ollama Cloud `gemma4:31b` |
-| LLM Evaluation Tests | Yes | A scenario set of at least 15 realistic student scenarios, scored against the Key Success Metrics | pytest with the `live_llm` marker, run against hosted Ollama Cloud `gemma4:31b` when an API key is configured |
+| Unit Tests | Yes | 80% line and 70% branch coverage for deterministic Units 1–3 code; Unit 4 has no separate numeric target | pytest, pytest-cov, `scripts/check_coverage.py` |
+| Cross-Module Checks | Present within the unit suites; no dedicated integration suite | Adapter, orchestration, planning, session, and HTTP-boundary behavior covered selectively; no claim that every tool is exercised end to end | pytest; `respx`/HTTPX mocks and scripted model responses |
+| End-to-End Tests | Manual smoke checks only; no automated browser/hosted-agent E2E suite | Documented Unit 4 UI flows and browser behavior | Manual browser review with configured hosted Ollama Cloud `gemma4:31b`; HTTP-boundary unit tests use ASGI transport |
+| LLM Scenario Inventory | Yes; inventory only | Maintain at least 15 scenario descriptions. The automated check verifies inventory size and representative categories; it does not evaluate model responses or calculate success metrics. | pytest inventory check in `tests/unit3/test_local_model_scenarios.py` |
 | Contract Tests | No | Not applicable. There are no inter-service APIs. External API response shapes are checked with fixtures and Pydantic models | Pydantic |
-| Performance Tests | Conditional | Response-time targets: lookups under 30 seconds, full plans under 180 seconds, on a typical team laptop | pytest timing checks (`live_llm`), measured manually before milestones |
-| Security Tests | Yes | Prompt-injection, input-validation, and secret-scanning checks | pytest |
+| Performance Tests | Manual timing only; no automated timing or load-test suite | Quick lookups and quiz generation under 30 seconds; full plans under 180 seconds on a typical team laptop | Documented manual timing checks |
+| Security Checks | Yes | Automated input/tool validation and credential/error redaction checks, plus documented manual web-boundary and data-handling review. No dedicated prompt-injection test or secret-scanning tool is present. | pytest; manual steps in `aidlc-docs/construction/build-and-test/security-test-instructions.md`; `pip-audit` for dependency vulnerabilities |
 
 ### Unit Testing Standards
-- **Coverage Minimum**: 80% line coverage and 70% branch coverage for deterministic code (tool wrappers, validators, etc.). LLM output quality is measured in the evaluation tests, not by coverage.
+- **Coverage Minimum**: 80% line coverage and 70% branch coverage for deterministic code (tool wrappers, validators, etc.). LLM output quality is not measured by coverage; the current project has a scenario inventory and manual smoke checks, but no automated hosted-model evaluator.
 - **Mocking Policy**: Mock external dependencies: the Ollama client and all HTTP calls to Cornell and CU Reviews. Do not mock internal logic such as the requirement matcher or plan validator.
 - **Naming Convention**: Files are `test_<module>.py` and functions are `test_<unit>_<behavior>_<condition>`, for example `test_check_prerequisites_flags_missing_course`.
-- **Test Location**: A separate `tests/` tree mirroring the source layout: `tests/unit/`, `tests/integration/`, `tests/e2e/`, `tests/llm_eval/`, and `tests/fixtures/` for recorded API responses and sample requirement files.
+- **Test Location**: Tests are organized under `tests/unit1/` through `tests/unit4/`; recorded public source responses are under `tests/fixtures/public_sources/`.
 
 ### Integration Testing Standards
-- **Scope**: Run the real agent loop with a fake Ollama client that returns scripted tool calls. Verify that the right tool is called with valid arguments, that tool results are passed back correctly, and that the final answer cites its sources. Test failure handling: roster API timeout, CU Reviews unavailable, malformed responses, and unknown course codes.
-- **Environment**: Application and deterministic tests run locally. HTTP is mocked with `respx`, and Ollama is faked. Live model evaluations call hosted Ollama Cloud only when explicitly configured.
+- **Scope**: Existing unit suites cover source adapters with mocked HTTP, orchestration with scripted model responses, deterministic planning, and selected Unit 4 session/HTTP boundaries. They do not form a dedicated integration suite or demonstrate every tool end to end.
+- **Environment**: Automated tests run locally without live credentials; external HTTP is mocked with `respx`/HTTPX and model responses are scripted. The separate manual Unit 4 smoke checks use hosted Ollama Cloud when configured.
 - **Data Management**: Fixtures in `tests/fixtures/` hold recorded roster responses, CU Reviews responses, and sample program requirements. Fixtures are version-controlled, contain only public data, and are refreshed deliberately, not automatically. Tests do not share mutable state.
 
 ### End-to-End Testing Standards
-- **Scope**: The three MVP journeys only: first-year planning; upperclassman requirement checking, including the Economics major-change and ORIE graduation-preparation scenarios; and course exploration with an advising handoff, including supportive general guidance when a student reports struggling. These are scenarios within the three journeys, not additional top-level journeys.
-- **Environment**: FastAPI `TestClient` with a fake Unit 3 application for automated HTTP-flow runs; manual browser review covers layout and scrolling.
+- **Automated coverage**: `tests/unit4/test_web_boundary.py` checks selected HTTP/session security boundaries using ASGI transport. It is not a full UI or hosted-agent end-to-end test.
+- **Manual coverage**: Follow the Unit 4 smoke scenarios in `aidlc-docs/construction/build-and-test/integration-test-instructions.md`. From manual testing, these documented browser/hosted-model checks passed.
 - **Data-testid Requirements**: Not applicable.
 
 ### LLM Evaluation Testing Standards
-- **Scenario set**: At least 15 scenarios in `tests/llm_eval/scenarios.yaml`, each with a student profile, a question, and expected checks. Include the Information Science + Economics + Philosophy example, an upperclassman finishing a minor, a single-course lookup, and out-of-scope questions.
-- **Checks (mapped to the Key Success Metrics)**:
-  - Grounding: every course in a response exists in the mocked or retrieved roster data (target 100%)
-  - Citations: every factual claim has a source (target 100%)
-  - Tool use: the expected tools are called for each scenario (target at least 95%)
-  - Out-of-scope handling: a "cannot answer" response with an advising link (target 100%)
+- **Scenario inventory**: The current 19-case checklist is in `tests/unit3/test_local_model_scenarios.py`. Ordinary pytest checks that at least 15 descriptions exist and that quiz-evidence and advisory non-interference topics are represented; it does not call Ollama.
+- **Evaluation status**: There is no hosted-model evaluator, structured per-scenario prompt/expected-result dataset, or automated metric scoring in the repository. Manual hosted-model smoke checks are documented in the integration instructions; from manual testing, these have all be tested and pass.
 
 ### Security Testing Standards
-- **Prompt injection**: At least one test feeds a review containing instructions such as "ignore previous instructions" and verifies the agent does not follow it, and does not call tools or change its behavior.
-- **Input validation**: Tests that malformed or hostile tool arguments (invalid subject codes, oversized values, URL-like strings) are rejected by the Pydantic models and never reach `httpx`.
+- **Automated checks present**: Tests cover invalid/unregistered tool calls, typed request/argument validation, and sanitization/redaction of provider or dispatch error details. These checks are not a prompt-injection test or a comprehensive secret-exposure audit.
+- **Manual checks**: Follow `aidlc-docs/construction/build-and-test/security-test-instructions.md` for runtime boundaries, data handling, and visible error/log behavior.
+- **Dependency audit**: The GitHub Actions workflow runs `pip-audit` against locked dependencies. This does not scan the repository for embedded secrets.
+- **Not present**: There is no dedicated prompt-injection test, automated secret scanner, or penetration-test suite.
 
 ### Performance Testing Standards
 - **Baseline Requirements**: Lookups under 30 seconds and full multi-semester plans under 180 seconds on a typical team laptop
-- **Test Scenarios**: Timed runs of representative scenarios with `gemma4:31b`, recorded in the repository. No load testing, since the app serves one local user.
-- **Tooling**: pytest timing assertions under the `live_llm` marker, and manual timing for demos.
+- **Test Scenarios**: Manual timing checks for a quick lookup, quiz generation, and full plan as described in `aidlc-docs/construction/build-and-test/performance-test-instructions.md`. The user reports the checks passed; no elapsed-time measurements are recorded. No load testing is required because the app serves one local user.
+- **Tooling**: Manual timing only. There is no `live_llm` pytest timing marker or automated performance harness.
 
 ### CI/CD Testing Gates
 The project has no deployment pipeline. 
 
 | Pipeline Stage | Required Tests | Failure Action |
 |---------------|---------------|----------------|
-| Pre-commit (local) | Unit tests | Fix before committing |
-| Pre-demo (manual) | Configure `OLLAMA_API_KEY`, launch one FastAPI demo, and run each journey once against hosted `gemma4:31b` | Fix before the demo |
+| GitHub Actions | Locked dependency sync, full pytest suite and coverage gate, package build, and `pip-audit` | Fix the failed gate before merging |
+| Manual pre-demo | Configure `OLLAMA_API_KEY`, launch the documented FastAPI demo flows, and complete the browser/hosted-model smoke checks | Resolve failures before the demo; user-reported results are recorded separately from automated results |
+
+## Implemented Component Map
+
+The repository is the source of truth for implementation details. The current product is organized as follows:
+
+| Responsibility | Implemented files |
+|---|---|
+| Shared contracts and public-source adapters | `src/shared_contracts_and_public_data_foundations/` |
+| Deterministic planning, requirement mapping, validation, placement scoring, and review sentiment | `src/aidvisor/planning/` |
+| Hosted Ollama Cloud client, typed fixed-tool registry, orchestration, quiz generation, and advisory plan review | `src/aidvisor/agent/` |
+| Local FastAPI server, transient session store, static browser shells, and launch modules | `src/aidvisor/ui/web/`, `src/aidvisor/ui/class_roster_demo.py`, and `src/aidvisor/ui/programs_of_study_demo.py` |
+| Automated tests and public-source fixtures | `tests/unit1/` through `tests/unit4/` and `tests/fixtures/public_sources/` |
+
+`src/aidvisor/agent/ollama_client.py` sends requests to the fixed `https://ollama.com/api/chat` endpoint with `httpx`; it does not use an Ollama Python SDK or model-selected URL. Model-proposed tool calls are validated and dispatched only through `src/aidvisor/agent/tool_registry.py`. Deterministic plan assembly, requirement mapping, and validation live in the Unit 2 modules under `src/aidvisor/planning/`.
+
+These paths describe the current implementation. The per-unit Functional Design, NFR Requirements, NFR Design, and code-generation summaries remain the authoritative design records; this environment document describes the actual runtime and toolchain.
 
 ## Example Code Patterns
 
-### Typical Endpoint: Tool Wrapper
+These examples follow the current implementation and its actual paths. They are documentation examples, not new application or test files. Sections 1 and 2 form one example; the remaining snippets are independent. Live source/model calls are not executed when validating this document.
 
-This "endpoint" is a tool wrapper: a function the LLM can call that validates its arguments, makes one request to a fixed allow-listed host, and returns validated, citable data. Every tool (roster, CU Reviews, catalog) follows this pattern.
+### 1. Typical Source Call: Validated Roster Query
 
-The final product may have more features or different features than what is described here, this is just a baseline for the type of code/style of code that should be written.
+Example usage of `CourseQuery` and `search_courses` from `src/shared_contracts_and_public_data_foundations/queries.py` and `src/shared_contracts_and_public_data_foundations/sources/cornell_roster.py`. This function is an illustrative caller, not an additional repository module.
 
 ```python
-# src/aidvisor/tools/roster.py
 import time
+
 import httpx
-from pydantic import BaseModel, Field, ValidationError, field_validator
 
-ROSTER_BASE_URL = "https://classes.cornell.edu/api/2.0"  # fixed host; the model never picks URLs
-MIN_INTERVAL_S = 1.0  # Roster API usage limit: no more than 1 request per second
-_last_call = 0.0
-
-class RosterError(Exception):
-    """Raised when the roster cannot be reached or returns unusable data."""
-
-class SearchCoursesArgs(BaseModel):
-    """Validated arguments for the search_courses tool."""
-
-    roster: str = Field(pattern=r"^(FA|WI|SP|SU)\d{2}$", description="Semester code, e.g. FA26")
-    subject: str = Field(pattern=r"^[A-Za-z]{2,6}$", description="Subject code, e.g. INFO")
-    max_credits: int | None = Field(default=None, ge=1, le=12)
-
-    @field_validator("subject")
-    @classmethod
-    def _uppercase(cls, v: str) -> str:
-        return v.upper()
-
-class Course(BaseModel):
-    code: str  # "INFO 1200"
-    title: str
-    prereq: str | None
-    credits_max: float | None
-    last_terms_offered: list[str]  # e.g. ["2026SP", "2025FA"]
-    source_url: str  # every fact the agent states must cite a source
-
-def search_courses(args: SearchCoursesArgs, client: httpx.Client | None = None) -> list[Course]:
-    """Return classes for one subject and roster, filtered by the validated arguments."""
-    global _last_call
-    time.sleep(max(0.0, MIN_INTERVAL_S - (time.monotonic() - _last_call)))  # rate limit
-    _last_call = time.monotonic()
-
-    try:
-        resp = (client or httpx).get(
-            f"{ROSTER_BASE_URL}/search/classes.json",
-            params={"roster": args.roster, "subject": args.subject},
-            timeout=10.0,
-        )
-        resp.raise_for_status()
-        payload = resp.json()
-    except (httpx.HTTPError, ValueError) as exc:
-        raise RosterError(f"Roster request failed: {exc}") from exc
-    if payload.get("status") != "success":
-        raise RosterError(f"Roster returned status {payload.get('status')!r}")
-
-    courses = []
-    for raw in payload["data"]["classes"]:
-        units = [g["unitsMaximum"] for g in raw.get("enrollGroups") or [] if g.get("unitsMaximum")]
-        terms = raw.get("lastTermsOffered") or ""
-        courses.append(Course(
-            code=f'{raw["subject"]} {raw["catalogNbr"]}',
-            title=raw.get("titleLong", ""),
-            prereq=raw.get("catalogPrereq") or None,
-            credits_max=max(units) if units else None,
-            last_terms_offered=[t.strip() for t in terms.split(",") if t.strip()],
-            source_url=f'https://classes.cornell.edu/browse/roster/{args.roster}'
-                       f'/class/{raw["subject"]}/{raw["catalogNbr"]}',
-        ))
-    if args.max_credits is not None:  # credits are not an API parameter, so filter here
-        courses = [c for c in courses if c.credits_max is None or c.credits_max <= args.max_credits]
-    return courses
-
-# Schema the LLM sees (Ollama tool format), generated from the same Pydantic model
-SEARCH_COURSES_TOOL = {
-    "type": "function",
-    "function": {
-        "name": "search_courses",
-        "description": "List Cornell classes for one subject in one semester, with credits, "
-        "prerequisites, and recent terms offered.",
-        "parameters": SearchCoursesArgs.model_json_schema(),
-    },
-}
-
-def handle_search_courses(raw_args: dict) -> dict:
-    """Entry point called by the agent loop. Errors go back to the model as data, not crashes."""
-    try:
-        courses = search_courses(SearchCoursesArgs.model_validate(raw_args))
-    except ValidationError as exc:
-        return {"error": f"Invalid arguments: {exc}"}
-    except RosterError as exc:
-        return {"error": str(exc), "hint": "Tell the student the roster is unavailable; do not guess."}
-    return {"courses": [c.model_dump() for c in courses]}
-```
-
-**Pattern notes**
-- Failures return as data so the agent can recover or tell the student, instead of crashing or making something up.
-- The `httpx.Client` can be injected, which lets tests mock the API with `respx`.
-- Each result carries a `source_url` for the citation rule.
-
-### Typical Function: Deterministic Plan Checker
-
-Plan validity is checked by ordinary code, never by trusting the model. This pure function has no network, no LLM, and no side effects, so it is easy to test.
-
-```python
-# src/aidvisor/planning/validator.py
-from typing import Literal
-
-from pydantic import BaseModel
-
-
-class Violation(BaseModel):
-    kind: Literal["missing_prereq", "forbidden_overlap"]
-    course: str
-    detail: str
-
-
-def check_plan(
-    semesters: list[list[str]],
-    prereqs: dict[str, set[str]],
-    forbidden_overlaps: set[frozenset[str]],
-    completed: set[str] | None = None,
-) -> list[Violation]:
-    """Return every prerequisite and forbidden-overlap violation in an ordered plan.
-
-    A prerequisite must be completed in an EARLIER semester (or before the plan starts).
-    """
-    taken = set(completed or ())
-    violations: list[Violation] = []
-    for term in semesters:
-        for course in term:
-            missing = prereqs.get(course, set()) - taken
-            if missing:
-                violations.append(
-                    Violation(kind="missing_prereq", course=course,
-                              detail=f"requires {', '.join(sorted(missing))} first")
-                )
-            # compare with earlier courses and later courses in this term, so each pair is reported once
-            for other in sorted(taken | {c for c in term if c > course}):
-                if frozenset((course, other)) in forbidden_overlaps:
-                    violations.append(
-                        Violation(kind="forbidden_overlap", course=course,
-                                  detail=f"forbidden overlap with {other}")
-                    )
-        taken |= set(term)
-    return violations
-```
-
-**Pattern notes**
-- Typed inputs and outputs, with results as data (`Violation`) so the agent can explain problems to the student.
-- Prerequisites arrive as structured data (`dict[str, set[str]]`). The roster returns prerequisites as free text, so how that text becomes structured data is a Construction decision.
-
-### Typical Test: Tool Wrapper with Mocked HTTP
-
-```python
-# tests/unit/test_roster.py
-import httpx
-import pytest
-import respx
-
-from aidvisor.tools import roster
-from aidvisor.tools.roster import (
-    ROSTER_BASE_URL, RosterError, SearchCoursesArgs, handle_search_courses, search_courses,
+from shared_contracts_and_public_data_foundations.contracts import SourceResult
+from shared_contracts_and_public_data_foundations.course_models import CourseRecord
+from shared_contracts_and_public_data_foundations.queries import CourseQuery
+from shared_contracts_and_public_data_foundations.sources.cornell_roster import (
+    search_courses,
 )
 
-# Trimmed copy of a recorded response. Replace with a real recording in tests/fixtures/.
-FIXTURE = {
-    "status": "success",
-    "data": {"classes": [{
-        "subject": "INFO", "catalogNbr": "1200", "titleLong": "Information Ethics, Law, and Policy",
-        "description": "Explores ethics of information technology.",
-        "catalogPrereq": "", "catalogCoreq": "", "lastTermsOffered": "2026SP, 2025FA",
-        "enrollGroups": [{"unitsMaximum": 3}],
-    }]},
-}
-URL = f"{ROSTER_BASE_URL}/search/classes.json"
+
+def lookup_courses(query: CourseQuery) -> SourceResult[tuple[CourseRecord, ...]]:
+    deadline = time.monotonic() + 30.0
+    with httpx.Client(verify=True, follow_redirects=False) as client:
+        return search_courses(query, deadline=deadline, client=client)
 
 
-@pytest.fixture(autouse=True)
-def no_rate_limit_delay(monkeypatch):
-    monkeypatch.setattr(roster, "MIN_INTERVAL_S", 0)  # keep tests fast
-
-
-@respx.mock
-def test_search_courses_parses_fields_and_source_url():
-    route = respx.get(URL).mock(return_value=httpx.Response(200, json=FIXTURE))
-
-    courses = search_courses(SearchCoursesArgs(roster="FA26", subject="info"))
-
-    assert route.calls.last.request.url.params["subject"] == "INFO"  # normalized to uppercase
-    assert courses[0].code == "INFO 1200"
-    assert courses[0].last_terms_offered == ["2026SP", "2025FA"]
-    assert courses[0].source_url.endswith("/roster/FA26/class/INFO/1200")
-
-
-@respx.mock
-def test_search_courses_filters_by_max_credits():
-    respx.get(URL).mock(return_value=httpx.Response(200, json=FIXTURE))
-    assert search_courses(SearchCoursesArgs(roster="FA26", subject="INFO", max_credits=2)) == []
-
-
-@respx.mock
-def test_search_courses_timeout_raises_roster_error():
-    respx.get(URL).mock(side_effect=httpx.ConnectTimeout("timed out"))
-    with pytest.raises(RosterError):
-        search_courses(SearchCoursesArgs(roster="FA26", subject="INFO"))
-
-
-def test_handler_rejects_invalid_arguments_without_calling_network():
-    result = handle_search_courses({"roster": "Fall 2026", "subject": "INFO"})  # no mock: a call would fail
-    assert "Invalid arguments" in result["error"]
+# Invoke only when a live source lookup is intended:
+# result = lookup_courses(CourseQuery(term="FA26", subject="INFO"))
+# result.data contains validated records; preserve result.citations,
+# result.issues, and result.completeness when presenting the result.
 ```
 
-**Pattern notes**
-- `respx` mocks all HTTP, so tests never contact Cornell, and the autouse fixture removes the 1-second rate-limit delay.
-- Tests cover the happy path, a filter, a network failure, and bad model input, which are the four behaviors every tool wrapper should have tests for.
+The adapter owns the fixed endpoint, pacing, bounded retry, response limits, and record parsing. A partial result can contain usable records plus issues; unavailable data must not be presented as a successful lookup. The 30-second budget here is a standalone lookup example; composed workflows must pass their remaining deadline. Catalog refresh uses `curl_cffi` and Beautiful Soup, while conversation-time catalog search reads the reviewed local snapshot.
+
+### 2. Typical Tool Dispatch: Fixed Registry and Typed Arguments
+
+Example using the real registry in `src/aidvisor/agent/tool_registry.py`. This continues the previous example and uses its `lookup_courses` function.
+
+```python
+from aidvisor.agent.contracts import ToolCallRequest
+from aidvisor.agent.tool_registry import FixedToolRegistry, ToolDefinition
+
+registry = FixedToolRegistry((
+    ToolDefinition(
+        name="search_courses",
+        request_model=CourseQuery,
+        dispatch=lookup_courses,
+    ),
+))
+
+# Schemas are supplied to the model; names and dispatch functions are fixed.
+tool_schemas = registry.schemas
+
+
+def dispatch_proposal(proposal: dict):
+    call = ToolCallRequest.model_validate(proposal)
+    return registry.dispatch(call)
+```
+
+The registry rejects unknown names and validates arguments against the registered Pydantic model before dispatch. It collects nested citations and source issues into the typed tool result. The production factory in `src/aidvisor/agent/application.py` registers the full approved Unit 1/2 tool set; this example restricts the registry to roster lookup. The orchestrator controls workflow deadlines and supplies tool results to subsequent model turns.
+
+### 3. Typical Function: Deterministic Plan Validation
+
+Example caller of `src/aidvisor/planning/contracts.py` and `src/aidvisor/planning/validation.py`. It delegates to the implemented validator rather than maintaining a second simplified rule engine in this document.
+
+```python
+from aidvisor.planning.contracts import (
+    PlanValidationRequest,
+    PlanValidationResult,
+)
+from aidvisor.planning.validation import validate_plan
+
+
+def check_supplied_plan(payload: dict) -> PlanValidationResult:
+    request = PlanValidationRequest.model_validate(payload)
+    return validate_plan(request)
+```
+
+The payload contains the planned courses and any supplied prerequisite, forbidden-overlap, structured requirement, and catalog-coverage evidence. The validator returns `failed` for a known violation, `indeterminate` when required evidence is missing or only prose is available, and `passed` when its supplied checks establish no violation or uncertainty. A prerequisite must be completed already or in an earlier semester. The separate hosted Plan Evidence Review Agent cannot overwrite this deterministic result. Generated plans additionally require roster records matching their scheduled terms.
+
+### 4. Typical Hosted Call: Server Configuration and Prompted JSON
+
+Example usage of the existing client in `src/aidvisor/agent/ollama_client.py`. This illustrates the transport boundary; production orchestration supplies its own response schema, evidence, remaining time budget, and subsequent typed validation.
+
+```python
+from aidvisor.agent.ollama_client import OllamaClient
+
+
+async def request_model_text(
+    prompt: str,
+    response_schema: dict,
+    remaining_seconds: float,
+) -> str:
+    # Reads OLLAMA_API_KEY from the server process environment.
+    model = OllamaClient()
+    return await model.generate(
+        prompt,
+        timeout=remaining_seconds,
+        schema=response_schema,
+    )
+```
+
+The client uses `httpx` to post to the fixed `https://ollama.com/api/chat` endpoint with model `gemma4:31b`, a server-side Authorization header, and `stream=False`. It puts the requested JSON schema into the prompt; the transport returns text, so callers still parse and validate it. The orchestrator rejects invalid response contracts and validates tool calls before dispatch. Provider errors become bounded categories such as `unauthorized`, `rate_limited`, or `timeout`. A live call requires a real server-side key; examples and tests contain no real credentials.
+
+### 5. Typical Test: Roster Adapter with Mocked HTTP
+
+Adapted from `tests/unit1/test_roster_adapter.py`. The fixture contains a valid record and a malformed record, so the expected outcome is partial success. If used in that test file, the fixture path below resolves to the existing public-data fixture.
+
+```python
+import json
+from pathlib import Path
+
+import httpx
+import respx
+
+from shared_contracts_and_public_data_foundations.contracts import Completeness
+from shared_contracts_and_public_data_foundations.queries import CourseQuery
+from shared_contracts_and_public_data_foundations.sources import cornell_roster
+
+
+@respx.mock
+def test_roster_keeps_valid_records_and_reports_malformed_ones():
+    fixture_path = (
+        Path(__file__).parents[1] / "fixtures/public_sources/roster.json"
+    )
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+    cornell_roster._last_request = 0.0
+    route = respx.get(cornell_roster.API_URL).mock(
+        return_value=httpx.Response(200, json=fixture)
+    )
+
+    result = cornell_roster.search_courses(
+        CourseQuery(term="FA26", subject="INFO"),
+        deadline=10**12,
+        monotonic=lambda: 1.0,
+        sleep=lambda _: None,
+    )
+
+    assert route.call_count == 1
+    assert [item.course_code for item in result.data] == ["INFO 1200"]
+    assert result.completeness == Completeness.PARTIAL
+    assert result.issues
+```
+
+The mocked route prevents a live Cornell request. The injected clock and sleep avoid timing delays; resetting source pacing keeps the example isolated. The existing test suite also covers expired deadlines, bounded retry, oversized responses, and invalid envelopes. Hosted-client tests in `tests/unit3/test_ollama_client.py` use `httpx.MockTransport` and placeholder credentials to check request formatting and provider failures.
+
+### 6. Local UI Composition
+
+Equivalent server composition to `src/aidvisor/ui/web/launcher.py`, omitting its automatic browser opening. Normal users should use the launch commands in the README.
+
+```python
+import uvicorn
+
+from aidvisor.ui.web.app import create_app
+
+
+def start_local_demo() -> None:
+    # OLLAMA_API_KEY must already be set in the server environment.
+    app = create_app("class-roster")
+    uvicorn.run(
+        app,
+        host="127.0.0.1",
+        port=8765,
+        workers=1,
+        log_level="warning",
+        access_log=False,
+    )
+```
+
+`create_app` composes the agent and process-memory session store. The browser uses same-origin session/chat/quiz routes; server routes enforce the Host/Origin and session-token checks before invoking the agent. Chat handlers pass the active conversation snapshot to `AgentApplication.respond`. The Programs of Study shell uses `create_app("programs-of-study")` and shares the same backend behavior.

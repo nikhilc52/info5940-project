@@ -2,7 +2,7 @@
 
 ## Scope
 
-Define Unit 2 performance, privacy/security, maintainability, and testability requirements for placement-answer evaluation, requirement mapping, plan validation/assembly, and local review sentiment. Reuse approved project-wide targets and the established Python stack unless a verified gap requires a question. The team also requested a separate Unit 3 advisory plan review; project LLM evaluation scenarios must distinguish its quality from deterministic validation.
+Define Unit 2 performance, privacy/security, maintainability, and testability requirements for placement-answer evaluation, requirement mapping, plan validation/assembly, and local review sentiment. Reuse approved project-wide targets and the established Python stack unless a verified gap requires a question. The team also requested a separate Unit 3 advisory plan review; its scenario checklist must distinguish review topics from deterministic validation, without implying an executed evaluator.
 
 ## Plan
 

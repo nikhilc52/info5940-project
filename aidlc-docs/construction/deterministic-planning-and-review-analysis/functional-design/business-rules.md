@@ -19,7 +19,7 @@
 ## Plan Rules
 
 1. The MVP plan horizon is at most four semesters. A feasible extension may cover up to eight semesters; requests outside this approved range are not represented as supported plans.
-2. A course is a confirmed offering only for the roster term on its validated record. A future course offering is an assumption only when a cited reasonable basis is available; otherwise it remains unknown.
+2. A course is a confirmed offering only for the roster term on its validated record. Unit 2 may preserve a future-offering assumption supplied by the caller only as separately labeled, cited metadata; that assumption is not a confirmed offering. The current Unit 3 generated-plan path is stricter and schedules only courses with roster evidence matching the planned term. Any future pattern is described separately from the generated schedule.
 3. Check explicit known prerequisites and forbidden overlaps. Unknown or unparseable constraints remain indeterminate and are not assumed satisfied.
 4. Any unresolved known prerequisite violation or forbidden overlap prevents validated status. Incomplete source or catalog evidence that affects the result also prevents an unsupported definitive claim.
 5. Do not fabricate courses, requirement matches, future offerings, instructors, meeting times, or review results to complete a plan.

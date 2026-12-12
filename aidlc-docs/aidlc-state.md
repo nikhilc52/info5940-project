@@ -4,7 +4,7 @@
 
 - Project: info5940-project
 - Project type: Greenfield
-- Current stage: CONSTRUCTION — Build and Test complete and approved; Operations is intentionally not started at the user's direction
+- Current stage: Build and Test is complete and approved; hosted Unit 3 NFR revision approvals are reconciled; Operations is intentionally not started at the user's direction
 - Scope: Develop a locally run Course AIdvisor as defined in the approved requirements and execution plan.
 - Rule details resolved to: aidlc-rules/aws-aidlc-rule-details/ (standard paths absent).
 
@@ -23,7 +23,7 @@
 ## Stage Progress
 
 - [x] Workspace Detection
-- [x] Reverse Engineering assessed: skipped, no application code
+- [x] Reverse Engineering assessed: skipped at project start; no pre-existing application code was present
 - [x] Requirements Analysis: answers recorded, requirements revised, and explicitly approved
 - [x] Workflow Planning: execution plan explicitly approved; User Stories, Application Design, Units Generation, and Construction are authorized
 - [x] User Stories: generated personas and stories, including testable Economics major-change and ORIE graduation-requirement outcomes, explicitly approved by the user on 2026-11-21
@@ -41,8 +41,10 @@
 - [x] Code Generation Planning — Unit 2: detailed plan explicitly approved by the user on 2026-12-11.
 - [x] Code Generation — Unit 2: all 12 approved generation steps completed and the generated code explicitly approved by the user on 2026-12-11. Tests were not run during generation; later Build and Test covered Unit 2 and met its approved coverage targets.
 - [x] Functional Design — Unit 3: design artifacts, including evidence-grounded placement quiz generation, explicitly approved by the team on 2026-12-11.
-- [x] NFR Requirements — Unit 3: all three clarifications answered; NFR and tech-stack artifacts explicitly approved by the team on 2026-12-11.
-- [x] NFR Design — Unit 3: deadline clarification answered; design artifacts explicitly approved by the team on 2026-12-11.
+- [x] NFR Requirements — Unit 3 original local `qwen3:8b` baseline: all three clarifications answered; NFR and tech-stack artifacts explicitly approved by the team on 2026-12-11. The hosted revision approval was reconciled on 2026-12-12 from the team’s confirmation of prior approval and current reaffirmation.
+- [x] NFR Requirements — Unit 3 hosted `gemma4:31b` revision: approval reconciled on 2026-12-12. The team confirms prior approval omitted from the AI-DLC record and reaffirms approval now.
+- [x] NFR Design — Unit 3 original local `qwen3:8b` baseline: deadline clarification answered; design artifacts explicitly approved by the team on 2026-12-11. The hosted revision approval was reconciled on 2026-12-12 from the team’s confirmation of prior approval and current reaffirmation.
+- [x] NFR Design — Unit 3 hosted `gemma4:31b` revision: approval reconciled on 2026-12-12. The team confirms prior approval omitted from the AI-DLC record and reaffirms approval now.
 - [x] Code Generation Planning — Unit 3: detailed plan explicitly approved by the user on 2026-12-11.
 - [x] Code Generation — Unit 3: implementation and focused tests generated; generated code explicitly approved by the user on 2026-12-11. Tests were not run during generation; later Build and Test covered Unit 3 and met its approved coverage targets.
 - [x] Functional Design — Unit 4: all 13 clarification answers incorporated; artifacts explicitly approved by the user on 2026-12-11.
@@ -81,12 +83,12 @@
 
 ## Next Step
 
-The approved requirements set minimums of 80% line and 70% branch coverage for deterministic code in Units 1–3. The initial coverage measurement below target was superseded after test expansion. Final results: Unit 1 88.66% line / 70.56% branch, Unit 2 92.21% / 76.29%, and Unit 3 84.68% / 70.69%; all pass. Build and Test is complete and approved. Operations has not started, per the user's explicit instruction.
+The approved requirements set minimums of 80% line and 70% branch coverage for deterministic code in Units 1–3. The initial coverage measurement below target was superseded after test expansion. Final results: Unit 1 88.66% line / 70.56% branch, Unit 2 92.21% / 76.29%, and Unit 3 84.68% / 70.69%; all pass. Build and Test is complete and approved. Operations has not started, per the user's explicit instruction. The hosted Unit 3 NFR revision approval item is resolved by the team’s confirmation of prior approval and current explicit reaffirmation on 2026-12-12.
 ## Workflow Planning Summary
 
 - **Stages recommended to execute**: User Stories, Workflow Planning, Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, Code Generation, Build and Test.
 - **Stages assessed to skip**: Reverse Engineering (greenfield, already assessed), Infrastructure Design (local prototype), Operations (placeholder).
-- **Current gate**: Build and Test is complete and approved. Operations remains unstarted at the user's explicit direction.
+- **Current status**: Build and Test is complete and approved. Operations remains unstarted at the user's explicit direction. The hosted Unit 3 NFR revision approval question is answered and closed.
 
 ## Unit 4 FastAPI and Build/Test Completion
 
@@ -113,6 +115,18 @@ Unit 1–3 are complete. Unit 4 FastAPI Functional Design, NFR Requirements, NFR
 
 Current decision: hosted Ollama Cloud `gemma4:31b` is the only supported model. The student-facing app has no login; the developer configures `OLLAMA_API_KEY` server-side. Only task-relevant academic context is sent to the fixed Ollama API host. Unit 2 remains deterministic. The current Unit 3 client already targets this hosted API. No tests were added or run during Unit 4 FastAPI code generation. The initial Build and Test run added five Unit 4 checks and passed 70 tests; later coverage work expanded the full suite to 148 passing tests and all unit targets pass. The dependency audit passes after the lxml 6.1.0 update. The user approved Build and Test; Operations remains unstarted by explicit request.
 
+## Design-to-Upstream Reconciliation (2026-12-12)
+
+- [x] Review current functional, NFR, and code-summary artifacts for all four units; treat approved Unit 4 FastAPI revisions as canonical.
+- [x] Reconcile FR-04, FR-11–FR-13, and NFR-15 with final evidence, catalog, offering, and evaluation boundaries.
+- [x] Reconcile story criteria and requirement references for placement scoring, requirement-match uncertainty, roster-term-matched plans, and the hosted Plan Evidence Review Agent.
+- [x] Correct the Technical Environment scenario inventory path and clarify that the 19-case checklist is not a completed hosted-model evaluation.
+- [x] Record the original Unit 3 local-model NFR approvals separately from the later hosted-Gemma revisions.
+- [x] Clarify in Unit 2 and Unit 3 Functional Design that Unit 2 may retain cited assumptions as metadata while Unit 3's generated plans schedule only term-matched roster courses.
+- [x] Validate cross-document consistency and Markdown whitespace; no tests were added or run.
+
+Current reconciliation outcome: the design review and upstream edits are complete. The hosted Unit 3 NFR Requirements and NFR Design revisions are approved; the team confirmed the earlier approval had been omitted from the AI-DLC record and explicitly reaffirmed it on 2026-12-12. The original 2026-12-11 approvals were for the local Qwen baseline. No application code changed and no tests were run for this documentation task. No run or pass is claimed for the hosted-model scenario inventory.
+
 ## Hosted Gemma Code Generation
 
 - [x] Code-generation plan explicitly approved by the user on 2026-12-12.
@@ -136,3 +150,38 @@ Current decision: hosted Ollama Cloud `gemma4:31b` is the only supported model. 
 - [x] Preserve and display a typed plan result when only Gemma's final narration fails contract validation; keep indeterminate validation explicit.
 - [x] Suppress individual prerequisite/catalog indeterminate findings in the plan display while retaining the overall status.
 - [x] Unit 4 FastAPI generated code was explicitly approved on 2026-12-12. The earlier Build and Test snapshot recorded 70 passing tests; superseded final results are 148 passing tests, all three coverage targets met, successful package build, clean dependency audit, and manual checks reported passing by the user. Build and Test was approved; Operations is intentionally not started.
+
+## Testing Procedure Reconciliation (2026-12-12)
+
+- [x] Reconciled the Technical Environment, project NFRs, applicable Unit 2/3 verification notes, Unit 4 NFR guidance, and security test instructions with the existing test tree and CI workflow.
+- [x] Clarified that the 19 scenario descriptions are an inventory checklist, not a hosted-model evaluator; manual hosted/browser/security/timing results remain user-reported without per-scenario evidence or recorded timing measurements.
+- [x] Removed unsupported claims of dedicated integration/E2E suites, prompt-injection tests, repository secret scanning, and automated `live_llm` timing checks. Safe handling of untrusted text and product quality targets remain requirements.
+- [x] Appended this documentation reconciliation to `audit.md`. No application code or tests were changed or run; Build and Test remains approved and Operations remains intentionally unstarted.
+- [x] Validated changed Markdown sections and references; `git diff --check` found no whitespace errors. Git reported only expected LF-to-CRLF working-copy notices.
+
+## README Run Instructions (2026-12-12)
+
+- [x] Documented Python 3.12 and uv setup, locked dependency installation, and hosted Ollama Cloud `gemma4:31b` configuration with a placeholder-only API-key example.
+- [x] Added commands for both local UI shells and for the standard pytest and CI coverage-gate runs.
+- [x] Recorded the README update in `audit.md`. No tests were run; Build and Test remains approved and Operations remains intentionally unstarted.
+- [x] Checked README code fences, referenced paths, placeholder key text, and `git diff --check`; no tests were run.
+
+## Retrospective Conformance Review — 2026-12-12
+
+- [x] Reconciled current code, unit artifacts, build/test instructions, README, Vision, Technical Environment, execution plan, workflow state, and audit record.
+- [x] Updated the README overview and placeholder-only `.env.example` to reflect the current product and hosted-model setup.
+- [x] Updated the Vision to describe the current fixed-tool agent, deterministic planning boundary, hosted inference disclosure, current four-semester MVP horizon, and resolved product decisions.
+- [x] Clarified in Requirements and Vision that success metrics are targets, distinguished from measured results, and aligned all three resolved product decisions.
+- [x] Corrected Technical Environment dependency/tooling facts and replaced obsolete example paths with the actual implementation map.
+- [x] Reran locked dependency sync, package build, seeded full suite, coverage gate, and startup/page/asset checks for both local UI shells.
+- [x] Reconcile hosted Unit 3 NFR Requirements and NFR Design approvals: the team confirmed prior approval omitted by AI-DLC and explicitly reaffirmed approval on 2026-12-12; the answer is recorded in `construction/plans/hosted-unit3-nfr-approval-questions.md`.
+- [x] Kept Operations unstarted as previously directed.
+
+The user-reported GitHub Actions and manual browser/model/security/timing results remain labeled as user-reported. This review did not call Ollama Cloud or independently repeat those manual checks.
+
+## Technical Environment Code Examples — 2026-12-12
+
+- [x] Inspect current source adapters, tool registry, planning validator, hosted client, UI composition, and test patterns.
+- [x] Restore six examples with actual module paths and explicit illustrative scope.
+- [x] Parse every Python snippet and check referenced source/test paths before writing.
+- [x] Review the final documentation diff, validate imported symbols, and record completion.

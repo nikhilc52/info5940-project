@@ -6,11 +6,11 @@ Planning courses today means filtering the course roster by hand, checking prere
 
 ## Executive Summary
 
-Course AIdvisor is a chat application that acts as a personal academic advisor for Cornell students. The student describes their major, minors, interests, career goals, and prior knowledge. The agent interviews them, retrieves real data through tool calls (Cornell Class Roster API, CU Reviews, and program requirements), and produces a cited, semester-by-semester course plan with a stated rationale for every recommendation. If a student's prior knowledge is unclear, it can give a short placement quiz to decide which course in a sequence they should start with.
+Course AIdvisor is a locally run course-planning prototype for Cornell undergraduates. Students can ask about courses and programs, review requirement progress, request an evidence-grounded placement quiz, and build or refine a plan of up to four semesters. A plan requires a starting roster term and schedules only courses with matching roster evidence. The product does not enroll students, check seat availability, import transcripts, or provide an official degree audit.
 
 ---
 
-The product is an agent, not a single-call chatbot. The LLM decides which tools to call and in what order, interprets their results, asks clarifying questions, and only then responds. Every course, requirement, and rating it states must come from retrieved data and be cited. Anything it cannot verify is stated as unverified, and questions outside its capabilities are redirected to Cornell academic advising.
+The product has two local browser demo shells served by FastAPI. Hosted Ollama Cloud `gemma4:31b` interprets the conversation and proposes calls to a fixed, typed tool allowlist. The tools retrieve public Cornell Class Roster and CU Reviews data and search a reviewed local snapshot of Cornell program requirements. The application validates model output; deterministic requirement mapping and plan checks remain authoritative, while plan review is advisory. Course, requirement, and rating claims are grounded in retrieved evidence and linked to sources. Task-relevant student context is sent to the hosted model with a disclosure in the interface. Session data is held in server memory and not saved across sessions. Unsupported or uncertain questions receive an uncertainty statement or handoff to Cornell advising.
 
 ### Business Drivers
 - **Planning is slow and error-prone.** Students manually filter the course roster, check prerequisites and forbidden overlaps, track major and minor requirements, and look up reviews course by course. A multi-program plan can take hours.
@@ -28,7 +28,7 @@ The product is an agent, not a single-call chatbot. The LLM decides which tools 
 - Out-of-scope handling: 100% of out-of-scope test questions get an explicit "cannot answer" response with an advising link, rather than a guess
 - Usability: at least 4 of 5 teammates or test students complete a full advising session without help
 
-For deterministic success metrics, we will include specific test cases to assess the criteria. For others, our team will test various scenarios to ensure correct behavior.
+These are project targets, not measured product guarantees. The automated suite checks deterministic behavior and maintains an LLM scenario inventory, but it does not score hosted-model quality against these success metrics. Manual browser/model results are recorded as user-reported in Build and Test; the targets are not presented as independently measured results.
 
 ### Target Users and Stakeholders
 
@@ -175,8 +175,8 @@ The MVP state AIdvisor integrates with the following external systems and data s
 - **Accepted Limitation**: The advisor does not enroll students, check seat availability, or optimize weekly timetables. It recommends courses but does not manage registration.
 - **Accepted Limitation**: Advice is informational and not an official degree check. The product always points students to Cornell academic advising for official decisions.
 
-## Open Questions
+## Resolved Product Decisions
 
-- Should the course advisor provide detailed plans for each semester throughout the remaining years, or only a detailed plan for the upcoming/current semester and then a vague plan for the following semesters? (Having a detailed plan so many years in advance may lead to inaccuracies from flawed assumptions).
-- When recommending courses, how should the Course AIdvisor take into account the student’s desired job trajectory or career plan alongside their intended major and/or minor(s)? (Taking into account the desired job trajectory may make the schedule more personal, but the Course AIdvisor should prioritize ensuring the student gets their necessary classes done first.)
-- How should the course plan change if a student is doing poorly in a class? Should the AI encourage the student to continue down a tough course schedule, make things slightly easier, or offload the advising to a human academic advisor?
+- **Resolved: planning horizon.** The MVP plans up to four semesters; extending to eight is conditional on feasibility and is not promised by the current product.
+- **Resolved: career goals and requirements.** Graduation progress takes priority when it conflicts with career goals. The product may show feasible career-aligned alternatives and should refer significant conflicts to an academic advisor.
+- **Resolved: struggling in a course.** Respond supportively, offer general planning alternatives, and recommend human advising for individualized or consequential academic decisions.

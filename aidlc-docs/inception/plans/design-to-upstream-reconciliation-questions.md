@@ -7,9 +7,8 @@ How should I proceed with this plan?
 
 A) Approve & Continue — review all four units and propagate supported changes to requirements, stories, and traceability artifacts.
 
-B) Request Changes — describe the plan changes needed after the [Answer]: tag.
+B) Request Changes — describe the plan changes needed after the [Answer]: tag below.
 
-C) Other (please describe after [Answer]: tag below)
+C) Other (please describe after the [Answer]: tag below)
 
-[Answer]: 
-
+[Answer]: A) Approve & Continue

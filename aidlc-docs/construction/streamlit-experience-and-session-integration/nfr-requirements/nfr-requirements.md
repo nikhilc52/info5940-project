@@ -41,7 +41,7 @@ These requirements revise Unit 4's previously approved Streamlit implementation 
 
 - Use Python 3.12+, pinned FastAPI/Uvicorn, existing Pydantic/httpx/uv, and hosted Ollama Cloud `gemma4:31b`. Pin direct dependencies and commit the resolved lockfile during code generation.
 - Keep two thin launch entry points, shared route/session code, shared CSS/JavaScript, and separate shell HTML files.
-- Run Uvicorn with one worker so the in-process session store and process-wide request lock have a single owner. Use FastAPI `TestClient` with a fake Unit 3 application for local endpoint flows; review both pages manually in a browser for screenshot proportions, scroll behavior, and visible controls.
+- Run Uvicorn with one worker so the in-process session store and process-wide request lock have a single owner. Automated `tests/unit4/test_web_boundary.py` checks selected HTTP/session boundaries using ASGI transport; it is not a full hosted Unit 3 endpoint-flow or browser end-to-end test. Review the documented smoke flows manually in a browser for page behavior and visible controls.
 
 ## Extension Compliance
 

@@ -17,7 +17,7 @@
 ### Risk Assessment
 - **Risk level**: High. Incorrect prerequisite or requirement advice could mislead students; public data gaps and hosted model uncertainty require citations, disclosure, and deterministic checks.
 - **Rollback complexity**: Easy for a local prototype; changes can be reverted without production migration.
-- **Testing complexity**: Complex. Requires deterministic validation and mocked integrations plus hosted Gemma scenario evaluation and manual usability/performance checks.
+- **Testing complexity**: Complex. Requires deterministic validation and mocked integrations plus a hosted Gemma scenario inventory and manual usability/performance checks. The inventory is not an automated hosted-model evaluator; reported manual results are identified as user-reported.
 
 ## Workflow Visualization
 
@@ -64,14 +64,14 @@ flowchart TD
 
 ### Text Alternative
 1. INCEPTION: workspace detection, requirements analysis, user stories, workflow planning, application design, and units generation completed; reverse engineering skipped because this is greenfield.
-2. CONSTRUCTION: Functional Design, NFR Requirements, NFR Design, Code Generation, and Build and Test are complete; Build and Test was explicitly approved. Infrastructure Design was skipped because deployment is local and no infrastructure changes were required.
+2. CONSTRUCTION: The original Functional Design, NFR Requirements, NFR Design, Code Generation, and Build and Test stages are complete; Build and Test was explicitly approved. Approval of the hosted Gemma revisions to Unit 3 NFR Requirements and NFR Design is reconciled: on 2026-12-12 the team confirmed that prior approval had been omitted from the AI-DLC record and explicitly reaffirmed approval. Infrastructure Design was skipped because deployment is local and no infrastructure changes were required.
 3. OPERATIONS: intentionally not started at the user's direction; deployment and monitoring remain outside the approved work.
 
 ## Phases to Execute
 
 ### INCEPTION
 - [x] Workspace Detection (completed)
-- [x] Reverse Engineering (assessed and skipped: no application code)
+- [x] Reverse Engineering (assessed and skipped at project start: no pre-existing application code)
 - [x] Requirements Analysis (completed with explicit approval)
 - [x] User Stories — **COMPLETED**. Personas and stories, including revised Economics major-change and ORIE graduation-preparation outcomes, explicitly approved on 2026-11-21.
 - [x] Workflow Planning — **COMPLETED**. This execution plan was explicitly approved on 2026-11-21.
@@ -80,8 +80,10 @@ flowchart TD
 
 ### CONSTRUCTION
 - [x] Functional Design — **COMPLETED** for all four units; approved design artifacts are recorded under `aidlc-docs/construction/`.
-- [x] NFR Requirements — **COMPLETED** for all four units; approved requirements and stack decisions are recorded under `aidlc-docs/construction/`.
-- [x] NFR Design — **COMPLETED** for all four units; approved logical components and patterns are recorded under `aidlc-docs/construction/`.
+- [x] NFR Requirements — **COMPLETED** for the original four-unit baselines; approved requirements and stack decisions are recorded under `aidlc-docs/construction/`.
+- [x] Unit 3 hosted `gemma4:31b` NFR Requirements revision — prior approval confirmed by the team and current approval recorded on 2026-12-12; see `aidlc-docs/construction/plans/hosted-unit3-nfr-approval-questions.md`.
+- [x] NFR Design — **COMPLETED** for the original four-unit baselines; approved logical components and patterns are recorded under `aidlc-docs/construction/`.
+- [x] Unit 3 hosted `gemma4:31b` NFR Design revision — prior approval confirmed by the team and current approval recorded on 2026-12-12; see `aidlc-docs/construction/plans/hosted-unit3-nfr-approval-questions.md`.
 - [x] Infrastructure Design — **SKIPPED**. The prototype runs as local processes and has no cloud, container, or deployment infrastructure to design.
 - [x] Code Generation — **COMPLETED** for all four units; generated code was reviewed and approved.
 - [x] Build and Test — **COMPLETED and APPROVED**. See `aidlc-docs/construction/build-and-test/build-and-test-summary.md` for results and limits.
@@ -91,7 +93,7 @@ flowchart TD
 
 ## Extension Applicability
 
-- **Security Baseline**: Enabled at limited prototype-standard scope. Apply relevant controls in design and construction, including validated inputs, fixed endpoint allow-lists, safe handling of untrusted review text, local data handling, and tests for prompt injection and secret exposure.
+- **Security Baseline**: Enabled at limited prototype-standard scope. Apply relevant controls in design and construction, including validated inputs, fixed endpoint allow-lists, safe handling of untrusted review text, and local data handling. Current automated checks cover input validation and credential/error redaction; documented manual checks cover web boundaries and data handling. No dedicated prompt-injection test or repository secret scanner is present.
 - **Resiliency Baseline**: Disabled by the team; not applicable and not loaded.
 - **Property-Based Testing**: Partially enabled. Use selectively where example-based tests are difficult to create; ask the team when test style is uncertain. Apply configured PBT rules only where relevant.
 
@@ -107,4 +109,4 @@ flowchart TD
 
 - **Primary goal**: Deliver a locally run student advising prototype grounded in approved public and curated data sources.
 - **Key deliverables**: Approved user stories and design artifacts; dependency-ordered units; working local chat, source tools, requirement mapping, and plan validation; build and test instructions and results.
-- **Quality gates**: Meet or evaluate the approved grounding, plan validity, citation, tool-use, responsiveness, usability, local-data, test coverage, security, and LLM scenario targets. Disclose limitations and hand off unsupported decisions to Cornell advising.
+- **Quality gates**: Preserve the approved grounding, plan validity, citation, tool-use, responsiveness, usability, local-data, coverage, and security targets. The LLM scenarios are maintained as a checklist; current manual hosted-model smoke results are user-reported and do not provide per-scenario metric scores. Disclose limitations and hand off unsupported decisions to Cornell advising.

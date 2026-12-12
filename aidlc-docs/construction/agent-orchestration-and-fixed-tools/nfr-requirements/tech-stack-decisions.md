@@ -13,7 +13,7 @@ Unit 3 reuses the approved local Python application stack and calls the team's s
 | Typed contracts | Existing Pydantic 2.12 contracts and Unit 1/2 interfaces | Reuse `PlacementQuiz`, rubric, planning, tool, citation, issue, and result contracts; reject invalid model output. |
 | Application/UI integration | FastAPI serves the Unit 4 browser UI on loopback; its request handler calls Unit 3 directly in-process | Unit 3 remains an internal typed interface and is not exposed as a separate network service. No message broker or remote service layer is introduced. |
 | Dependency management | Existing uv, `pyproject.toml`, `.python-version`, and committed `uv.lock` | Add no dependency for Unit 3 without explicit team approval. |
-| Testing | Existing pytest and pinned Hypothesis development dependency | Mock Ollama/HTTP in ordinary tests; use hosted-model scenarios separately; keep selected deterministic properties reproducible. |
+| Testing | Existing pytest and pinned Hypothesis development dependency | Mock Ollama/HTTP in ordinary tests; maintain a hosted-model scenario checklist, with manual smoke checks separate from ordinary tests; keep selected deterministic properties reproducible. No hosted evaluation runner or dedicated integration suite is present. |
 | Local source access | Existing Unit 1 fixed-host, read-only HTTPS adapters only | Unit 3/model cannot choose hosts or issue arbitrary network requests. |
 
 ## Model Failure Policy

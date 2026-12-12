@@ -14,8 +14,8 @@
 
 ## No New Dependency Decision
 
-Unit 2 requires no new package. Unit 3's backup reviewer uses the existing hosted Ollama Cloud `gemma4:31b` integration and fixed in-process contracts. Any later need for a solver, NLP package, or new model/runtime package must follow the approved majority dependency-review process. The already-approved Ollama Cloud API key is configured server-side; any other service credentials or paid tiers require separate team review.
+Unit 2 requires no new package. Unit 3's Plan Evidence Review Agent uses the existing hosted Ollama Cloud `gemma4:31b` integration and fixed in-process contracts. Any later need for a solver, NLP package, or new model/runtime package must follow the approved majority dependency-review process. The already-approved Ollama Cloud API key is configured server-side; any other service credentials or paid tiers require separate team review.
 
 ## Deferred Implementation Details
 
-The specific deterministic requirement matching rules and placement assessment rubric remain those accepted in Unit 2 Functional Design; this document makes no new matching or academic policy decision. The backup reviewer prompt/schema and scenario fixtures are implementation work for Unit 3, while Unit 2 owns only the deterministic result and typed interface boundary.
+The specific deterministic requirement matching rules and placement assessment rubric remain those accepted in Unit 2 Functional Design; this document makes no new matching or academic policy decision. The Plan Evidence Review Agent prompt/schema and scenario fixtures are Unit 3 implementation work, while Unit 2 owns only the deterministic result and typed interface boundary.

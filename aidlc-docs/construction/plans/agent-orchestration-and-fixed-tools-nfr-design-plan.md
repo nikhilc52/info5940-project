@@ -4,7 +4,9 @@
 
 ## Plan Status
 
-Unit 3 NFR Requirements and tech-stack decisions were explicitly approved on 2026-12-11. The deadline clarification was answered, and the team explicitly approved the NFR Design on 2026-12-11. Code Generation planning is the next stage.
+**Hosted revision approval reconciliation (2026-12-12):** The team confirmed on 2026-12-12 that the hosted revisions had already been approved but that AI-DLC omitted the approval from its record, and explicitly reaffirmed approval now. The earlier approval time was not supplied; the current confirmation is recorded in audit.md.
+
+Unit 3 NFR Requirements and tech-stack decisions were explicitly approved on 2026-12-11. The deadline clarification was answered, and the team explicitly approved the NFR Design on 2026-12-11. Subsequent Code Generation and Build and Test are complete; Operations remains intentionally unstarted.
 
 ## Unit Context
 
@@ -23,6 +25,7 @@ Unit 3 NFR Requirements and tech-stack decisions were explicitly approved on 202
 - [x] Create `nfr-design-patterns.md` and `logical-components.md` with responsibilities, interactions, failure paths, and extension compliance.
 - [x] Reconcile NFR Design with the approved NFR/Functional Design; review consistency and extension applicability.
 - [x] Obtain explicit team approval (team approved on 2026-12-11).
+- [x] Record the team’s confirmation of prior hosted Gemma revision approval and current reaffirmation on 2026-12-12; close the approval-record omission.
 
 ## Extension Applicability
 

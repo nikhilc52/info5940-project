@@ -1964,3 +1964,155 @@ When I ask about the CS minor..."
 **Context**: Plan covers canonical final design review for Units 1–4, traceability comparison, supported upstream edits, and validation.
 
 ---
+## Workflow Planning — Reconciliation Approval
+**Timestamp**: 2026-12-12T18:42:50Z
+**User Input**: "Our answer to your question is A. Approve and Continue. Be deliberate and careful, and update anything that appears out of sync or contradictory. If you have any questions, ask."
+**AI Response**: "Proceeding with the approved review of all four canonical unit designs and upstream reconciliation. I’ll only ask if I encounter an ambiguity that cannot be resolved from approved project artifacts."
+**Context**: User approved the step-by-step design-to-upstream reconciliation plan.
+
+---
+## Reconciliation — Step 1 Complete
+**Timestamp**: 2026-12-12T18:43:06Z
+**User Input**: "Our answer to your question is A. Approve and Continue. Be deliberate and careful, and update anything that appears out of sync or contradictory. If you have any questions, ask."
+**AI Response**: "Confirmed the canonical set of final design artifacts and marked plan step 1 complete. The project has four units; Unit 4’s approved FastAPI design revisions supersede the earlier Streamlit implementation. No infrastructure-design directory exists for these units."
+**Context**: Workspace and approval records support the four-unit review. Canonical artifacts are functional design, NFR requirements, NFR design, and applicable code-generation summaries; superseded Unit 4 artifacts will be checked against revision notes.
+
+---
+## Reconciliation — Design Review and Traceability
+**Timestamp**: 2026-12-12T18:47:11Z
+**User Input**: "Our answer to your question is A. Approve and Continue. Be deliberate and careful, and update anything that appears out of sync or contradictory. If you have any questions, ask."
+**AI Response**: "Reviewed the canonical functional, NFR-requirements, NFR-design, and code-summary artifacts for all four units. Created a traceability finding matrix and marked the review and comparison plan steps complete."
+**Context**: Findings identify targeted upstream changes for placement quiz evidence scope and result presentation, deterministic requirement mapping authority, generated-plan offering evidence, story references/terminology for the hosted Plan Evidence Review Agent, and NFR-15 quiz scenario coverage. Unit 1 grounding/privacy/catalog-review protections and Unit 4 transient-session/hosted-disclosure requirements are already covered. No code or test work is in scope.
+
+---
+## Reconciliation — Upstream Changes and Workflow Records
+**Timestamp**: 2026-12-12T18:56:21Z
+**User Input**: "Our answer to your question is A. Approve and Continue. Be deliberate and careful, and update anything that appears out of sync or contradictory. If you have any questions, ask."
+**AI Response**: "Updated requirements, user stories, the story-to-unit map, application service summary, Technical Environment, and current Unit 2/Unit 3 NFR wording. Updated workflow state to distinguish the approved original Unit 3 Qwen NFR artifacts from later hosted-Gemma revisions that lack separate approval."
+**Context**: FR-04/FR-12/FR-13/FR-11 and NFR-15 were reconciled to the final design boundaries; story criteria and FR-24/NFR-15 traceability were corrected. Technical Environment now names the actual 19-case scenario inventory and does not imply it was run. The NFR revisions remain pending/without approval; no approval was inferred from code-generation approval. Security Baseline was reviewed at limited scope; existing applicable design boundaries were preserved. Resiliency Baseline is disabled and skipped; partial Property-Based Testing was N/A because no test or code changes were made. No tests were added or run.
+
+---
+## Reconciliation — Final Validation
+**Timestamp**: 2026-12-12T18:58:07Z
+**User Input**: "Our answer to your question is A. Approve and Continue. Be deliberate and careful, and update anything that appears out of sync or contradictory. If you have any questions, ask."
+**AI Response**: "Completed the four-unit design review and upstream reconciliation. Cross-checked FR/NFR references, story traceability, revision status, scenario inventory references, and Markdown whitespace."
+**Context**: All plan steps are checked complete. `git diff --check` passed with no whitespace errors. Active story/reviewer terminology is consistent; historical audit entries remain untouched. The hosted Unit 3 NFR Requirements and NFR Design approval status remains explicitly pending/unrecorded as applicable. The 19-case hosted-model inventory was not run. No tests or application-code changes were made.
+
+---
+## Reconciliation — Cross-Unit Plan Boundary Clarified
+**Timestamp**: 2026-12-12T18:59:25Z
+**User Input**: "Our answer to your question is A. Approve and Continue. Be deliberate and careful, and update anything that appears out of sync or contradictory. If you have any questions, ask."
+**AI Response**: "Clarified the Unit 2/Unit 3 Functional Design boundary: Unit 2 may carry caller-supplied future-offering assumptions as cited metadata, while the current Unit 3 generated-plan path schedules only term-matched roster offerings. Revalidated the upstream FR-13 language and plan stories against both designs."
+**Context**: Final consistency sweep found no remaining active story/map labels implying a local or fallback reviewer. Unit 3 hosted NFR revision approval remains pending/unrecorded; this documentation task did not infer approval. No tests or application code changes.
+
+---
+## Testing Procedure Reconciliation
+**Timestamp**: 2026-12-12T19:11:20Z
+**User Input**: "Can you adjust the technical-environment document to remove any test proceedures that are currently missing? That is, reconcolidate the technical-environment.md file with the testing that is currently shown. You may need to adjust other documents as well."
+**AI Response**: "Reconciled Technical Environment, requirements, applicable Unit 2/3 NFRs and design notes, Unit 4 NFR guidance, security test instructions, and planning summaries to the tests and procedures actually shown. The 19-case file is documented as an inventory checklist, not a hosted evaluator. Removed claims of dedicated integration/E2E suites, prompt-injection testing, repository secret scanning, and automated live-LLM timing checks. Kept the safe-handling and product quality requirements, and retained manual test results as user-reported without per-case evidence or numeric timings."
+**Context**: Documentation-only reconciliation. No application code or tests were added or run. Build and Test remains approved; Operations remains intentionally unstarted. The hosted Unit 3 NFR revision approval status remains unchanged.
+
+---
+## README Run Instructions
+**Timestamp**: 2026-12-12T19:18:59Z
+**User Input**: "Can you update the README with:
+
+- **How to run the product:** what to install, how to set up the LLM (for example, which Ollama model to download), any settings or keys a user needs to provide (without including real keys), and the commands to start the product and run the tests"
+**AI Response**: "Updated the README with Python 3.12 and uv prerequisites, locked dependency setup, the hosted Ollama Cloud `gemma4:31b` configuration and placeholder-only key example, both product launch commands, and commands for the full pytest suite and CI coverage gate. Clarified that this app does not require a local Ollama model download."
+**Context**: Documentation-only change. No tests were run. Build and Test remains approved; Operations remains intentionally unstarted.
+
+---
+## README Overview Review
+**Timestamp**: 2026-12-12T19:26:26Z
+**User Input**: "For the README, are there any areas that need updating regarding the project overivew?"
+**AI Response**: "Reviewed the README overview against the current requirements, user stories, and final Unit 2/3 behavior. Found accuracy and scope updates to recommend for the source/tool description, planning horizon and offering evidence, non-official advising boundaries, and tense/scope wording."
+**Context**: Read-only review of the README overview; no overview text was changed in response to this question.
+
+---
+
+## Workspace Detection — AI-DLC Conformance and Product Audit
+**Timestamp**: 2026-12-12T19:34:46Z
+**User Input**: "- **Following AI-DLC:** every unit went through the stages its plan called for, and the code was produced through the workflow. A **complete and consistent** record shows each stage, your answers, and your approvals, and matches the artifacts and code in your repository. A record is **incomplete or inconsistent** when artifacts or code exist that the record does not show being produced: for example, if code was edited by hand or written outside the workflow, or if files were produced with another tool.
+- **Engagement:** you responded to every request from the AI (its questions and approval prompts), and engaged beyond approving: asking questions, pushing back, and requesting changes when a design or plan did not fit your product.
+- **Artifacts and code:** every unit has its design artifacts for the stages that ran, its approved code-generation plan, and its code summaries. `Build and Test` ran, and `build-and-test-summary.md` reflects the real state of the product. The code runs, and it matches the design documents.
+- **Updated documents:** as described in Step 4, the requirements and user stories in `aidlc-docs/inception/`, and your `vision document` and `technical environment document`, match what you built.
+
+Please check if we have followed this exactly. If there is anything that goes against it, please fix it.
+
+Then, give us a score:
+
+- **Excellent (92–105):** The AI-DLC record is complete and consistent, and shows the team engaging actively beyond approvals. The artifacts are complete, with no or very few items missing, and of high quality: `Build and Test` ran and its summary reflects the real state, changes were carried back, and the code runs and matches the design documents. The `README` is complete, and its run instructions work.
+- **Good (79–91):** The work is sound, with some gaps: a few items are missing or thin, a few changes were not carried back, there is minor drift between the design and the code, or the `README` is missing a small item. Or every item is present, but the content is thin or generic. Every AI request was answered, but there is little engagement beyond approving what the AI proposed.
+- **Fair (66–78):** Several items are missing, `Build and Test` is incomplete, some AI requests were not answered, some code was changed outside the workflow, or the `README` run instructions are incomplete.
+- **Poor (0–65):** Most artifacts are missing, the record is missing or does not match the artifacts, AI-DLC was not used as required, the code does not run, or there is no usable `README` (for example, names or NetIDs are missing)."
+**AI Response**: "Started a retrospective audit of the AI-DLC trail, artifacts, product behavior, and README. Findings and authorized fixes will be recorded as they are verified."
+**Context**: Workspace Detection. Initial request logged verbatim; prior repository changes are preserved.
+
+---
+
+## Retrospective Conformance Review — Verification and Documentation Fixes
+**Timestamp**: 2026-12-12T19:44:00Z
+**AI Response**: "Reran the seeded 148-test suite with branch coverage and the per-unit gate; all passed. `uv sync --locked` and `uv build` passed. Smoke-checked both local FastAPI shells with a non-credential placeholder: each served its expected HTML and shared JavaScript asset, with no hosted-model request. Updated the README overview and `.env.example`, reconciled the Vision and Technical Environment with the current implementation, and added the verification results to the Build and Test summary."
+**Context**: The Technical Environment previously listed a nonexistent Ollama Python SDK and obsolete example module/test paths; these now reflect the actual `httpx`/`curl_cffi` clients and current source tree. The Vision now distinguishes project targets from measured results and records resolved horizon/career-priority decisions. No application code changed. No live Ollama request or manual browser/model/security/timing rerun was performed; earlier outcomes remain user-reported.
+
+## Hosted Unit 3 NFR Approval — Open Gate
+**Timestamp**: 2026-12-12T19:44:00Z
+**AI Prompt**: "Please answer Question 1 in `aidlc-docs/construction/plans/hosted-unit3-nfr-approval-questions.md` to approve the current hosted Unit 3 NFR revisions, request changes, or keep them unapproved. Any approval would be recorded as effective now and would not rewrite the historical sequence."
+**Status**: Awaiting explicit response; no historical approval has been inferred or backdated.
+**Context**: The audit records explicit approval for the earlier local `qwen3:8b` NFR baseline but does not record separate approval of the current hosted `gemma4:31b` NFR Requirements and NFR Design. The earlier Gemma code-generation plan approval does not substitute for those stage approvals. Operations remains unstarted.
+
+---
+
+## Retrospective Conformance Review — Plan and State Reconciliation
+**Timestamp**: 2026-12-12T19:45:56Z
+**AI Response**: "Updated the execution plan and state to distinguish the originally approved Unit 3 local-model NFR baselines from the later hosted Gemma NFR revisions whose separate approval is not recorded. Clarified that reverse engineering was skipped because no pre-existing application code existed at project start, and linked the open approval question from both current planning/status documents."
+**Context**: Four unit directories each contain Functional Design, NFR Requirements, NFR Design, and a code-generation summary; four unit-specific Code Generation Plans are present, with the additional Gemma alignment plan separately recorded. Existing question files have no blank answer tags. The source/tests/dependency manifests have no changes in this review. Security Baseline limited scope: credential handling and dependency/tooling descriptions were checked; no real key was read or written. Resiliency extension is disabled. Partial PBT: no tests or application code were added; the existing seeded property tests were rerun and passed.
+
+## Audit Timestamp Correction
+**Timestamp**: 2026-12-12T19:45:56Z
+**Correction**: The two entries titled "Retrospective Conformance Review — Verification and Documentation Fixes" and "Hosted Unit 3 NFR Approval — Open Gate" were appended at 2026-12-12T19:43:45Z, not 19:44:00Z. This append-only note corrects their timestamps; their recorded content and approval status are unchanged.
+
+---
+
+## Retrospective Conformance Review — Upstream Acceptance Criteria
+**Timestamp**: 2026-12-12T19:47:20Z
+**AI Response**: "Aligned the Vision's resolved decisions with the approved requirements and stories, and changed the Requirements acceptance note to distinguish measured build/test results from unmeasured product-quality and usability targets."
+**Context**: Current requirements identify the four-semester MVP baseline and conditional eight-semester extension, graduation-progress priority over career goals, and supportive non-official guidance for students struggling in a course. The Vision now records these as resolved decisions. The Build and Test summary remains the source for actual results and user-reported manual outcomes.
+
+---
+
+## Hosted Unit 3 NFR Approval — Team Confirmation and Record Reconciliation
+**Timestamp**: 2026-12-12T19:57:14Z
+**User Input**:
+OK, here's the answer for the approval question:
+
+
+
+1. A. Record a current approval, but make note that this was initially approved and that AI-DLC did not make note of it. hence our approval now reconciles with the previous state and follows AI-DLC protocol.  
+
+**AI Response**: "Recorded current explicit approval of both hosted Unit 3 NFR revisions and the team’s clarification that prior approval was omitted from the AI-DLC record. Answered the question, completed the approval checkboxes, and reconciled the NFR artifacts, stage plans, execution plan, review findings, and state."
+**Context**: This supersedes earlier descriptions of an open approval gap: the team identifies a recording omission, rather than a missing approval. The prior approval is established by the team’s present confirmation; its original time is unspecified. Current approval is recorded at the timestamp above. Earlier audit entries are preserved. No code changes or tests were needed for this documentation update; Operations remains unstarted. Security/PBT controls are unchanged; Resiliency remains disabled.
+
+---
+
+## Approval Reconciliation — Completion
+**Timestamp**: 2026-12-12T19:57:46Z
+**AI Response**: "The hosted Unit 3 NFR approval item is closed. The record now includes the team’s confirmation of earlier approval omitted by AI-DLC and its current explicit reaffirmation. Updated assessment: 94/105 — Excellent, based on that confirmation and the previously verified artifacts, build, tests, and coverage; manual and hosted-model quality evidence retains its documented limitations."
+**Context**: Checked affected status references, completed approval checkboxes, and the recorded answer. Markdown whitespace checks passed outside audit.md; the audit preserves the two trailing spaces in the raw user response verbatim. No tests rerun for approval metadata changes. Operations remains intentionally unstarted.
+
+---
+
+## Technical Environment — Restore Current Code Examples
+**Timestamp**: 2026-12-12T20:01:53Z
+**User Input**: "Can you add back the sample code snippets, but update them with what the process looks like now."
+**AI Response**: "Restoring examples based on the current typed source adapters, fixed tool registry, deterministic plan validator, hosted Gemma client, mocked tests, and FastAPI composition."
+**Context**: Direct documentation correction. Inspected actual implementation signatures and existing test patterns. No new application behavior or approval gate is introduced.
+
+---
+
+## Technical Environment — Current Code Examples Complete
+**Timestamp**: 2026-12-12T20:02:27Z
+**AI Response**: "Restored six examples covering typed roster retrieval, validated fixed-tool dispatch, deterministic plan validation, hosted Gemma transport, mocked adapter testing, and local FastAPI composition. Each references current source/test paths and describes the evidence, error, and session boundaries."
+**Context**: Parsed all six Python snippets, verified imported symbols and referenced files, and reviewed Markdown whitespace. Examples are illustrative callers of existing code, with their scope stated explicitly. No application/test files changed, no tests or live API requests ran. Security: examples use server-environment credentials and preserve fixed hosts/typed validation; Resiliency is disabled; PBT is N/A to this documentation-only update. Operations remains unstarted.
+
+---

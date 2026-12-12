@@ -2,6 +2,8 @@
 
 ## Design Status and Scope
 
+The original Unit 3 NFR Design was explicitly approved on 2026-12-11 for local `qwen3:8b`. This hosted Ollama Cloud `gemma4:31b` revision is approved. The team confirmed on 2026-12-12 that the hosted revisions had already been approved but that AI-DLC omitted the approval from its record, and explicitly reaffirmed approval now. The earlier approval time was not supplied; the current confirmation is recorded in audit.md.
+
 These patterns realize the Unit 3 NFR Requirements and Functional Design as revised for hosted Ollama Cloud `gemma4:31b`. They use the single-process Python application, local FastAPI app, hosted Ollama API, Pydantic contracts, and Unit 1/2 interfaces. FastAPI is Unit 4's loopback browser boundary; Unit 3 remains an in-process typed interface. No additional remote service, model fallback, database, or queue is introduced. FastAPI/Uvicorn are explicitly authorized by the team for the Unit 4 server.
 
 ## End-to-End Budget and Deadline Propagation
@@ -30,7 +32,7 @@ These patterns realize the Unit 3 NFR Requirements and Functional Design as revi
 - Retrieve relevant sequence evidence before starting the 30-second generation/validation budget.
 - Give hosted Ollama Cloud `gemma4:31b` only the necessary sequence evidence and context. Request 10–15 multiple-choice questions and a matching answer key/score-band rubric, with citations to supplied evidence.
 - Validate count, bounds, unique question/choice IDs, key references, rubric coverage, sequence course targets, and citations before delivery to Unit 4. Keep the key/rubric hidden from the student. On incomplete, invalid, unsupported, or late output, deliver no partial quiz and disclose unavailability.
-- Unit 4 renders questions and owns active quiz/answer state. Unit 3 submits the completed packet, answers, and sequence evidence to Unit 2 for deterministic scoring. Structural validation does not prove academic correctness; evaluate grounding and key/rubric alignment in the approved scenario suite.
+- Unit 4 renders questions and owns active quiz/answer state. Unit 3 submits the completed packet, answers, and sequence evidence to Unit 2 for deterministic scoring. Structural validation does not prove academic correctness. The maintained scenario checklist records grounding and key/rubric topics, but current automated tests do not run hosted evaluations or score these behaviors; manual smoke results are reported separately.
 
 ## Plan Evidence Review
 

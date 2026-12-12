@@ -13,6 +13,13 @@ Verify the local FastAPI boundary against the approved limited Security Baseline
 - Confirm HTML responses carry the approved CSP, HSTS, nosniff, frame, and referrer headers; docs/OpenAPI and directory listing are unavailable.
 - Confirm browser rendering uses safe text/DOM construction and citations are restricted to approved source hosts.
 - Confirm logs and error responses do not expose session tokens, student content, model output, stack traces, paths, or exception details.
-- Inspect dependency lock changes and run an approved vulnerability scanner when one is available; no scanner is configured in this project currently.
+- Review dependency lock changes; the GitHub Actions workflow runs the pinned `pip-audit` dependency vulnerability check.
 
-The automated Python suite is not a penetration test. The user reports that all documented manual/browser security checks passed; this is recorded separately from automated test results. Per-check evidence was not supplied for this run.
+## Automated Test Coverage and Limits
+
+- `tests/unit3/test_tool_registry.py` covers invalid or unregistered tool calls and bounded/sanitized dispatch failures.
+- `tests/unit3/test_ollama_client.py` covers provider-error credential redaction and bounded error details.
+- `tests/unit4/test_web_boundary.py` covers selected HTTP/session security boundaries, including security headers, disabled API documentation, missing-session rejection, and foreign-Origin rejection.
+- No dedicated prompt-injection test, repository secret scanner, or penetration-test suite is present. The manual checks above do not replace those absent test types.
+
+The user reports that all documented manual/browser security checks passed; this is recorded separately from automated test results. Per-check evidence was not supplied for this run.
