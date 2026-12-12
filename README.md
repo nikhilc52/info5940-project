@@ -1,11 +1,12 @@
-### Names and NetIDs: 
+# Course AIdvisor
+
+### Team
+
 - Aarnav Arni (aa2992)
 - Hope Best (hmb95)
 - Nikhil Chinchalkar (nsc49)
 - Zhalae Daneshvari (zwd3)
 - Shaurya Hemrajani (sh2786)
-
----
 
 We use OpenAICodex (v0.169.0) with ChatGPT 6 Luna (varying degrees of effort) as our AI Coding Agent. As instructed in the handout, we use the AI-DLC version (v1.0.1).
 
@@ -21,24 +22,66 @@ The required agent retrieves evidence from the course roster, CU Reviews, and pr
 
 The finished product will plan multiple semesters of personalized course selections using current class rosters, course reviews, and major/minor requirements. It will ask about student interests, offer evidence-grounded placement exams, and support career-oriented course planning. It combines public-data APIs with hosted Gemma inference, citations, and deterministic checks so recommendations remain grounded in Cornell sources. The product focuses on undergraduate programs and can be adapted to other colleges with suitable public infrastructure. These features build on agentic modeling techniques for tool calls and chatbot interfaces.
 
-#### Hosted model configuration
+## Requirements
 
-The app calls Ollama Cloud `gemma4:31b` over HTTPS. Put your API key in the git-ignored `.env` file (use `.env.example` as a reference), then launch either local FastAPI demo:
+- Python 3.12
+- [`uv`](https://docs.astral.sh/uv/)
+- An Ollama Cloud account and API key for live model-powered interactions. Automated tests and package builds do not require the key.
+
+## Install
+
+From the repository root, synchronize the locked runtime and development dependencies:
+
+```powershell
+uv sync --locked
+```
+
+## Configure hosted Ollama
+
+Copy `.env.example` to `.env`, then replace the placeholder with your Ollama Cloud API key. `.env` is ignored by Git; do not commit or put the key in browser code.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+The configured model is Ollama Cloud `gemma4:31b`; no local model download is needed. The app reads `OLLAMA_API_KEY` on the server. Each demo binds to `127.0.0.1:8765`, so run only one at a time.
+
+## Run the app
+
+Start the Class Roster demo:
 
 ```powershell
 uv run --env-file .env python -m aidvisor.ui.class_roster_demo
 ```
 
-Or launch the Programs of Study shell:
+Or start the Programs of Study demo:
 
 ```powershell
 uv run --env-file .env python -m aidvisor.ui.programs_of_study_demo
 ```
 
-The demos bind to `127.0.0.1:8765`; run only one at a time. `uv run` does not automatically pass an arbitrary `.env` file to the app unless you specify `--env-file`. Never put the key in source control or browser code. The interface discloses hosted processing, and requests include only task-relevant academic context. Browser session content is transient in process memory and is cleared when the conversation ends, the page closes, or the server exits.
+Open the local address printed by the server. `--env-file .env` passes the configured key to the server process. Do not run both demos simultaneously; they use the same port.
 
----
+## Run tests and coverage checks
 
-### Collaboration Plan
+The test suite uses mocked model and source interactions; it does not need `OLLAMA_API_KEY` or make live model calls.
+
+```powershell
+uv run pytest --hypothesis-seed=20261212 --cov=shared_contracts_and_public_data_foundations --cov=aidvisor.planning --cov=aidvisor.agent --cov-branch --cov-report=term --cov-report=json:.coverage-report.json
+uv run python scripts/check_coverage.py .coverage-report.json
+```
+
+The coverage checker enforces the approved 80% line and 70% branch targets for Units 1–3. Unit 4 has no separate numeric coverage target. To build the package, run `uv build`.
+
+## Project records
+
+AI-DLC requirements, user stories, design artifacts, approved code-generation plans, code summaries, and build/test results are documented under [`aidlc-docs/`](aidlc-docs/). The build/test summary distinguishes automated results from checks manually reported.
+
+
+### (Initial) Collaboration Plan
 
 For the collaboration plan towards the mid-semester milestone, the professor has provided us with in-person meeting times during class periods on Tuesday, November 17th, Thursday, November 19th, and Tuesday, November 24th. If the in-class work sessions are not sufficient for completing this part of the project, we will meet on Zoom on Friday, November 20th, at 7pm. We will follow the standard of one member (Nikhil) running the AI-DLC and the group as a collective approving ideas. Regarding the final project, we will meet after every Tuesday class (weekly), in-person (over lunch) to discuss our project and work on completion of our final product. Should these meetings not be enough, we can also meet on Saturdays at 12pm (so a total of two meetings per week), though weekend meetings will be over Zoom. All communication between meetings will be done via an iMessage group chat, which we have set up. Work will be divided equally between members, since most of the project work will be done in joint sessions. That is, work (at least as measured in hours) will be equal. However, if work is done asynchronously, an individual team member will complete one part of the project, followed by the rest of the team members reading over it to ensure standards are met, and everyone is on the same page before continuing to work as a group. This asynchronous work will be partially dependent on weekly availability: if certain members have easier schedules than others during a particular week, they will be the ones completing parts of the project, while the others will be supplementing.
+
+### Collaboration Report
+
+Throughout the implementation process, we followed the standard of one member (Nikhil) running the AI-DLC and the group as a collective approving ideas. Over multiple work sessions on Zoom, he ran the AI-DLC workflow, while sharing his screen for other members to comment and discuss approvals to push the project in the right direction. Hence, as specified before work was divided equally between members, since most of the project work was done in joint sessions. That is, work (at least as measured in hours) was equal. In total, we spent around 20 hours on this project.

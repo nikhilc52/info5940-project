@@ -99,4 +99,5 @@ PBT-06 stateful model testing is applicable to session state but is advisory und
 - `uv build`: passed during this review; both source archive and wheel were produced.
 - Seeded full suite with branch coverage: 148 passed; `scripts/check_coverage.py` passed all Unit 1–3 thresholds at 88.66% / 70.56%, 92.21% / 76.29%, and 84.68% / 70.69% line / branch coverage.
 - Local server smoke check: both FastAPI demo shells returned their expected page and the shared JavaScript asset. A non-credential placeholder satisfied the startup-only key check; no hosted-model request was made.
+- README verification rerun on 2026-12-12: 148 tests passed with the documented seeded pytest command; the coverage checker passed all three unit thresholds; `uv build` created the source archive and wheel.
 - Live Ollama interaction and user-reported browser/security/timing checks were not independently repeated in this review. Their earlier statuses remain labeled user-reported above.

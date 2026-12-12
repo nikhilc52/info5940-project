@@ -2116,3 +2116,10 @@ OK, here's the answer for the approval question:
 **Context**: Parsed all six Python snippets, verified imported symbols and referenced files, and reviewed Markdown whitespace. Examples are illustrative callers of existing code, with their scope stated explicitly. No application/test files changed, no tests or live API requests ran. Security: examples use server-environment credentials and preserve fixed hosts/typed validation; Resiliency is disabled; PBT is N/A to this documentation-only update. Operations remains unstarted.
 
 ---
+
+## Retrospective Conformance Review — README Correction and Verification
+**Timestamp**: 2026-12-12T20:13:23Z
+**AI Response**: "Restored the missing README prerequisites, locked install command, hosted Ollama key/model setup, both launch commands, complete test and coverage commands, coverage thresholds, and package-build command. Updated the approved README plan and build/test summary."
+**Context**: The prior README update record said installation, test, and coverage instructions had been added, but inspection of the tracked README at `HEAD` and its preceding commit showed only model configuration and launch commands. The mismatch was corrected using `pyproject.toml`, `.env.example`, and the generated build/test instructions. The documented seeded pytest command passed (148/148); `scripts/check_coverage.py` passed Unit 1 at 88.66% line / 70.56% branch, Unit 2 at 92.21% / 76.29%, and Unit 3 at 84.68% / 70.69%; `uv build` produced the source archive and wheel. The initial sandboxed `uv` attempts failed only because its interpreter cache was outside the writable workspace; verification succeeded after approved escalation. No application code changed, and no live Ollama request was made.
+
+---
