@@ -28,7 +28,7 @@ The product has two local browser demo shells served by FastAPI. Hosted Ollama C
 - Out-of-scope handling: 100% of out-of-scope test questions get an explicit "cannot answer" response with an advising link, rather than a guess
 - Usability: at least 4 of 5 teammates or test students complete a full advising session without help
 
-These are project targets, not measured product guarantees. The automated suite checks deterministic behavior and maintains an LLM scenario inventory, but it does not score hosted-model quality against these success metrics. Manual browser/model results are recorded as user-reported in Build and Test; the targets are not presented as independently measured results.
+These are project targets, not measured product guarantees. The automated suite checks deterministic behavior with mocked model responses and maintains an LLM scenario inventory; it does not score live-model quality against these success metrics. Mocking keeps CI deterministic and inexpensive. Targeted live-model smoke checks consume the project's limited API budget and can vary between runs. Documented manual browser/model checks verify expected behavior and are recorded as user-reported in Build and Test; the targets are not presented as independently measured results.
 
 ### Target Users and Stakeholders
 

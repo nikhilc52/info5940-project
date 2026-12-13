@@ -203,3 +203,21 @@ Final focused result: 9 passed. Final full result: 157 passed with `--hypothesis
 - [x] Checked the summary for stale counts and verified Markdown whitespace.
 
 Current measured coverage: Unit 1 88.66% line / 70.56% branch; Unit 2 92.21% / 76.29%; Unit 3 84.81% / 70.69%. All three pass the 80% line / 70% branch gate. Operations remains unstarted.
+
+## Live-Model Test Wording — 2026-12-13
+
+- [x] Explain that mocked CI runs are deterministic and inexpensive and that targeted live-model checks consume the limited project API budget and can vary.
+- [x] Distinguish manual expected-behavior smoke checks from measured live-model answer-quality scores across current guidance.
+- [x] Correct stale current references to integration, performance, and security suites.
+- [x] Validate Markdown and whitespace; no application code or tests changed.
+
+Operations remains unstarted.
+
+## Automated Browser Workflows — 2026-12-13
+
+- [x] Added three real Chromium browser tests against the local FastAPI app with a synthetic in-process agent; no hosted-model or public-source calls.
+- [x] Pinned Playwright 1.66.0, updated the lockfile, and added Chromium installation to CI.
+- [x] Updated current testing guidance and the Build and Test Summary.
+- [x] Verified three browser tests, the 160-test seeded full suite, coverage gate, locked dependency sync, package build, dependency audit, and whitespace.
+
+Current measured coverage: Unit 1 88.66% line / 70.56% branch; Unit 2 92.21% / 76.29%; Unit 3 84.81% / 70.69%. All three pass. Live-model answer quality remains outside the automated suite. Operations remains unstarted.

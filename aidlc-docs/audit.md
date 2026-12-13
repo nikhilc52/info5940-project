@@ -2146,3 +2146,25 @@ OK, here's the answer for the approval question:
 **Context**: Documentation and measurement update; no application code or tests changed. The initially sandboxed coverage-check command failed because uv could not write its interpreter cache; the escalated rerun passed. Security Baseline and Property-Based Testing checks were exercised by the full seeded suite; Resiliency Baseline remains disabled. `git diff --check` passed. Operations remains unstarted.
 
 ---
+
+## Live-Model Test Wording
+**Timestamp**: 2026-12-13T23:26:38Z
+**User Input**: "Can you adjust the wording to reflect this? Something along the lines of:
+
+
+
+> Automated tests use mocked model responses so CI stays deterministic and inexpensive. We limit live-model evaluation to separate, targeted runs because those calls incur cost and their outputs can vary. The current automated suite does not establish live-model answer quality, though manual tests verify expected behavior.
+
+We want to be clear that our lack of automated tests is not a lack of care, moreso a funding thing. You should include something along these lines in any documents that apply."
+**AI Response**: "Updated current README, requirements, technical environment, vision, NFR, test instructions, and Build and Test Summary wording to state that mocked CI runs remain deterministic and inexpensive, targeted live-model calls consume a limited project API budget and vary, and manual smoke checks verify expected behavior without producing answer-quality metrics. Corrected stale references to the dedicated integration, local performance, and security suites."
+**Context**: Documentation-only clarification. Manual smoke results remain user-reported and distinct from automated quality metrics. Security Baseline: accurate test boundary and credential handling claims retained. Property-Based Testing: N/A to wording-only changes. Resiliency Baseline: disabled. No application code or tests changed or rerun. Markdown and whitespace checks passed. Operations remains unstarted.
+
+---
+
+## Automated Browser Workflows
+**Timestamp**: 2026-12-13T23:39:58Z
+**User Input**: "Can you add that?"
+**AI Response**: "Added three real Chromium browser tests for both FastAPI shells with a synthetic in-process agent, covering chat and follow-up rendering, citations, bounded errors, session reset, and quiz scoring without Ollama or public-source calls. Pinned Playwright 1.66.0, added matching Chromium installation to CI, and updated current testing guidance. All three browser tests and the full 160-test suite pass; the Unit 1–3 coverage gate, locked sync, package build, and dependency audit pass."
+**Context**: User authorized automated browser end-to-end coverage after discussing the fake-agent approach. The tests use synthetic data and bind the app to loopback. Security Baseline: no credential use or external source calls, safe bounded response handling retained. Property-Based Testing: N/A for fixed browser workflow examples; the full seeded suite passed. Resiliency Baseline: disabled. The CI workflow is configured but was not run remotely in this turn. `git diff --check` passed. Operations remains unstarted.
+
+---

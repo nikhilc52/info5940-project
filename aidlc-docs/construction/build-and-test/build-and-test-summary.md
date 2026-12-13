@@ -6,7 +6,7 @@ Measured with the full seeded suite and branch coverage on 2026-12-13:
 
 | Check | Result |
 |---|---|
-| Full automated suite | **157 passed, 0 failed** |
+| Full automated suite | **160 passed, 0 failed**, including 3 browser tests |
 | Unit 1 | **88.66% line / 70.56% branch — pass** |
 | Unit 2 | **92.21% line / 76.29% branch — pass** |
 | Unit 3 | **84.81% line / 70.69% branch — pass** |
@@ -22,10 +22,10 @@ uv run python scripts/check_coverage.py .coverage-report.json
 ## Scope and Limits
 
 - The coverage numbers above apply to Units 1–3. Unit 4 has no approved numeric coverage target.
-- The full suite includes 4 request-level and cross-layer integration tests, 4 HTTP security tests, and 1 local ASGI performance measurement, alongside the existing unit tests. The performance test records latency without a pass/fail threshold.
-- These tests use synthetic data and mocked network/model interactions. Browser rendering, live public-source retrieval, hosted-model timing, and penetration testing were not measured in this run.
-- The user previously reported passing manual browser, hosted-model, security, and timing checks without per-check evidence or elapsed-time measurements. Those reports are separate from the automated results above.
-- The previously verified package build, locked dependency sync, and `pip-audit` are not part of this coverage rerun. The local project package is skipped by pip-audit because it is not published on PyPI.
+- The full suite includes 3 real Chromium browser tests, 4 request-level and cross-layer integration tests, 4 HTTP security tests, and 1 local ASGI performance measurement, alongside the existing unit tests. The performance test records latency without a pass/fail threshold.
+- Automated tests use synthetic data and mocked model/source responses so CI remains deterministic and inexpensive. The browser suite checks both real page shells with a fake agent. Live-model checks are limited to separate, targeted manual runs because each call consumes the project's limited API budget and model outputs can vary. The automated suite does not establish live-model answer quality; live public-source retrieval, hosted-model timing, and penetration testing were not measured in this run.
+- Documented manual browser and hosted-model smoke tests check expected behavior and were reported as passing by the user. No per-scenario evidence or elapsed-time measurements were supplied, so these reports are separate from the automated results above and do not establish model-quality rates.
+- Locked dependency sync, package build, and `pip-audit` passed after the Playwright addition. The local project package is skipped by pip-audit because it is not published on PyPI.
 
 ## Extension Compliance
 

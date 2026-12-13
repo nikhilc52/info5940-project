@@ -55,6 +55,7 @@
 | httpx | 0.28.1 | HTTP client | Used by the roster, CU Reviews, and Ollama Cloud chat client, with timeouts and mockable requests |
 | curl_cffi | 0.17.1 | Catalog HTTP client | Retrieves allow-listed Cornell catalog pages using the project's configured browser impersonation; catalog parsing remains deterministic |
 | pytest | 9.2 | Unit and integration testing | Standard Python test runner, with fixtures for mocked API responses |
+| Playwright | 1.66.0 | Browser test tooling | Drives both local FastAPI page shells in headless Chromium with a fake agent; development-only dependency |
 
 ### Preferred Libraries
 
@@ -69,7 +70,7 @@
 | Library | Reason | Alternative |
 |---------|--------|-------------|
 | Standalone `requests`, aiohttp | Additional general-purpose HTTP clients would split mocking and error handling | `httpx` for JSON APIs and the fixed hosted-model endpoint; `curl_cffi` for Cornell catalog HTML retrieval |
-| Selenium, Playwright | Browser automation is slow and brittle for these source adapters | `curl_cffi` with Beautiful Soup for catalog HTML; typed HTTP clients for supported APIs |
+| Selenium for public-source retrieval | Browser automation is unnecessary for these source adapters | `curl_cffi` with Beautiful Soup for catalog HTML; typed HTTP clients for supported APIs. Playwright is used only for local UI tests. |
 | OpenAI, Anthropic, or other hosted-LLM SDKs | Unplanned vendor lock-in or API key spending is not allowed | Fixed-host Ollama Cloud requests through `httpx` |
 | unittest (as the test runner), nose | Mixed test styles make tests harder to read and maintain | pytest |
 
@@ -148,35 +149,35 @@ Only these local components and external endpoints may be used without approval.
 | Test Type | Required | Coverage Target | Tooling |
 |-----------|----------|----------------|---------|
 | Unit Tests | Yes | 80% line and 70% branch coverage for deterministic Units 1–3 code; Unit 4 has no separate numeric target | pytest, pytest-cov, `scripts/check_coverage.py` |
-| Cross-Module Checks | Present within the unit suites; no dedicated integration suite | Adapter, orchestration, planning, session, and HTTP-boundary behavior covered selectively; no claim that every tool is exercised end to end | pytest; `respx`/HTTPX mocks and scripted model responses |
-| End-to-End Tests | Manual smoke checks only; no automated browser/hosted-agent E2E suite | Documented Unit 4 UI flows and browser behavior | Manual browser review with configured hosted Ollama Cloud `gemma4:31b`; HTTP-boundary unit tests use ASGI transport |
+| Cross-Module Checks | Dedicated integration suite plus selected unit-suite checks | Typed source result through fixed-tool dispatch to plan validation; in-process session, chat, and quiz workflows with a fake agent; no claim that every tool is exercised end to end | pytest; `tests/integration/`, `respx`/HTTPX mocks, and scripted model responses |
+| End-to-End Tests | Automated local browser workflows with a fake agent; targeted manual hosted-model checks | Both Unit 4 page shells, chat, citations, quiz, reset, and bounded errors; no automated live-model answer-quality claim | `tests/browser/` with Playwright Chromium and FastAPI; manual browser review with configured hosted Ollama Cloud `gemma4:31b` |
 | LLM Scenario Inventory | Yes; inventory only | Maintain at least 15 scenario descriptions. The automated check verifies inventory size and representative categories; it does not evaluate model responses or calculate success metrics. | pytest inventory check in `tests/unit3/test_local_model_scenarios.py` |
 | Contract Tests | No | Not applicable. There are no inter-service APIs. External API response shapes are checked with fixtures and Pydantic models | Pydantic |
-| Performance Tests | Manual timing only; no automated timing or load-test suite | Quick lookups and quiz generation under 30 seconds; full plans under 180 seconds on a typical team laptop | Documented manual timing checks |
-| Security Checks | Yes | Automated input/tool validation and credential/error redaction checks, plus documented manual web-boundary and data-handling review. No dedicated prompt-injection test or secret-scanning tool is present. | pytest; manual steps in `aidlc-docs/construction/build-and-test/security-test-instructions.md`; `pip-audit` for dependency vulnerabilities |
+| Performance Tests | Local-only automated timing plus targeted manual hosted timing; no load-test suite | Local median/p95 reporting without a pass/fail threshold; manual checks against hosted-operation budgets | `tests/performance/`; documented manual timing checks |
+| Security Checks | Yes | Dedicated HTTP-boundary regression suite plus input/tool validation and credential/error redaction checks; documented manual data-handling review. No dedicated prompt-injection test or secret-scanning tool is present. | `tests/security/`, other pytest checks, manual security instructions, and `pip-audit` |
 
 ### Unit Testing Standards
 - **Coverage Minimum**: 80% line coverage and 70% branch coverage for deterministic code (tool wrappers, validators, etc.). LLM output quality is not measured by coverage; the current project has a scenario inventory and manual smoke checks, but no automated hosted-model evaluator.
 - **Mocking Policy**: Mock external dependencies: the Ollama client and all HTTP calls to Cornell and CU Reviews. Do not mock internal logic such as the requirement matcher or plan validator.
 - **Naming Convention**: Files are `test_<module>.py` and functions are `test_<unit>_<behavior>_<condition>`, for example `test_check_prerequisites_flags_missing_course`.
-- **Test Location**: Tests are organized under `tests/unit1/` through `tests/unit4/`; recorded public source responses are under `tests/fixtures/public_sources/`.
+- **Test Location**: Unit tests are under `tests/unit1/` through `tests/unit4/`; dedicated suites are under `tests/browser/`, `tests/integration/`, `tests/performance/`, and `tests/security/`. Recorded public source responses are under `tests/fixtures/public_sources/`.
 
 ### Integration Testing Standards
-- **Scope**: Existing unit suites cover source adapters with mocked HTTP, orchestration with scripted model responses, deterministic planning, and selected Unit 4 session/HTTP boundaries. They do not form a dedicated integration suite or demonstrate every tool end to end.
-- **Environment**: Automated tests run locally without live credentials; external HTTP is mocked with `respx`/HTTPX and model responses are scripted. The separate manual Unit 4 smoke checks use hosted Ollama Cloud when configured.
+- **Scope**: The dedicated `tests/integration/` suite checks a typed source result through fixed-tool dispatch into deterministic validation and in-process Unit 4 chat/quiz/session workflows. Unit suites also cover source adapters with mocked HTTP, orchestration with scripted model responses, and planning. The tests do not demonstrate every tool end to end.
+- **Environment and cost**: Automated tests run locally without live credentials; external HTTP is mocked with `respx`/HTTPX and model responses are scripted. This keeps CI deterministic and inexpensive. Live-model checks are separate, targeted manual runs because each call consumes the project's limited API budget and outputs can vary. The automated suite does not establish live-model answer quality.
 - **Data Management**: Fixtures in `tests/fixtures/` hold recorded roster responses, CU Reviews responses, and sample program requirements. Fixtures are version-controlled, contain only public data, and are refreshed deliberately, not automatically. Tests do not share mutable state.
 
 ### End-to-End Testing Standards
-- **Automated coverage**: `tests/unit4/test_web_boundary.py` checks selected HTTP/session security boundaries using ASGI transport. It is not a full UI or hosted-agent end-to-end test.
-- **Manual coverage**: Follow the Unit 4 smoke scenarios in `aidlc-docs/construction/build-and-test/integration-test-instructions.md`. From manual testing, these documented browser/hosted-model checks passed.
-- **Data-testid Requirements**: Not applicable.
+- **Automated coverage**: `tests/browser/` runs headless Chromium against the real local FastAPI server with a fake agent, covering both page shells and core chat/quiz/session behavior. `tests/integration/` checks in-process API workflows; `tests/unit4/test_web_boundary.py` checks selected HTTP/session security boundaries using ASGI transport. None of these tests call the hosted model.
+- **Manual coverage**: Follow the Unit 4 smoke scenarios in `aidlc-docs/construction/build-and-test/integration-test-instructions.md`. The user reports that these browser/hosted-model checks passed; this checks expected behavior without producing per-scenario quality scores.
+- **Data-testid Requirements**: Stable selectors on the chat, reset, quiz, and submit controls support browser automation.
 
 ### LLM Evaluation Testing Standards
 - **Scenario inventory**: The current 19-case checklist is in `tests/unit3/test_local_model_scenarios.py`. Ordinary pytest checks that at least 15 descriptions exist and that quiz-evidence and advisory non-interference topics are represented; it does not call Ollama.
-- **Evaluation status**: There is no hosted-model evaluator, structured per-scenario prompt/expected-result dataset, or automated metric scoring in the repository. Manual hosted-model smoke checks are documented in the integration instructions; from manual testing, these have all be tested and pass.
+- **Evaluation status**: There is no hosted-model evaluator, structured per-scenario prompt/expected-result dataset, or automated metric scoring in the repository. Targeted live-model smoke checks are documented in the integration instructions and reported as passing by the user. They verify expected behavior but do not establish measured answer-quality rates; limiting live calls reflects the project's API budget and output variability.
 
 ### Security Testing Standards
-- **Automated checks present**: Tests cover invalid/unregistered tool calls, typed request/argument validation, and sanitization/redaction of provider or dispatch error details. These checks are not a prompt-injection test or a comprehensive secret-exposure audit.
+- **Automated checks present**: `tests/security/` covers Host/Origin rejection, body/schema bounds, expired sessions, processing locks, and loopback launch configuration. Unit tests also cover invalid/unregistered tool calls and sanitization/redaction of provider or dispatch error details. These checks are not a prompt-injection test or a comprehensive secret-exposure audit.
 - **Manual checks**: Follow `aidlc-docs/construction/build-and-test/security-test-instructions.md` for runtime boundaries, data handling, and visible error/log behavior.
 - **Dependency audit**: The GitHub Actions workflow runs `pip-audit` against locked dependencies. This does not scan the repository for embedded secrets.
 - **Not present**: There is no dedicated prompt-injection test, automated secret scanner, or penetration-test suite.
@@ -184,7 +185,7 @@ Only these local components and external endpoints may be used without approval.
 ### Performance Testing Standards
 - **Baseline Requirements**: Lookups under 30 seconds and full multi-semester plans under 180 seconds on a typical team laptop
 - **Test Scenarios**: Manual timing checks for a quick lookup, quiz generation, and full plan as described in `aidlc-docs/construction/build-and-test/performance-test-instructions.md`. The user reports the checks passed; no elapsed-time measurements are recorded. No load testing is required because the app serves one local user.
-- **Tooling**: Manual timing only. There is no `live_llm` pytest timing marker or automated performance harness.
+- **Tooling**: `tests/performance/` records local in-process median and p95 latency without an approved pass/fail threshold. Hosted-operation budgets are checked manually in targeted runs; there is no `live_llm` pytest timing marker or automated hosted load harness.
 
 ### CI/CD Testing Gates
 The project has no deployment pipeline. 

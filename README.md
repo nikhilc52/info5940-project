@@ -64,7 +64,13 @@ Open the local address printed by the server. `--env-file .env` passes the confi
 
 ## Run tests and coverage checks
 
-The test suite uses mocked model and source interactions; it does not need `OLLAMA_API_KEY` or make live model calls.
+The automated suite uses mocked model and source responses, so CI is deterministic, reproducible, and inexpensive; it does not need `OLLAMA_API_KEY` or make live model calls. Live-model checks are limited to separate, targeted manual runs because each call consumes the project's limited API budget and model output can vary. The automated suite does not establish live-model answer quality. Documented manual smoke tests check expected behavior, with their results recorded separately from automated metrics.
+
+Install the matching Chromium build once before running the full suite or `uv run pytest tests/browser`:
+
+```powershell
+uv run playwright install chromium
+```
 
 ```powershell
 uv run pytest --hypothesis-seed=20261212 --cov=shared_contracts_and_public_data_foundations --cov=aidvisor.planning --cov=aidvisor.agent --cov-branch --cov-report=term --cov-report=json:.coverage-report.json

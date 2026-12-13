@@ -4,7 +4,7 @@
 
 - Python 3.12
 - `uv` installed
-- Development dependencies synchronized with `uv sync --locked`, including pinned `pytest-cov`
+- Development dependencies synchronized with `uv sync --locked`, including pinned `pytest-cov` and Playwright; install Chromium with `uv run playwright install chromium` before the full suite
 - `OLLAMA_API_KEY` in a git-ignored `.env` file for live model interactions; package build and automated tests do not require it
 - Network access only when resolving uncached locked dependencies or calling live sources/model endpoints
 

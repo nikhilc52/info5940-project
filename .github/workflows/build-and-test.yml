@@ -24,6 +24,8 @@ jobs:
           cache-dependency-glob: uv.lock
       - name: Synchronize locked dependencies
         run: uv sync --locked
+      - name: Install Chromium for browser tests
+        run: uv run playwright install --with-deps chromium
       - name: Run tests with reproducible Hypothesis seed
         run: uv run pytest --hypothesis-seed=20261212 --cov=shared_contracts_and_public_data_foundations --cov=aidvisor.planning --cov=aidvisor.agent --cov-branch --cov-report=term --cov-report=json:.coverage-report.json
       - name: Enforce deterministic unit coverage targets
