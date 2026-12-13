@@ -5,6 +5,7 @@
 - Project: info5940-project
 - Project type: Greenfield
 - Current stage: Build and Test is complete and approved; hosted Unit 3 NFR revision approvals are reconciled; Operations is intentionally not started at the user's direction
+- Current testing update: automated integration, local performance, and security suites added on 2026-12-13; Operations remains unstarted.
 - Scope: Develop a locally run Course AIdvisor as defined in the approved requirements and execution plan.
 - Rule details resolved to: aidlc-rules/aws-aidlc-rule-details/ (standard paths absent).
 
@@ -185,3 +186,20 @@ The user-reported GitHub Actions and manual browser/model/security/timing result
 - [x] Restore six examples with actual module paths and explicit illustrative scope.
 - [x] Parse every Python snippet and check referenced source/test paths before writing.
 - [x] Review the final documentation diff, validate imported symbols, and record completion.
+
+## Automated Quality Tests — 2026-12-13
+
+- [x] Add request-level integration tests using synthetic data and a fake agent.
+- [x] Add HTTP security regression tests for boundary controls and launcher configuration.
+- [x] Add a local ASGI performance measurement with median and p95 reporting; no hosted timing assertion or concurrent load test.
+- [x] Update test instructions, run focused and full suites, and check the diff.
+
+Final focused result: 9 passed. Final full result: 157 passed with `--hypothesis-seed=20261212`. The final local performance sample reported median 3.21 ms and p95 5.45 ms across 30 in-process chat requests; these are observations, not an approved target. No browser end-to-end, hosted-model, live public-source, or penetration tests were run. Operations remains unstarted.
+
+## Final Coverage Summary — 2026-12-13
+
+- [x] Reran the full 157-test suite with the seeded CI coverage command and the per-unit coverage gate.
+- [x] Replaced repeated historical snapshots in the Build and Test Summary with one current result table.
+- [x] Checked the summary for stale counts and verified Markdown whitespace.
+
+Current measured coverage: Unit 1 88.66% line / 70.56% branch; Unit 2 92.21% / 76.29%; Unit 3 84.81% / 70.69%. All three pass the 80% line / 70% branch gate. Operations remains unstarted.

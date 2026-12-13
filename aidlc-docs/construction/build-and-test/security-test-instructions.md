@@ -17,9 +17,11 @@ Verify the local FastAPI boundary against the approved limited Security Baseline
 
 ## Automated Test Coverage and Limits
 
+- `uv run pytest tests/security` exercises foreign Host/Origin rejection, CORS absence, body and schema limits, unknown/expired sessions, the agent lock, and loopback single-worker launch settings.
 - `tests/unit3/test_tool_registry.py` covers invalid or unregistered tool calls and bounded/sanitized dispatch failures.
 - `tests/unit3/test_ollama_client.py` covers provider-error credential redaction and bounded error details.
 - `tests/unit4/test_web_boundary.py` covers selected HTTP/session security boundaries, including security headers, disabled API documentation, missing-session rejection, and foreign-Origin rejection.
-- No dedicated prompt-injection test, repository secret scanner, or penetration-test suite is present. The manual checks above do not replace those absent test types.
+- `tests/integration/test_web_workflows.py` checks bounded agent failures and that the quiz response and scored result do not expose the answer key.
+- No dedicated prompt-injection test, repository secret scanner, browser DOM security test, or penetration-test suite is present. The automated checks do not replace those absent test types or a manual browser review.
 
 The user reports that all documented manual/browser security checks passed; this is recorded separately from automated test results. Per-check evidence was not supplied for this run.

@@ -1,44 +1,31 @@
 # Build and Test Summary
 
-## Results
+## Current Results
+
+Measured with the full seeded suite and branch coverage on 2026-12-13:
 
 | Check | Result |
 |---|---|
-| Locked dependency sync | Passed with `uv sync --locked` |
-| Package build | Passed; source archive and wheel created under `dist/` |
-| Automated tests | 148 passed, 0 failed (`python -m pytest --hypothesis-seed=20261212` with branch coverage) |
-| Unit 4 tests | 5 passed; session invariants and FastAPI security boundary covered |
-| Unit 1 coverage | **88.66% line / 70.56% branch — meets target** |
-| Unit 2 coverage | **92.21% line / 76.29% branch — meets target** |
-| Unit 3 coverage | **84.68% line / 70.69% branch — meets target** |
-| Dependency audit | Passed; no known vulnerabilities in scanned dependencies |
-| GitHub Actions workflow | **Passed (user-reported successful run)** |
-| Whitespace check | Passed with `git diff --check` |
-| Manual browser, hosted-model, security, and timing checks | **Passed (user-reported completion)** |
-| Automated load testing | Not required; Technical Environment specifies no load testing for a single-user local app |
+| Full automated suite | **157 passed, 0 failed** |
+| Unit 1 | **88.66% line / 70.56% branch — pass** |
+| Unit 2 | **92.21% line / 76.29% branch — pass** |
+| Unit 3 | **84.81% line / 70.69% branch — pass** |
+| Coverage gate | **Pass**; minimum 80% line and 70% branch for each unit |
 
-The dependency audit initially reported `lxml 6.0.2` as vulnerable (fixed version `6.1.0`). The direct dependency and lockfile were updated to `lxml 6.1.0`; the subsequent audit found no known vulnerabilities. The local project package itself was skipped by pip-audit because it is not published on PyPI.
+Commands used:
 
-## Build Artifacts
+```powershell
+uv run pytest --hypothesis-seed=20261212 --cov=shared_contracts_and_public_data_foundations --cov=aidvisor.planning --cov=aidvisor.agent --cov-branch --cov-report=term --cov-report=json:.coverage-report.json
+uv run python scripts/check_coverage.py .coverage-report.json
+```
 
-- `dist/info5940_course_aidvisor_foundations-0.1.0.tar.gz`
-- `dist/info5940_course_aidvisor_foundations-0.1.0-py3-none-any.whl`
+## Scope and Limits
 
-## Test Coverage and Limits
-
-- The expanded full suite passed: 148 tests, 0 failures. New Unit 3 tests cover successful and rejected quiz generation, retrieval/composition paths, source metadata extraction, quick-lookup synthesis and fallbacks, and full-plan validation/recovery behavior.
-- New `tests/unit4/test_sessions.py` uses generated 256-bit base64url tokens to check session isolation, idle expiry, and clear behavior with shrinking enabled and deterministic generation.
-- New `tests/unit4/test_web_boundary.py` checks required HTML security headers, disabled docs/OpenAPI, missing-session rejection, and foreign-Origin rejection through an ASGI transport without making hosted model calls.
-- Hosted-agent chat and quiz flows have no automated end-to-end test. The user reports completing all documented manual checks, including browser/live-model workflows, security checks, and manual timing checks, with all checks passing. No per-check evidence or elapsed-time measurements were supplied, so these are recorded as user-reported results rather than independently verified results.
-- Approved deterministic-code targets are at least 80% line and 70% branch coverage for Units 1–3. All three units meet target: Unit 1 88.66% / 70.56%; Unit 2 92.21% / 76.29%; Unit 3 84.68% / 70.69%. The coverage checker passes.
-- `pytest-cov` is pinned in the development dependencies. `scripts/check_coverage.py` and the GitHub Actions workflow enforce each unit's line/branch targets.
-
-## Integration, Performance, and Security
-
-- No dedicated integration-test directory or automated load-test harness exists. Full-suite tests exercise cross-module contracts. The user reports that the documented browser smoke scenarios and manual timing checks passed; these were not independently rerun for this update.
-- The user reports that the GitHub Actions workflow successfully ran. Its configured gates are locked dependency sync, the seeded full suite and coverage gate, package build, and pinned pip-audit.
-- Automated load testing was deemed unnecessary by the approved [Technical Environment](../../inception/requirements/technical-environment.md), which states that the app serves one local user. Manual timing checks were reported as passing above.
-- `pip-audit` reported no known vulnerabilities after the lxml update.
+- The coverage numbers above apply to Units 1–3. Unit 4 has no approved numeric coverage target.
+- The full suite includes 4 request-level and cross-layer integration tests, 4 HTTP security tests, and 1 local ASGI performance measurement, alongside the existing unit tests. The performance test records latency without a pass/fail threshold.
+- These tests use synthetic data and mocked network/model interactions. Browser rendering, live public-source retrieval, hosted-model timing, and penetration testing were not measured in this run.
+- The user previously reported passing manual browser, hosted-model, security, and timing checks without per-check evidence or elapsed-time measurements. Those reports are separate from the automated results above.
+- The previously verified package build, locked dependency sync, and `pip-audit` are not part of this coverage rerun. The local project package is skipped by pip-audit because it is not published on PyPI.
 
 ## Extension Compliance
 
@@ -74,15 +61,6 @@ The dependency audit initially reported `lxml 6.0.2` as vulnerable (fixed versio
 
 PBT-06 stateful model testing is applicable to session state but is advisory under the selected partial enforcement mode. The current tests check generated invariants rather than random command sequences against a separate reference model.
 
-## Overall Status
-
-- **Build:** Passed
-- **Automated tests:** Passed (148/148)
-- **Coverage:** Passed for all approved targets — Unit 1 88.66% line / 70.56% branch; Unit 2 92.21% / 76.29%; Unit 3 84.68% / 70.69%
-- **Manual checks:** User reports all documented browser/hosted-model, security, and timing checks passed; details are recorded as user-reported
-- **Dependency audit:** Passed after upgrading `lxml` to `6.1.0`
-- **Operations:** Not started, per the user's explicit instruction
-
 ## Generated Instructions and Workflow
 
 - `build-instructions.md`
@@ -92,12 +70,3 @@ PBT-06 stateful model testing is applicable to session state but is advisory und
 - `security-test-instructions.md`
 - `.github/workflows/build-and-test.yml`
 - `scripts/check_coverage.py`
-
-## Retrospective Conformance Verification — 2026-12-12
-
-- `uv sync --locked`: passed during this review.
-- `uv build`: passed during this review; both source archive and wheel were produced.
-- Seeded full suite with branch coverage: 148 passed; `scripts/check_coverage.py` passed all Unit 1–3 thresholds at 88.66% / 70.56%, 92.21% / 76.29%, and 84.68% / 70.69% line / branch coverage.
-- Local server smoke check: both FastAPI demo shells returned their expected page and the shared JavaScript asset. A non-credential placeholder satisfied the startup-only key check; no hosted-model request was made.
-- README verification rerun on 2026-12-12: 148 tests passed with the documented seeded pytest command; the coverage checker passed all three unit thresholds; `uv build` created the source archive and wheel.
-- Live Ollama interaction and user-reported browser/security/timing checks were not independently repeated in this review. Their earlier statuses remain labeled user-reported above.

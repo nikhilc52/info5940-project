@@ -18,6 +18,7 @@ packages = ["src/shared_contracts_and_public_data_foundations", "src/aidvisor"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+markers = ["performance: local-only measurement without a pass/fail latency target"]
 
 [tool.uv]
 package = true

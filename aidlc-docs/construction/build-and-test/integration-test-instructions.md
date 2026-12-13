@@ -6,7 +6,7 @@ Verify the typed integration from Unit 1 data/source contracts through Unit 2 de
 
 ## Automated Checks
 
-The repository has no dedicated `tests/integration` directory. Run the full existing suite with `uv run pytest`; inspect the test names and results to distinguish cross-module coverage from isolated unit coverage. The suite does not replace end-to-end browser validation of Unit 4.
+Run `uv run pytest tests/integration`. The suite uses synthetic data, a fake agent, and in-process ASGI transport. It checks both UI shells and static asset responses, session lifecycle and multi-turn context, bounded agent failures, quiz creation, hidden answer keys, scoring, and invalid submissions. A separate cross-layer test checks typed source results and citation provenance through fixed-tool dispatch into deterministic plan validation. `uv run pytest` also includes these checks. This does not cover browser rendering, live public-source retrieval, or hosted-model behavior.
 
 ## Manual Unit 4 Smoke Scenarios
 
@@ -20,4 +20,4 @@ Then repeat with `uv run --env-file .env python -m aidvisor.ui.programs_of_study
 
 For each shell, verify page load and static assets, hosted-processing disclosure, session creation, a simple catalog lookup with citations, a multi-turn follow-up, quiz rendering/submission without key disclosure, reset behavior, collapsed source details, and visible bounded error behavior. Verify the transcript/composer layout and that no activity panel appears. Do not use real student data.
 
-The repository currently has no automated Unit 4 end-to-end integration tests. The user reports that all manual scenarios above passed. These user-reported outcomes are recorded separately from automated test counts; per-scenario evidence was not supplied for this run.
+The repository still has no automated browser end-to-end test. The user reports that the manual scenarios above passed; these outcomes remain separate from automated results, and per-scenario evidence was not supplied for that run.

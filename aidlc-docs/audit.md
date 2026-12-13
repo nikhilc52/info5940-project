@@ -2123,3 +2123,26 @@ OK, here's the answer for the approval question:
 **Context**: The prior README update record said installation, test, and coverage instructions had been added, but inspection of the tracked README at `HEAD` and its preceding commit showed only model configuration and launch commands. The mismatch was corrected using `pyproject.toml`, `.env.example`, and the generated build/test instructions. The documented seeded pytest command passed (148/148); `scripts/check_coverage.py` passed Unit 1 at 88.66% line / 70.56% branch, Unit 2 at 92.21% / 76.29%, and Unit 3 at 84.68% / 70.69%; `uv build` produced the source archive and wheel. The initial sandboxed `uv` attempts failed only because its interpreter cache was outside the writable workspace; verification succeeded after approved escalation. No application code changed, and no live Ollama request was made.
 
 ---
+
+## Automated Quality Tests
+**Timestamp**: 2026-12-13T23:05:52Z
+**User Input**: "Can you generate these automated tests, so we have coverage of integration, performance, and security?"
+**AI Response**: "Added synthetic request-level integration workflows, HTTP security regression checks, and a local-only latency measurement. Updated the category test instructions and workflow plan. Focused tests: 8 passed. Full seeded suite: 156 passed. The performance sample observed median 1.08 ms and p95 1.42 ms across 30 in-process requests; it is not a hosted-operation result or an approved threshold."
+**Context**: Existing AI-DLC project; incremental test-only construction and Build and Test update. Security Baseline is limited to prototype controls and applicable HTTP checks passed. Property-Based Testing is partial and existing Hypothesis tests passed in the full seeded suite; new fixed workflow regressions are example-based. Resiliency Baseline is disabled. Operations remains unstarted. Initial sandboxed uv execution failed on interpreter-cache permissions; the focused and full runs succeeded outside the sandbox. No hosted model or public source was called.
+
+---
+
+## Automated Quality Tests — Cross-Layer Follow-Up
+**Timestamp**: 2026-12-13T23:08:51Z
+**AI Response**: "Added a source-contract-to-fixed-tool-to-plan-validation integration test to cover the original Unit 1–3 procedure. Final focused run: 9 passed. Final full seeded run: 157 passed. Updated the test instructions, state, and build summary to reflect the final counts."
+**Context**: This follow-up is part of the same authorized test request. It used synthetic source records and did not call external services. The final focused local HTTP performance sample reported median 3.21 ms and p95 5.45 ms over 30 in-process requests; no pass/fail latency threshold exists. Operations remains unstarted.
+
+---
+
+## Final Coverage Summary
+**Timestamp**: 2026-12-13T23:12:34Z
+**User Input**: "Can you remeasure the coverage results from the Build and Test Summary? We'd like there to just be the final results, not multiple updates which may be confusing to read."
+**AI Response**: "Reran the full seeded suite with branch coverage: 157 passed. The coverage gate passed Unit 1 at 88.66% line / 70.56% branch, Unit 2 at 92.21% / 76.29%, and Unit 3 at 84.81% / 70.69%. Replaced duplicate historical result sections in the Build and Test Summary with one current table and concise limits."
+**Context**: Documentation and measurement update; no application code or tests changed. The initially sandboxed coverage-check command failed because uv could not write its interpreter cache; the escalated rerun passed. Security Baseline and Property-Based Testing checks were exercised by the full seeded suite; Resiliency Baseline remains disabled. `git diff --check` passed. Operations remains unstarted.
+
+---
