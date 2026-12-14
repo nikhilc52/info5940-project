@@ -79,7 +79,7 @@ def test_application_respond_detects_quiz_and_forwards_progress():
             assert request.message == "Make a quiz for me"
             return ConversationTurnResult(status="follow_up", response="Which term?", follow_up="Which term?")
 
-    app = AgentApplication(Orchestrator(), object(), object())
+    app = AgentApplication(Orchestrator(), object())
     result = asyncio.run(app.respond(ConversationSnapshot(), "Make a quiz for me"))
     assert result.follow_up == "Which term?"
 
@@ -90,7 +90,7 @@ def test_application_respond_detects_full_plan_intent():
             assert request.operation == "full_plan"
             return ConversationTurnResult(status="follow_up", response="Which term?", follow_up="Which term?")
 
-    app = AgentApplication(Orchestrator(), object(), object())
+    app = AgentApplication(Orchestrator(), object())
     result = asyncio.run(app.respond(ConversationSnapshot(), "Create a course plan"))
     assert result.status == "follow_up"
 

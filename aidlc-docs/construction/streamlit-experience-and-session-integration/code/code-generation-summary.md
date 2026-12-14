@@ -2,7 +2,7 @@
 
 ## Status
 
-The approved FastAPI replacement for the prior Streamlit implementation has been generated, refined in response to the user's UI review, and explicitly approved. Markdown is rendered safely, there is no student-facing agent activity area, source lists are collapsed disclosures, and the quiz panel scrolls within the assistant card. All 13 plan steps are complete. No tests were added or run during code generation; subsequent Build and Test added Unit 4 boundary/session tests and the final full-suite results are recorded in `../build-and-test/build-and-test-summary.md`.
+The approved FastAPI replacement for the prior Streamlit implementation has been generated, refined in response to the user's UI review, and explicitly approved. Markdown is rendered safely, there is no separate student-facing agent activity area, source lists are collapsed disclosures, and the quiz panel scrolls within the assistant card. All 13 original plan steps are complete. No tests were added or run during original code generation; subsequent Build and Test added Unit 4 boundary/session tests and the final full-suite results are recorded in `../build-and-test/build-and-test-summary.md`.
 
 ## Generated Application Paths
 
@@ -21,7 +21,7 @@ The approved FastAPI replacement for the prior Streamlit implementation has been
 - A fresh 256-bit browser-memory token identifies each tab. Active transcript, context, quiz packet/rubric, sequence, and answers stay in process memory; reset/pagehide, idle expiry, and process exit clear the data.
 - State-changing requests enforce Host/Origin rules and a pre-parse request body limit. One process-wide async lock admits one agent call at a time. FastAPI docs/OpenAPI are disabled.
 - The browser receives safe quiz question/choice data, readiness criteria, and non-key score bands. Assessment answers return through Unit 3 to deterministic scoring; the answer key and item rubric are not serialized. After submission, future chat responses omit the completed quiz so the panel is not reopened; starting a new quiz returns the new quiz normally.
-- Both pages use local assets. Dynamic text is inserted with `textContent`; citation links are host-validated. The chat shows sources/issues and separately labels deterministic validation and advisory planning. It keeps a normal request-in-progress status but no agent activity area or tool progress labels.
+- Both pages use local assets. Dynamic text is inserted with `textContent`; citation links are host-validated. Source links use their own collapsed disclosure. Tool outcomes and deterministic plan metadata use a second collapsed disclosure labeled with measured per-turn work time. Specific uncertainty remains visible. A single animated waiting label polls a session-scoped progress route and describes actual fixed-tool work, such as catalog lookup, term-specific roster search, or course reviews. No separate agent activity area, hidden reasoning, or raw tool arguments are shown.
 - Assistant and user messages support headings, paragraphs, lists, emphasis, inline code, fenced code, blockquotes, and validated HTTPS links through a DOM-only Markdown renderer; model text is never injected as HTML. Source lists start collapsed, and placement quiz contents are bounded by a scrollable panel inside the assistant card.
 - The README contains launch commands and hosted Gemma server-key configuration.
 

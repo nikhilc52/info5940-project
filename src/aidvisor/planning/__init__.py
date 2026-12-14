@@ -2,8 +2,6 @@
 
 from .contracts import (
     AnswerChoice,
-    AdvisoryPlanReviewFinding,
-    AdvisoryPlanReviewResult,
     CourseOption,
     ForbiddenOverlapRule,
     PlanAssemblyRequest,
@@ -35,8 +33,6 @@ from .validation import validate_plan
 
 __all__ = [
     "AnswerChoice",
-    "AdvisoryPlanReviewFinding",
-    "AdvisoryPlanReviewResult",
     "CourseOption",
     "ForbiddenOverlapRule",
     "PlanAssemblyRequest",

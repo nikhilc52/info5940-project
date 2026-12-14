@@ -6,18 +6,18 @@ Unit 2 is implemented in `src/aidvisor/planning/` and is included in the existin
 
 | Module | Responsibility |
 |---|---|
-| `contracts.py` | Immutable, bounded Pydantic requests/results, structured rules, findings, placement quiz/rubric packet, and the separate advisory plan-review result type. |
+| `contracts.py` | Immutable, bounded Pydantic requests/results, structured rules, deterministic findings, and placement quiz/rubric packet. |
 | `mapping.py` | Map explicit structured requirements or caller-confirmed matches; retain unsupported prose matches as unverified proposals. |
 | `validation.py` | Check explicit prerequisite rules (all-of and any-of), forbidden overlaps, structured requirement thresholds, missing evidence, and offering uncertainty. |
 | `planning.py` | Apply targeted add/remove refinements, validate a caller-supplied plan, disclose a partial horizon, and rank only passed alternatives with identical deterministic coverage/constraint signatures. |
 | `sentiment.py` | Categorize all non-empty review text using a small transparent local polarity lexicon; return citations and sample count. |
 | `placement.py` | Grade complete answers against a typed quiz and rubric packet supplied by Unit 3; return an evidence-cited suggested starting course or an unresolved outcome. |
 
-## Deterministic and Advisory Boundaries
+## Deterministic Validation Boundary
 
 - A prose-based catalog proposal is not counted as a satisfied requirement. A group without a supported structured rule or explicit user/advisor confirmation remains unrepresented or uncertain, and advisory proposals are kept separate.
-- Known prerequisite, overlap, or structured requirement violations produce failed validation. Missing or unparseable evidence produces indeterminate status. The advisory result type cannot override this status.
-- Unit 2 does not call Ollama or generate the plan-review findings. Unit 3 owns the local evidence-review call and passes/returns the typed advisory result; Unit 4 owns presentation and active session state.
+- Known prerequisite, overlap, or structured requirement violations produce failed validation. Missing or unparseable evidence produces indeterminate status. Model explanations cannot override this status.
+- Unit 2 does not call Ollama. Unit 3 explains the deterministic result; Unit 4 owns presentation and active session state.
 - Plan assembly operates on caller-supplied courses and constraints. Unit 2 does not invent offerings or run an optimizer. If the requested horizon exceeds the feasible bound, the result identifies omitted semesters and validates only the returned portion.
 - Course alternatives are ranked by stated preferences only when every candidate has passed validation and has identical deterministic requirement and hard-constraint signatures.
 
@@ -31,17 +31,17 @@ The evaluator is deterministic for a given quiz/rubric/answer/evidence packet. I
 
 Sentiment is a coarse category derived locally from all usable review text. The current implementation uses a small explicit word lexicon and a short negation window; it is intentionally simple and does not claim statistical confidence or source-rating equivalence. Every result includes the actual usable-review count and source citations; source ratings, difficulty, and workload are not transformed. Empty or whitespace-only review input returns insufficient data.
 
-These functions do not persist or log student inputs, quiz answers, plans, review content, or reviewer prompt/response content. They make no public-source or model calls. Any Unit 3 logging must follow the approved rule that permits only non-sensitive status and timing metadata.
+These functions do not persist or log student inputs, quiz answers, plans, or review content. They make no public-source or model calls. Any Unit 3 logging must follow the approved rule that permits only non-sensitive status and timing metadata.
 
 ## Tests and Story Coverage
 
 Generated tests are in `tests/unit2/` and use in-memory Unit 1 records, fixed fixtures, and selected deterministic Hypothesis strategies. Coverage includes contracts, structured/prose mapping boundaries, prerequisites, overlaps, requirement thresholds, partial plans, preference ties, sentiment sample sizes, and quiz/rubric grading. Tests were generated but not executed; execution belongs to Build and Test.
 
-Unit 2 supports J1-S2 through J1-S5, J2-S1 through J2-S6, and the local review-sentiment contribution to J3-S1. Unit 3 quiz generation/conversation and evidence review, and Unit 4 UI/session presentation, remain outside this unit.
+Unit 2 supports J1-S2 through J1-S5, J2-S1 through J2-S6, and the local review-sentiment contribution to J3-S1. Unit 3 quiz generation/conversation and Unit 4 UI/session presentation remain outside this unit.
 
 ## Known Limits
 
-- Prose requirements need a separate evidence-bounded advisory interpretation; they are not converted to deterministic satisfaction here.
+- Prose requirements remain uncertain until supported by a structured rule or explicit user/advisor confirmation; they are not converted to deterministic satisfaction here.
 - The polarity lexicon is intentionally small and may return mixed/neutral for text whose sentiment it does not recognize.
 - Planning is bounded and caller-driven; it validates and refines supplied proposals rather than solving all possible course schedules.
 - Performance targets (placement evaluation under 5 seconds and end-to-end planning under 180 seconds) still require measurement in Build and Test on a representative team laptop.

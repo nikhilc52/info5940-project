@@ -6,10 +6,17 @@ import base64
 import httpx
 
 from aidvisor.ui.web.app import create_app
+from aidvisor.ui.web.schemas import AssistantPayload, SafeToolResult
 
 
 def _token() -> str:
     return base64.urlsafe_b64encode(b"t" * 32).rstrip(b"=").decode("ascii")
+
+
+def test_assistant_payload_accepts_more_than_100_completed_tool_results():
+    tools = tuple(SafeToolResult(name="Search Courses", status="completed") for _ in range(101))
+    payload = AssistantPayload(status="completed", tool_results=tools)
+    assert len(payload.tool_results) == 101
 
 
 def test_html_response_has_security_headers_and_docs_are_disabled(monkeypatch):

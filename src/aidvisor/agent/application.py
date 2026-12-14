@@ -17,7 +17,6 @@ from aidvisor.planning.contracts import (
     PlacementQuiz,
     PlanAssemblyRequest,
     PlanValidationRequest,
-    PlanValidationResult,
     RequirementMappingRequest,
     ReviewSentimentRequest,
 )
@@ -27,7 +26,6 @@ from aidvisor.planning.planning import build_or_refine_plan
 from aidvisor.planning.sentiment import score_reviews
 from aidvisor.planning.validation import validate_plan
 from shared_contracts_and_public_data_foundations.catalog.repository import CuratedProgramRepository
-from shared_contracts_and_public_data_foundations.contracts import SourceCitation
 from shared_contracts_and_public_data_foundations.course_models import CourseRecord
 from shared_contracts_and_public_data_foundations.queries import CourseIdentityQuery, CourseQuery
 from shared_contracts_and_public_data_foundations.sources.cornell_roster import search_courses
@@ -39,12 +37,10 @@ from .contracts import (
     ConversationTurnResult,
     ConversationQuizRequest,
     ConversationQuizResult,
-    PlanReviewOutcome,
     QuizGenerationResult,
 )
 from .ollama_client import OllamaClient
 from .orchestrator import ConversationOrchestrator
-from .plan_review import PlanEvidenceReviewer
 from .quiz_generation import PlacementQuizGenerator
 from .tool_registry import FixedToolRegistry, ToolDefinition
 
@@ -78,11 +74,9 @@ class AgentApplication:
         self,
         orchestrator: ConversationOrchestrator,
         quiz_generator: PlacementQuizGenerator,
-        reviewer: PlanEvidenceReviewer,
     ):
         self._orchestrator = orchestrator
         self._quiz_generator = quiz_generator
-        self._reviewer = reviewer
 
     async def respond(
         self,
@@ -127,17 +121,6 @@ class AgentApplication:
             quiz=quiz, answers=answers, course_sequence=course_sequence
         ))
 
-    async def review_plan(
-        self,
-        plan: object,
-        deterministic: PlanValidationResult,
-        evidence: tuple[SourceCitation, ...],
-        remaining_seconds: float,
-    ) -> PlanReviewOutcome:
-        """Run Unit 3's bounded evidence review without changing deterministic status."""
-        return await self._reviewer.review(plan, deterministic, evidence, remaining_seconds)
-
-
 def create_agent_application(
     tool_definitions: tuple[ToolDefinition, ...] | None = None,
     *,
@@ -157,7 +140,6 @@ def create_agent_application(
     return AgentApplication(
         ConversationOrchestrator(local_model, registry),
         quiz_generator,
-        PlanEvidenceReviewer(local_model),
     )
 
 

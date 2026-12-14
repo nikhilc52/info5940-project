@@ -46,23 +46,9 @@ A model-proposed registered tool name and raw argument payload. Before dispatch 
 
 Contains the registered tool identity, typed result or typed failure, completion status, source citations, issues, uncertainty, and any returned deterministic findings. It may preserve valid partial records alongside issues and never fabricates missing content.
 
-## Advisory Review Concepts
+## Plan Validation Concept
 
-### `PlanEvidenceReviewRequest`
-
-Contains only a completed proposed plan, Unit 2 deterministic validation findings, and relevant Unit 1 roster/catalog evidence and citations. It excludes unrelated conversation/profile content, identifiers, review text, and tool instructions.
-
-### `PlanEvidenceReviewFinding`
-
-A bounded advisory concern or evidence gap with a category, concise explanation, reference to supplied evidence/citations or an explicit uncertainty flag, and an affected plan/course/requirement locator when available. It is not a deterministic finding and does not change plan status.
-
-### `PlanEvidenceReviewResult`
-
-Contains zero or more advisory findings and a status such as completed, inconclusive, or unavailable, plus a bounded reason when not completed. It is returned separately from Unit 2 deterministic validation and retains its hosted-model provenance/status.
-
-### `PlanReviewConversationOutcome`
-
-Combines the unchanged deterministic result with separately labeled reviewer findings/status and the student's next choice. If the student agrees to address a concern, the next explicit plan generation/refinement operation produces a new plan version with fresh deterministic validation and review; the prior result remains distinguishable for explanation.
+Unit 3 carries the Unit 2 deterministic validation result alongside the proposed plan and relevant source evidence. It explains findings and uncertainty without changing plan status. A subsequent student-requested revision produces a new plan version and a fresh deterministic validation result.
 
 ## Relationships and Lifecycle
 
@@ -72,9 +58,9 @@ Unit 1 is complete and supplies the typed source adapters, records, queries, and
 
 1. Unit 4 owns the active conversation/session lifecycle and supplies transient context to Unit 3.
 2. A conversation turn may request zero or more validated fixed tools; each call returns a typed result or issue.
-3. Unit 3 combines results into a response while preserving source evidence, uncertainty, and deterministic/advisory separation.
-4. A completed plan review creates one `PlanEvidenceReviewRequest` and one `PlanEvidenceReviewResult`. The original conversation agent presents any concern; no plan mutation occurs until the student agrees to a new planning attempt.
-5. All turn, call, plan, and reviewer content is transient and excluded from logs/persistent storage. Only non-sensitive operational status/timing metadata may be logged.
+3. Unit 3 combines results into a response while preserving source evidence, uncertainty, and deterministic validation status.
+4. A completed plan includes its deterministic validation result. No plan mutation occurs until the student agrees to a new planning attempt.
+5. All turn, call, and plan content is transient and excluded from logs/persistent storage. Only non-sensitive operational status/timing metadata may be logged.
 
 ## Extension Compliance
 

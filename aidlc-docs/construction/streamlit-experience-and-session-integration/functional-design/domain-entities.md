@@ -16,7 +16,7 @@ Transient form state linking the Unit 3 `PlacementQuiz` packet to student-select
 
 ### RenderedAssistantResponse
 
-Presentation of a typed Unit 3 response: readable assistant message, optional structured plan/placement result sections, expandable citations/source issues, uncertainty, and a visible advising handoff when applicable. It preserves deterministic/advisory boundaries and does not invent facts.
+Presentation of a typed Unit 3 response: readable assistant message, optional structured plan/placement result sections, expandable citations/source issues, collapsed elapsed-time work details, uncertainty, and a visible advising handoff when applicable. It preserves deterministic validation status and does not invent facts.
 
 ### DemoLaunch
 

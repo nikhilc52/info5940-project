@@ -1,5 +1,7 @@
 # Unit 3 Functional Design Clarification Questions
 
+> **Historical answers:** Any secondary reviewer discussion below is superseded by the team's 2026-12-14 decision. Deterministic validation is the sole plan check.
+
 Please answer each question by entering the option letter after `[Answer]:`. Choose X and describe a different preference if needed.
 
 ## Question 1

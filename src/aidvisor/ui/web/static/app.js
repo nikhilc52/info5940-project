@@ -106,21 +106,42 @@
     }
     if(list.childNodes.length) { disclosure.append(list); parent.append(disclosure); }
   }
+  const internalCatalogMessages = new Set([
+    "Requirement group exceeded the 8,000-character processing bound and was omitted.",
+    "Requirement group contains language flagged for human review."
+  ]);
+  const isInternalCatalogIssue = issue => issue.source_name === "cornell_programs_catalog" && internalCatalogMessages.has(issue.message);
+  const workLabel = seconds => {
+    if (!Number.isFinite(seconds) || seconds < 0) return "Work details";
+    const total = Math.round(seconds);
+    return `Worked for ${Math.floor(total / 60)}m ${String(total % 60).padStart(2,"0")}s`;
+  };
   function renderResult(result, article) {
     if (!result) return;
     const card = document.createElement("div"); card.className = "result-card";
+    const work = document.createElement("div"); work.className = "work-details";
     for (const tool of result.tool_results || []) {
-      text(card,"h3",`${tool.name}: ${tool.status}`);
-      if (tool.summary) text(card,"p",tool.summary);
+      text(work,"h3",`${tool.name}: ${tool.status}`);
+      if (tool.summary) text(work,"p",tool.summary);
       if (tool.plan) {
-        text(card,"p","The assistant's recommendation is advisory. Deterministic validation is shown separately below.");
-        text(card,"p",`Plan status: ${tool.plan.status[0].toUpperCase()+tool.plan.status.slice(1)} · Deterministic validation: ${tool.plan.validation_status}`);
-        for (const course of tool.plan.courses) text(card,"p",`${course.course_code}${course.title ? ` · ${course.title}` : ""} — semester ${course.semester_index}`,"finding");
+        text(work,"p","The assistant's recommendation is advisory. Deterministic validation is shown separately below.");
+        text(work,"p",`Plan status: ${tool.plan.status[0].toUpperCase()+tool.plan.status.slice(1)} · Deterministic validation: ${tool.plan.validation_status}`);
       }
-      if (tool.assessment) text(card,"p",tool.assessment.rationale);
+      if (tool.assessment) text(work,"p",tool.assessment.rationale);
     }
-    for (const issue of result.issues || []) text(card,"p",`${issue.source_name}: ${issue.message}`,"finding");
-    for (const uncertainty of result.uncertainty || []) text(card,"p",uncertainty,"finding");
+    if (work.childNodes.length) {
+      const disclosure=document.createElement("details"); disclosure.className="work-disclosure";
+      text(disclosure,"summary",workLabel(result.work_duration_seconds));
+      disclosure.append(work); card.append(disclosure);
+    }
+    for (const issue of result.issues || []) {
+      if (!isInternalCatalogIssue(issue)) text(card,"p",`${issue.source_name}: ${issue.message}`,"finding");
+    }
+    for (const uncertainty of result.uncertainty || []) {
+      if (uncertainty !== "Some planning operations could not be completed; review the tool details below.") {
+        text(card,"p",uncertainty,"finding");
+      }
+    }
     appendCitationList(card,result.citations || []);
     if (card.childNodes.length) article.append(card);
   }
@@ -167,10 +188,19 @@
   }
   chatForm.addEventListener("submit",async event=>{
     event.preventDefault(); const value=messageInput.value.trim(); if(!value || busy || !sessionToken) return;
-    setBusy(true); notice.textContent="Reviewing your request…"; const temporary=document.createElement("article"); temporary.className="turn user"; text(temporary,"div","You","turn-label"); const body=document.createElement("div");body.className="message-body";renderMarkdown(body,value);temporary.append(body);transcript.append(temporary); const status=text(transcript,"p","Processing the request…","processing-status");
+    setBusy(true); notice.textContent=""; const temporary=document.createElement("article"); temporary.className="turn user"; text(temporary,"div","You","turn-label"); const body=document.createElement("div");body.className="message-body";renderMarkdown(body,value);temporary.append(body);transcript.append(temporary); const status=text(transcript,"p","Finding relevant course and program sources…","processing-status"); status.setAttribute("role","status"); status.setAttribute("aria-live","polite"); transcript.scrollTop=transcript.scrollHeight;
+    let tracking=true; let pollTimer;
+    const pollProgress=async()=>{
+      try {
+        const response=await fetch("/api/chat/progress",{headers:{"X-Aidvisor-Session":sessionToken}});
+        if(response.ok) { const progress=await response.json(); if(tracking&&progress.status) status.textContent=progress.status; }
+      } catch (_) { /* Keep the last known status if polling fails. */ }
+      if(tracking) pollTimer=setTimeout(pollProgress,350);
+    };
+    pollTimer=setTimeout(pollProgress,300);
     try { const data=await api("/api/chat",{message:value}); renderTranscript(data.transcript); if(data.quiz) renderQuiz(data.quiz); messageInput.value=""; notice.textContent=""; }
-    catch(error) { status.textContent=error.message; notice.textContent=""; }
-    finally { setBusy(false); messageInput.focus(); }
+    catch(error) { status.classList.remove("processing-status"); status.textContent=error.message; notice.textContent=""; }
+    finally { tracking=false; clearTimeout(pollTimer); setBusy(false); messageInput.focus(); }
   });
   quizForm.addEventListener("submit",async event=>{
     event.preventDefault(); if(busy || !sessionToken) return;

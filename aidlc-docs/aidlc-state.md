@@ -134,7 +134,7 @@ Current reconciliation outcome: the design review and upstream edits are complet
 - [x] Confirm current Unit 3 Ollama client and model composition already target hosted `gemma4:31b`; no transport rewrite was needed.
 - [x] Add hosted-processing notice to the current runnable UI and update the model evaluation inventory wording.
 - [x] Document server-side `OLLAMA_API_KEY` configuration and provide a credential-free `.env.example` reference.
-- [x] Add direct formatting for single-tool course lookups and safe tool-status display without exposing hidden reasoning or arguments. A later UI follow-up removed the dedicated agent activity area and tool progress display; ordinary busy status remains.
+- [x] Add direct formatting for single-tool course lookups and safe tool-status display without exposing hidden reasoning or arguments. A later UI follow-up removed the dedicated agent activity area and tool progress display; the 2026-12-14 follow-up added one descriptive waiting label tied to fixed-tool events.
 - [x] Reconcile code summary, plan, state, and audit trail.
 - [x] Review diff and whitespace; tests not run.
 - [x] Follow up on CU Reviews sentiment feedback by mapping the current review `text` field into the typed review record and preserving older text aliases.
@@ -248,3 +248,59 @@ README follow-up: The team requested its original project-description wording be
 - [x] Verified 22 focused orchestrator tests, the 166-test seeded full suite including both browser page shells' clickable-link check, and the Unit 1–3 coverage gate.
 
 Current Unit 3 coverage is 84.91% line / 70.94% branch; Units 1 and 2 remain 88.66% / 70.56% and 92.21% / 76.29%. All pass. The fixed link is rendered by the existing Cornell-allow-listed Markdown link path. Security Baseline is compliant at the selected prototype scope; Property-Based Testing is N/A to this bounded routing change under partial enforcement; Resiliency Baseline is disabled. Operations remains unstarted.
+
+## Agent UI Status and Catalog Diagnostics — 2026-12-14
+
+- [x] Assess the request at minimal requirements and workflow-planning depth for the existing Unit 4 interface.
+- [x] Locate the two catalog diagnostics and the current chat waiting indicator.
+- [x] Hide the two internal catalog diagnostics in the UI while preserving other source findings.
+- [x] Replace the static waiting copy with an updated longer-wait message and a subtle pulse that respects reduced-motion settings.
+- [x] Verify the changed behavior in isolated Chromium and run focused HTTP tests, JavaScript syntax validation, and diff whitespace checks.
+
+The two catalog issues remain in source data and the API response for diagnostics. The UI omits only the exact two messages shown in the screenshot. The waiting text updates after eight seconds; it does not represent a server-reported stage. The isolated Chromium check and six focused HTTP tests passed. The existing live-server browser suite could not bind its fixed port 8765 because another process was using it. Security Baseline is compliant at the selected prototype scope: the DOM still uses text nodes for issue messages, with no new API input or external destination. Property-Based Testing is N/A under partial enforcement because this UI change adds no round-trip or business invariant. Resiliency Baseline is disabled. Operations remains unstarted.
+
+## Plan Output Cleanup — 2026-12-14
+
+- [x] Locate the duplicate plan course rows and generic planning uncertainty in the Unit 4 renderer.
+- [x] Remove those two UI elements while retaining the main plan answer, validation status, specific uncertainty, and citations.
+- [x] Extend the isolated Chromium regression check and verify the updated plan display.
+- [x] Validate JavaScript syntax and diff whitespace.
+
+This is a minimal follow-up to the existing Unit 4 UI. The backend plan result and uncertainty remain intact. Security Baseline is compliant at the selected prototype scope: no API, input, link, or rendering trust boundary changed. Property-Based Testing is N/A under partial enforcement because the change adds no pure function, serialization, or business invariant. Resiliency Baseline is disabled. Operations remains unstarted.
+
+## Tool Call Count Limit Removal — 2026-12-14
+
+- [x] Remove the numeric `tool_calls` count checks in quick lookup and full-plan orchestration.
+- [x] Remove the matching 100-result contract limits so completed calls can reach the UI.
+- [x] Add a regression check for more than 100 valid calls and run focused tests.
+- [x] Reconcile upstream design and NFR documentation, record the decision, and validate the diff.
+
+The functional design, Unit 3 NFR requirements/design, and code summary now explicitly cover unlimited `tool_calls` and accumulated result counts within the existing 30-second quick-lookup or 180-second full-plan deadline. Typed call validation, planning duplicate detection, and missing/non-list field rejection remain. The 29 focused Unit 3/4 tests passed, including 101-call cases in both paths and missing/non-list rejection. `git diff --check` found no whitespace errors. Security Baseline is compliant at the selected prototype scope: fixed tool allowlists and typed arguments remain, with deadline-based work limits. Partial Property-Based Testing is N/A because no serialization pair or domain invariant was added; Resiliency Baseline is disabled. Operations remains unstarted.
+
+## Descriptive Agent Progress — 2026-12-14
+
+- [x] Map validated tool activity to short, specific, safe status labels.
+- [x] Expose current chat progress only to its active in-memory session and update the waiting label while the request runs.
+- [x] Verify tool-specific labels, session isolation, browser behavior, and cleanup with focused tests.
+- [x] Reconcile affected Unit 3/4 documentation, audit the change, and review the diff.
+
+The chat waiting label now reflects fixed-tool events: program catalog lookup, roster term/course search, course reviews, requirement comparison, plan building, quiz generation, and response synthesis. Only allowlist-shaped course codes and roster terms are included; no model reasoning or raw arguments are sent to the browser. A token-scoped, no-store progress route returns the latest label only while the request runs. The earlier opacity animation and reduced-motion behavior remain. Forty focused tests passed, including isolated Chromium, session isolation, and cleanup on success and error; three live-server browser cases were deselected because the fixed test port remains occupied. JavaScript syntax and diff whitespace checks passed. Security Baseline is compliant at the selected prototype scope: token scoping, safe text rendering, no-store responses, and bounded labels preserve the UI boundary. Partial Property-Based Testing is N/A because there is no new inverse operation or documented domain invariant; Resiliency Baseline is disabled. Operations remains unstarted.
+
+## Collapsed Work Details — 2026-12-14
+
+- [x] Record elapsed agent time with each assistant turn's safe result payload.
+- [x] Place tool and plan metadata in a collapsed, accessible disclosure labeled with the elapsed time.
+- [x] Keep citations and actionable uncertainty visible, and verify the layout and timing with focused tests.
+- [x] Reconcile the current UI documentation, audit the change, and review the diff.
+
+The UI now measures each chat turn's agent work time, stores it with the assistant's safe result, and displays tool and plan details under a collapsed native disclosure labeled `Worked for Xm XXs`. Sources remain in their own disclosure, and specific uncertainty stays visible. Nine focused integration, Unit 4, and isolated Chromium checks passed; three live-server browser cases were deselected because the fixed test port remains occupied. JavaScript syntax and diff whitespace checks passed. Security Baseline is compliant at the selected prototype scope: the work duration is non-sensitive timing metadata, and details still use safe text insertion. Partial Property-Based Testing is N/A because no inverse transformation or domain invariant was added; Resiliency Baseline is disabled. Operations remains unstarted.
+
+## Final Upstream Reconciliation and Full Test Run — 2026-12-14
+
+- [x] Inventory active requirements, stories, designs, test guidance, and historical artifacts affected by the UI and planning changes.
+- [x] Remove the secondary Plan Evidence Review requirement from active documents and reconcile dependent language while preserving the audit trail.
+- [x] Make the browser tests run independently of the occupied demo port.
+- [x] Run the complete seeded suite including every browser test and the Unit 1–3 coverage gate.
+- [x] Update the Current Results page with measured counts and coverage, then validate documentation and diff consistency.
+
+The complete seeded suite passed: 174 tests, including all four Chromium browser workflows, with no failures. Unit 1 coverage was 88.66% line / 70.56% branch, Unit 2 was 91.99% / 76.04%, and Unit 3 was 84.95% / 71.85%; all passed the 80% line and 70% branch gate. The package wheel and source distribution built successfully. Active requirements, stories, designs, code summaries, and build guidance now use Unit 2 deterministic validation as the sole plan check. Historical reviewer questions are explicitly superseded; the append-only audit preserves prior decisions. The current results page has these measured values. Security Baseline remains compliant at the selected prototype scope; Resiliency Baseline remains disabled; Property-Based Testing remains partially enforced with seeded Hypothesis tests passing. Operations remains unstarted.

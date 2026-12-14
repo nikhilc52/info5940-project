@@ -47,14 +47,13 @@ All runtime modules remain inside one local FastAPI application process, with ho
 **Responsibilities:**
 
 - Manage multi-turn requests through hosted Ollama Cloud `gemma4:31b` and orchestrate placement quiz delivery/evaluation; expose a fixed registry of narrow tools.
-- Invoke a dedicated Plan Evidence Review Agent through hosted Ollama Cloud `gemma4:31b` for proposed plans, with supplied roster/catalog evidence and deterministic findings; return only evidence-linked advisory concerns or uncertainty without overriding deterministic outcomes. This is a logical agent role in the existing process, not a separately deployed service.
 - Generate 10–15 multiple-choice placement questions designed to take about 10 minutes for someone experienced with the subject, together with a matching key/rubric, using only supplied relevant course-sequence evidence; validate the generated packet against typed contracts before it is delivered. If evidence cannot ground a reliable quiz, disclose the limitation rather than inventing question content.
 - Preserve deterministic findings, source issues, and uncertainty when explaining results; do not invent facts or claim official advising authority.
 - Validate tool names and arguments with typed contracts, dispatch to source/planning capabilities, and return cited structured evidence. Treat user messages, retrieved review text, and model-generated quiz content as untrusted data; keep endpoints outside model control.
 
 **Story coverage:** Supports conversational intake, follow-up, explanation, refinement, and advising handoff across all three journeys, especially J1-S1, J1-S2, J1-S5, J2-S4, J2-S5, J2-S6, J3-S2, J3-S3, and J3-S4.
 
-**Boundary:** Calls hosted Ollama Cloud `gemma4:31b` and in-process application interfaces only. Unit 3 owns quiz question/key/rubric generation and conversational orchestration, but not quiz UI rendering or session persistence, source adapters, deterministic placement scoring or planning rules, or official academic decisions; its plan review remains advisory and evidence-bounded.
+**Boundary:** Calls hosted Ollama Cloud `gemma4:31b` and in-process application interfaces only. Unit 3 owns quiz question/key/rubric generation and conversational orchestration, but not quiz UI rendering or session persistence, source adapters, deterministic placement scoring or planning rules, or official academic decisions. It preserves Unit 2 validation status when explaining a plan.
 
 ## Unit 4: Local FastAPI Web UI and Session Integration
 
@@ -66,7 +65,7 @@ All runtime modules remain inside one local FastAPI application process, with ho
 
 - Collect messages and supported student context; render Unit 3-generated quiz questions and choices, capture answers, and hold the active quiz packet (including its non-displayed answer key and rubric), profile, conversation, and plan only in local session memory; clear state at session end/reset.
 - Connect UI to the agent through fixed typed interfaces.
-- Render deterministic validation results separately from evidence-linked advisory reviewer findings, including unavailable or inconclusive review status.
+- Render deterministic validation status and findings, including indeterminate results and evidence limits.
 - Render course and requirement citations, sentiment labels, plan findings, uncertainty, missing data, and advising handoffs clearly.
 - Avoid exposing internal module boundaries as separate product features and avoid logging or persisting student content.
 

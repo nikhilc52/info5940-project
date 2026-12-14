@@ -24,7 +24,7 @@
 - Provides an accessible HTML chat textbox and submit control. Keep the composer visible while the transcript scrolls independently inside the chat panel.
 - Sends only the new message and minimum typed session context to Unit 3 through the same-origin FastAPI endpoint.
 - Displays a clear hosted-processing disclosure before the first model-powered interaction: task-relevant academic context is processed by Ollama Cloud `gemma4:31b`.
-- Shows a busy state, prevents duplicate submissions, appends each response once, and preserves completed results after failures.
+- Shows animated, task-specific progress during an active request, prevents duplicate submissions, appends each response once, and preserves completed results after failures.
 
 ### Placement Quiz Form
 
@@ -37,7 +37,7 @@
 
 - Displays the assistant message and structured results in a readable hierarchy.
 - Provides an expandable citations/source-issues section beneath each response.
-- Shows deterministic plan checks/status separately from advisory reviewer findings/status.
+- Shows deterministic plan checks/status and tool activity in a collapsed work-details section labeled with measured elapsed time.
 - Clearly presents uncertainty, partial results, unavailable data, and the Cornell advising handoff.
 
 ### Session End/Reset Control

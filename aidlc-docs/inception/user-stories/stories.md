@@ -2,7 +2,7 @@
 
 > **Status:** Generated from the explicitly approved story-generation plan; stories and personas explicitly approved on 2026-11-21.
 
-> **Revision note (2026-12-12):** Final unit designs were reconciled with these stories. They specify prerequisite-scoped, evidence-grounded placement quizzes and a hosted Plan Evidence Review Agent through Ollama Cloud `gemma4:31b`; task-relevant context is disclosed before inference.
+> **Current revision (2026-12-14):** The team removed the separate hosted plan-review requirement. Plan checks use Unit 2 deterministic validation, preserve indeterminate findings, and do not treat model narration as validation. Prerequisite-scoped, evidence-grounded placement quizzes and hosted inference disclosure remain.
 
 Stories are grouped by the three approved MVP journeys and labeled with a primary student persona. The sophomore considering Economics and the ORIE senior now have explicit story coverage within the requirement-checking journey. Each story describes a small student outcome, uses Given/When/Then acceptance scenarios, and traces to approved requirements. Thresholds are retained when the requirements define them. Course, rating, and requirement facts must remain grounded in retrieved or curated sources.
 
@@ -21,6 +21,7 @@ As an incoming student, I want to describe my academic background, goals, and pr
 - **Given** the student starts a session and has not provided a needed detail, **when** the assistant begins intake, **then** it asks focused follow-up questions for major, minors, interests, career goals, completed courses, prior knowledge, and supported preferences before relying on missing information.
 - **Given** the student provides a credit-load, time-of-day, or maximum-difficulty constraint, **when** the assistant records the active profile, **then** it uses that constraint only when corresponding source data supports it and explains any unsupported constraint.
 - **Given** the student ends the local application session, **when** the session is discarded, **then** profile and plan data are not retained for a later session.
+- **Given** a request is in progress, **when** a fixed tool reports its current activity, **then** the page shows a short animated label such as catalog lookup or term-specific course search without exposing raw arguments or reasoning.
 
 ### J1-S2 — Assess placement in a course sequence
 
@@ -52,7 +53,7 @@ As a student exploring data science, I want relevant courses filtered by my inte
 
 As a first-year student pursuing multiple programs, I want a cited plan that connects courses to program requirements so that I can see a plausible path forward.
 
-**Requirements:** FR-11, FR-12, FR-13, FR-14, FR-15, FR-18, FR-24, NFR-01, NFR-02, NFR-03, NFR-15.
+**Requirements:** FR-11, FR-12, FR-13, FR-14, FR-15, FR-18, NFR-01, NFR-02, NFR-03, NFR-15.
 
 **Acceptance criteria:**
 
@@ -62,21 +63,21 @@ As a first-year student pursuing multiple programs, I want a cited plan that con
 - **Given** sufficient source data and student constraints, **when** the assistant generates an MVP plan, **then** it covers no more than four semesters and explains each recommendation using relevant goals, constraints, requirement coverage, course information, and available review data.
 - **Given** the assistant schedules a course in a plan, **when** it assigns the course to a semester, **then** a validated roster record matches that planned term; without matching roster evidence, the course is left unscheduled and the limitation is disclosed. Any future offering pattern is described separately as a cited possibility, not scheduled as a confirmed course.
 - **Given** a proposed plan contains unresolved prerequisite or forbidden-overlap issues, **when** the plan is presented, **then** the assistant flags them and does not label the plan validated.
-- **Given** deterministic checks have evaluated a proposed plan, **when** the hosted Plan Evidence Review Agent examines relevant roster and catalog evidence, **then** it returns any semantic concerns as separate cited advisory findings and cannot override deterministic violations or mark uncertain mappings satisfied.
-- **Given** the hosted model reviewer is unavailable or lacks evidence, **when** the plan is presented, **then** the assistant discloses that the advisory review was unavailable or inconclusive and preserves the deterministic result separately.
-- **Given** an evaluated plan is counted against the approved plan-validity target, **when** validity is measured, **then** success requires at least 95% of evaluated plans to pass deterministic checks for machine-checkable prerequisites, forbidden overlaps, and explicitly represented requirement rules; advisory reviewer findings are evaluated separately.
+- **Given** deterministic checks have evaluated a proposed plan, **when** the assistant presents it, **then** it preserves known violations and indeterminate findings and does not treat model narration as proof of validity.
+- **Given** an evaluated plan is counted against the approved plan-validity target, **when** validity is measured, **then** success requires at least 95% of evaluated plans to pass deterministic checks for machine-checkable prerequisites, forbidden overlaps, and explicitly represented requirement rules.
 
 ### J1-S5 — Refine and recheck a plan
 
 As a student, I want to change a course or constraint and ask why an option was chosen so that I can adjust the plan while understanding the trade-offs.
 
-**Requirements:** FR-15, FR-16, FR-18, FR-19, FR-24, NFR-15.
+**Requirements:** FR-14, FR-15, FR-16, FR-18, FR-19, NFR-15.
 
 **Acceptance criteria:**
 
 - **Given** an existing plan, **when** the student swaps a course or changes a supported constraint, **then** the assistant updates the plan and rechecks requirement coverage, prerequisites, and forbidden overlaps.
-- **Given** a plan is revised, **when** deterministic checks and the hosted Plan Evidence Review Agent rerun, **then** the response separates machine-check results from model-generated advisory concerns and cites the evidence for each concern.
+- **Given** a plan is revised, **when** the affected deterministic checks rerun, **then** the response shows the updated validation status and any unresolved findings without treating the explanation as a second validation result.
 - **Given** the student asks why a course was recommended, **when** the assistant explains, **then** it ties the rationale to the student's stated goals, constraints, requirement coverage, and available cited source data.
+- **Given** an answer includes tool outcomes or plan checks, **when** the student views the result, **then** those details appear in a collapsed disclosure labeled with measured work time, sources have their own disclosure, and specific uncertainty remains visible outside the collapsed details.
 
 ### J1-S6 — Keep academic planning transient and limited
 
@@ -124,13 +125,13 @@ As an upperclassman, I want to explore an additional minor alongside my current 
 
 As an upperclassman, I want candidate courses compared by requirement coverage, interests, and review constraints so that I can choose among next steps.
 
-**Requirements:** FR-03, FR-06, FR-08, FR-09, FR-12, FR-14, FR-15, FR-18, FR-24, NFR-15.
+**Requirements:** FR-03, FR-06, FR-08, FR-09, FR-12, FR-14, FR-15, FR-18, NFR-15.
 
 **Acceptance criteria:**
 
 - **Given** multiple courses can address a remaining requirement, **when** the assistant presents options, **then** it explains requirement coverage and uses stated interests and supported review constraints to compare them.
 - **Given** a candidate has a prerequisite problem, forbidden overlap, or unavailable offering data, **when** the option is presented, **then** the issue or limitation is explicit and the option is not represented as validated.
-- **Given** requirement prose or plan context may reveal a semantic mismatch that deterministic rules cannot resolve, **when** the hosted Plan Evidence Review Agent examines the plan with supplied catalog and roster evidence, **then** it reports a cited concern or uncertainty without treating its conclusion as deterministic proof.
+- **Given** requirement prose or plan context cannot be resolved by explicit rules, **when** the assistant compares options, **then** it labels the match indeterminate and does not count it as satisfied.
 
 ### J2-S4 — Understand rationale and adjust options
 
@@ -160,14 +161,14 @@ As a non-technical sophomore considering an Economics major, I want to compare m
 
 As a senior majoring in Operations Research and Information Engineering (ORIE), I want to compare my completed courses with represented ORIE requirements and identify apparent gaps so that I can prepare focused questions before seeking official graduation clearance.
 
-**Requirements:** FR-01, FR-02, FR-11, FR-12, FR-13, FR-14, FR-15, FR-18, FR-19, FR-20, FR-22, FR-24, NFR-01, NFR-02, NFR-03, NFR-15.
+**Requirements:** FR-01, FR-02, FR-11, FR-12, FR-13, FR-14, FR-15, FR-18, FR-19, FR-20, FR-22, NFR-01, NFR-02, NFR-03, NFR-15.
 
 **Acceptance criteria:**
 
 - **Given** the senior enters completed ORIE coursework, **when** the assistant maps progress against available curated ORIE requirements, **then** it lists requirements apparently satisfied and remaining with citations for every factual requirement claim.
 - **Given** a course may satisfy multiple requirements, have a substitution, or cannot be matched confidently, **when** progress is summarized, **then** the assistant flags the uncertain mapping and does not count it as verified satisfaction.
 - **Given** one or more apparent requirements remain and sufficient source data exists, **when** the assistant proposes next steps, **then** it prioritizes feasible courses within the remaining horizon, schedules only offerings with roster evidence for their planned terms, checks known prerequisites and forbidden overlaps, and states when offering or policy data is unavailable.
-- **Given** a proposed ORIE plan passes deterministic checks, **when** the hosted Plan Evidence Review Agent finds a possible requirement mismatch, **then** the assistant presents the concern and its catalog citation separately and does not imply official degree clearance.
+- **Given** a proposed ORIE plan has indeterminate requirement coverage, **when** the assistant presents the deterministic findings, **then** it cites available catalog evidence, keeps the uncertainty explicit, and does not imply official degree clearance.
 - **Given** the senior asks whether they have officially completed the ORIE major or will graduate, **when** the assistant responds, **then** it does not issue a degree audit or graduation decision and directs the student to Cornell academic advising for official confirmation.
 
 ## Journey 3: Student Explores a Course and Hits the Edge of the Product
@@ -228,7 +229,7 @@ These targets apply to evaluating the product across the journey stories; they a
 | Measure | Acceptance target | Requirement |
 |---|---|---|
 | Course grounding | 100% of courses named in a response exist in retrieved roster data | NFR-01 |
-| Plan validity | At least 95% of evaluated plans pass deterministic checks for machine-checkable prerequisites, forbidden overlaps, and explicitly represented requirement rules; advisory model findings remain separate | NFR-02 |
+| Plan validity | At least 95% of evaluated plans pass deterministic checks for machine-checkable prerequisites, forbidden overlaps, and explicitly represented requirement rules | NFR-02 |
 | Citations | 100% of factual claims about courses, requirements, and ratings include a source | NFR-03 |
 | Tool selection | Appropriate tool selected and called for at least 95% of evaluated test queries | NFR-04 |
 | Responsiveness | Simple lookups under 30 seconds; full multi-semester plans under 180 seconds on a typical team laptop | NFR-05 |

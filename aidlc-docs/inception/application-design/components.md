@@ -11,18 +11,16 @@ The design describes a local FastAPI application process, static browser fronten
 - Purpose: Serve the local chat experience and hold the active student's profile, conversation, plan, and quiz secrets in process memory.
 - Demo presentation: provide two fixed-size, purely local decorative shells, one modeled on the Cornell Class Roster Fall 2026 Browse page and one on the Cornell Programs of Study page. Both host the same chat textbox and use the same hosted model/application backend. Their page controls are static decoration; neither loads Cornell pages or data at runtime, and responsive layout is not required.
 - Responsibilities: Collect goals and supported constraints; ask for missing information; render the Unit 3-generated placement quiz as a multi-turn interaction; capture answers in active session memory and show the resulting suggested starting point and rationale, citations, uncertainty, and advising handoffs; clear state when the session ends.
-- The plan view displays deterministic validation and advisory model-review findings as distinct result sections, including whether the advisory review was unavailable or inconclusive.
+- The plan view displays deterministic validation status and findings, including indeterminate results when source evidence is insufficient.
 - Interfaces: `GET /` serves the selected static page; `POST /api/chat` accepts a bounded typed message/context request and returns typed results; `POST /api/placement/*` serves the typed quiz/assessment interactions; `POST /api/session/end` clears the active session.
 - Boundary: Bind only to `127.0.0.1`; browser requests are same-origin and host/origin-checked. Student profile and plan remain in local process memory, expire after 30 minutes idle, and are cleared on reset/end. Never write them to files, logs, databases, browser storage, or cross-session stores. Send only task-relevant context to Ollama Cloud for inference; public-source queries contain only minimum lookup parameters.
 
 ### Agent Service and Fixed Tool Registry
 
 - Purpose: Coordinate the hosted Ollama Cloud `gemma4:31b` model, multi-turn conversation, and capability selection.
-- Responsibilities: Build model context; offer a fixed registry of narrowly scoped tools; validate arguments with Pydantic; route calls through application services; generate evidence-grounded placement questions and a matching answer key/rubric through hosted Ollama Cloud `gemma4:31b`, validate the quiz packet, conduct its multi-turn delivery, and pass completed answers to the Unit 2 placement evaluator; make a separate hosted model-review pass over proposed plans using only the plan, deterministic findings, and supplied roster/catalog evidence; return structured advisory findings with evidence references; explain findings and limitations without overstating certainty; treat user and review text as untrusted.
+- Responsibilities: Build model context; offer a fixed registry of narrowly scoped tools; validate arguments with Pydantic; route calls through application services; generate evidence-grounded placement questions and a matching answer key/rubric through hosted Ollama Cloud `gemma4:31b`, validate the quiz packet, conduct its multi-turn delivery, and pass completed answers to the Unit 2 placement evaluator; explain deterministic plan findings and source limitations without overstating certainty; treat user and review text as untrusted.
 - Interfaces: respond(snapshot: SessionSnapshot, message: str) -> AssistantResponse; list_tools() -> Sequence[ToolDefinition]; dispatch_tool(name: str, arguments: Mapping[str, object]) -> ToolResult.
 - Boundary: Calls hosted Ollama Cloud `gemma4:31b` only. It does not decide official academic eligibility, override deterministic findings, or invent missing facts.
-
-The Plan Evidence Review Agent is a dedicated logical reviewer role within Unit 3. Unit 3 sends its bounded request to hosted Ollama Cloud `gemma4:31b` through the fixed model client. Its semantic findings are advisory and separate from deterministic plan validation; it cannot override known violations or turn an uncertain requirement mapping into a satisfied result. The reviewer role has no tool dispatch or arbitrary network access.
 
 ### Cornell Roster Adapter
 
@@ -60,7 +58,7 @@ The Plan Evidence Review Agent is a dedicated logical reviewer role within Unit 
 
 - Purpose: Deterministically check a proposed semester plan against available course and requirement data.
 - Responsibilities: Check represented coverage, known prerequisites, forbidden overlaps, and other approved constraints supported by validated data; return findings and evidence; never label unresolved violations as validated.
-- Boundary: Reports machine-checkable outcomes only. Semantic model-review findings are carried separately and never replace deterministic checks.
+- Boundary: Reports machine-checkable outcomes and explicit indeterminate findings when evidence is insufficient. Model narration never replaces deterministic checks.
 - Interface: validate_plan(request: PlanValidationRequest) -> PlanValidationResult.
 
 ### Planning Orchestrator

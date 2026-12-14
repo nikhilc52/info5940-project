@@ -2,14 +2,14 @@
 
 ## Current Results
 
-Measured with the full seeded suite and branch coverage on 2026-12-13 after the advising handoff correction:
+Measured with the full seeded suite and branch coverage on 2026-12-14 after the UI, tool-call, and plan-validation reconciliation:
 
 | Check | Result |
 |---|---|
-| Full automated suite | **166 passed, 0 failed**, including 3 browser tests |
+| Full automated suite | **174 passed, 0 failed**, including 4 browser tests |
 | Unit 1 | **88.66% line / 70.56% branch — pass** |
-| Unit 2 | **92.21% line / 76.29% branch — pass** |
-| Unit 3 | **84.91% line / 70.94% branch — pass** |
+| Unit 2 | **91.99% line / 76.04% branch — pass** |
+| Unit 3 | **84.95% line / 71.85% branch — pass** |
 | Coverage gate | **Pass**; minimum 80% line and 70% branch for each unit |
 
 Commands used:
@@ -17,16 +17,17 @@ Commands used:
 ```powershell
 uv run pytest --hypothesis-seed=20261212 --cov=shared_contracts_and_public_data_foundations --cov=aidvisor.planning --cov=aidvisor.agent --cov-branch --cov-report=term --cov-report=json:.coverage-report.json
 uv run python scripts/check_coverage.py .coverage-report.json
+uv build
 ```
 
 ## Scope and Limits
 
 - The coverage numbers above apply to Units 1–3. Unit 4 has no approved numeric coverage target.
-- The full suite includes 3 real Chromium browser tests, 4 request-level and cross-layer integration tests, 4 HTTP security tests, and 1 local ASGI performance measurement, alongside the existing unit tests. The performance test records latency without a pass/fail threshold.
+- The full suite includes 4 real Chromium browser tests, 5 request-level and cross-layer integration tests, 4 HTTP security tests, and 1 local ASGI performance measurement, alongside the existing unit tests. The performance test records latency without a pass/fail threshold.
 - Unit 3 now returns a fixed Cornell College Academic Advising link for known unsupported or official-decision requests. Six focused examples cover five handoff categories and an ordinary supported requirement question; no hosted model call is needed for the fixed handoff. The browser suite also checks that the URL renders as a clickable link in both page shells.
 - Automated tests use synthetic data and mocked model/source responses so CI remains deterministic and inexpensive. The browser suite checks both real page shells with a fake agent. Live-model checks are limited to separate, targeted manual runs because each call consumes the project's limited API budget and model outputs can vary. The automated suite does not establish live-model answer quality; live public-source retrieval, hosted-model timing, and penetration testing were not measured in this run.
 - Documented manual browser and hosted-model smoke tests check expected behavior and were reported as passing by the user. No per-scenario evidence or elapsed-time measurements were supplied, so these reports are separate from the automated results above and do not establish model-quality rates.
-- Locked dependency sync, package build, and `pip-audit` passed after the Playwright addition. The local project package is skipped by pip-audit because it is not published on PyPI.
+- Package build and the coverage gate passed on 2026-12-14. Locked dependency sync and `pip-audit` passed in the earlier Playwright run; they were not repeated for this source-only change. The local project package is skipped by pip-audit because it is not published on PyPI.
 
 ## Extension Compliance
 

@@ -2220,3 +2220,98 @@ We want to be clear that our lack of automated tests is not a lack of care, more
 **Context**: The provided Cornell page was verified live. The browser's existing Cornell-host allow-list renders the fixed Markdown URL. No README change was made; the team's current edits there remain untouched. The initial sandboxed coverage-check rerun hit uv interpreter-cache permissions, and the approved escalated rerun passed. Security Baseline is compliant at the selected prototype scope; partial Property-Based Testing adds no new blocking obligation for this bounded routing change; Resiliency Baseline is disabled. Operations remains unstarted.
 
 ---
+
+## Agent UI Status and Catalog Diagnostics
+**Timestamp**: 2026-12-14T17:50:07Z
+**User Input**: "# Files mentioned by the user:
+
+## codex-clipboard-3aa4ba25-6418-4ab4-957e-0ff1c60b5f9c.png: C:/Users/nikhi/AppData/Local/Temp/codex-clipboard-3aa4ba25-6418-4ab4-957e-0ff1c60b5f9c.png
+Image attachment: true
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+There's a couple UI changes we'd like to make. One:
+
+The screenshot text shows a couple debugging messages that we'd like to remove from the UI of the product. Can you get rid of them?
+
+Two: can you make "Processing request" a more fitting description of what the Agent is doing? It can be updated as the agent makes progress. Also, can you give it a small animation to make the page non-static? Something like a fade in or out should be good.
+<image name=[Image #1] path="C:\Users\nikhi\AppData\Local\Temp\codex-clipboard-3aa4ba25-6418-4ab4-957e-0ff1c60b5f9c.png">"
+**AI Response**: "Updated the Unit 4 chat UI to omit the two exact internal catalog messages, show 'Reviewing your question…' followed by 'Still working on your answer…' after eight seconds, and pulse the waiting text with reduced-motion support. Added an isolated Chromium regression check. JavaScript syntax validation, the isolated browser test, and six focused HTTP tests passed. The pre-existing live-server browser suite could not bind port 8765 because it was occupied."
+**Context**: Existing AI-DLC project, minimal requirements and workflow planning, focused Unit 4 UI implementation. Other source findings remain visible. Security Baseline compliant at selected prototype scope; partial Property-Based Testing N/A to this UI behavior; Resiliency Baseline disabled. Operations remains unstarted.
+
+---
+
+## Plan Output Cleanup
+**Timestamp**: 2026-12-14T17:56:13Z
+**User Input**: "# Files mentioned by the user:
+
+## codex-clipboard-6044c9e3-e364-4c31-81d7-99b08a3417cc.png: C:/Users/nikhi/AppData/Local/Temp/codex-clipboard-6044c9e3-e364-4c31-81d7-99b08a3417cc.png
+Image attachment: true
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+Can you remove these other debugging UI elements from the plan output:
+
+
+<image name=[Image #1] path="C:\Users\nikhi\AppData\Local\Temp\codex-clipboard-6044c9e3-e364-4c31-81d7-99b08a3417cc.png">"
+**AI Response**: "Removed the duplicate semester-course rows and the generic planning-operations warning from the plan result card. The main plan answer, deterministic validation label, specific uncertainty, and citations remain visible. The isolated Chromium regression check and JavaScript syntax check passed."
+**Context**: Minimal follow-up to the existing Unit 4 interface. Security Baseline compliant at selected prototype scope; partial Property-Based Testing N/A to the UI change; Resiliency Baseline disabled. Operations remains unstarted.
+
+---
+
+## Planning JSON Error Explanation
+**Timestamp**: 2026-12-14T18:00:13Z
+**User Input**: "Can you generate me a 4-semester plan, starting in Fall 2025, that makes progress towards the CS Minor? I'd like to take a class in AI as well.\
+\
+Gemma's planning JSON has a missing, non-list, or oversized `tool_calls` field. No response content was logged.
+
+Why is this error message popping up? All of program and search courses tool calls worked correctly."
+**AI Response**: "Explained that the planner validates every successive Gemma reply, including the reply after successful program and course searches. This error means a later parseable JSON object had no `tool_calls` array, a non-array value, or more than 100 entries; the exact case cannot be determined because raw response content is deliberately not logged. The schema is supplied as prompt text, not as an enforced Ollama API format. No application code changed."
+**Context**: Read-only explanation of Unit 3 planning-response validation. Operations remains unstarted.
+
+---
+
+## Tool Call Count Limit Removal
+**Timestamp**: 2026-12-14T18:04:54Z
+**User Input**: "Can you remove the requirement on the number of entries in "tool_calls"? We think that might soften the problem. Update any upstream documents that may be affected by this change, though this should be a simple fix."
+**AI Response**: "Removed the 100-entry checks in quick lookup and full-plan parsing and the matching 100-result agent/UI contract limits. Reconciled Unit 3 functional design, NFR requirements, NFR design, and code summary. Added tests for 101 valid calls in each operation and for continued rejection of missing/non-list `tool_calls`; 29 focused tests passed and diff whitespace passed."
+**Context**: Minimal existing-project Unit 3/4 change. The count ceiling was inconsistent with approved upstream rules forbidding a numeric tool-call cap. Typed validation, duplicate suppression, and end-to-end deadlines still apply. A missing or non-list field still causes an error; removing the count check alone cannot resolve that case. Security Baseline compliant at selected prototype scope; partial Property-Based Testing N/A; Resiliency Baseline disabled. Operations remains unstarted.
+
+---
+
+## Descriptive Agent Progress
+**Timestamp**: 2026-12-14T18:13:17Z
+**User Input**: "Instead of "reviewing your question" or "working on your answer", can you make the messages more descriptive? Something like "checking the catalog" or "searching courses in Fall 2025" or "getting reviews for CS 2110" would be better."
+**AI Response**: "Connected the chat waiting label to actual fixed-tool progress callbacks. Added validated catalog, roster term/course, reviews, requirement, plan, and quiz labels; exposed the current label through a token-scoped, no-store in-memory progress endpoint; and replaced the elapsed-time label update with browser polling during active requests. Updated affected Unit 3/4 current documentation and noted the historical UI-plan supersession. Forty focused tests, JavaScript syntax, and diff whitespace checks passed."
+**Context**: Existing Unit 3/4 UI follow-up. The status does not expose hidden reasoning or raw model/tool arguments. Progress is cleared on completion or error and isolated by session token. Security Baseline compliant at selected prototype scope; partial Property-Based Testing N/A; Resiliency Baseline disabled. Operations remains unstarted.
+
+---
+
+## Collapsed Work Details
+**Timestamp**: 2026-12-14T18:19:29Z
+**User Input**: "# Files mentioned by the user:
+
+## codex-clipboard-dcef806d-5edc-4ad3-a5f8-e13360096a90.png: C:/Users/nikhi/AppData/Local/Temp/codex-clipboard-dcef806d-5edc-4ad3-a5f8-e13360096a90.png
+Image attachment: true
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+Can you make these UI elements under an expandable dropdown item? What you have for sources is a good starting point. You can label it something like "Worked for Xm XXs", for instance.
+<image name=[Image #1] path="C:\Users\nikhi\AppData\Local\Temp\codex-clipboard-dcef806d-5edc-4ad3-a5f8-e13360096a90.png">"
+**AI Response**: "Moved fixed-tool outcomes and plan metadata into a collapsed native disclosure labeled with measured per-turn agent work time. Kept source links in their own disclosure and specific uncertainty visible. Updated Unit 4 requirements/design/code summary and the historical plan follow-up note. Nine focused tests and JavaScript syntax passed; diff whitespace was clean."
+**Context**: Minimal Unit 4 UI follow-up. Work duration is server-measured timing metadata in the safe assistant result and survives transcript redraw. Security Baseline compliant at selected prototype scope; partial Property-Based Testing N/A; Resiliency Baseline disabled. Operations remains unstarted.
+
+---
+
+## Final Upstream Reconciliation and Full Test Run
+**Timestamp**: 2026-12-14T18:59:23Z
+**User Input**: "Ok, as a final check, can you make sure all of these changes are correctly reconciled with upstream documents? This includes user stories, requirements, or other aidlc-docs that this process depends on. Do not edit the README.md.&#x20;
+
+Note that for build and test, be sure to run all the tests, including the browser ones. Then update the existing metrics in the current results page. Also note that we initially had a requirement for a secondary "Plan Evidence Review" result, but we removed this in favor of the existing deterministic validation. You should remove this requirement from any documents that mention it."
+**AI Response**: "Reconciled active requirements, user stories, application and unit designs, code summaries, plans, and build guidance. Retired the secondary plan-review contracts, application wiring, implementation, and reviewer-only tests; Unit 2 deterministic validation is the sole plan check. Preserved earlier question responses as explicitly superseded historical decisions. Made browser tests choose an available loopback port and fixed the synthetic performance stub for the current progress callback. The complete seeded suite passed with 174 tests including four browser workflows. Coverage gate passed: Unit 1 88.66% line / 70.56% branch; Unit 2 91.99% / 76.04%; Unit 3 84.95% / 71.85%. Package build passed. Updated the Current Results section. README.md was not edited."
+**Context**: Final cross-unit reconciliation and Build and Test verification on 2026-12-14. Security Baseline compliant at selected prototype scope; partial Property-Based Testing checks passed; Resiliency Baseline disabled. Operations remains unstarted.
+
+---

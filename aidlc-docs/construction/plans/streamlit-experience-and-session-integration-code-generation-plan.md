@@ -2,6 +2,10 @@
 
 > **Revision (2026-12-12):** This plan supersedes the approved Streamlit implementation plan after the user selected FastAPI. Unit 4 FastAPI NFR Requirements and NFR Design were explicitly approved on 2026-12-12. This detailed Code Generation Plan is now presented for its own approval.
 
+> **Later UI follow-up (2026-12-14):** The original no-progress-label decision below records the approved generation plan at that time. The team subsequently requested one task-specific waiting label driven by safe fixed-tool progress events. There is still no separate activity area or raw tool-argument display.
+
+> **Later result-display follow-up (2026-12-14):** The team subsequently requested tool and plan details in a collapsed disclosure with measured work time. This changes the current display while preserving the historical generation steps below.
+
 ## Plan Status
 
 Approved by the user on 2026-12-12. This plan covers replacing the superseded Streamlit UI with the approved local FastAPI design. Code generation is authorized under this plan.
@@ -33,7 +37,7 @@ Approved by the user on 2026-12-12. This plan covers replacing the superseded St
 | J1-S1, J1-S6 | Chat/session flow, minimal context, per-tab memory, reset/expiry, privacy disclosure, and no student-content persistence/logging. |
 | J1-S2 | Safe quiz question delivery, server-only key/rubric, all-at-once answer form, assessment submission, and score/criteria rendering. |
 | J1-S3, J3-S1, J3-S2 | Course exploration, citation/source presentation, review and sentiment result separation, and interest-aware conversation rendering. |
-| J1-S4, J1-S5, J2-S1–J2-S6 | Typed plan and requirement result presentation, plan state across turns, refinement, uncertainty, and deterministic/advisory separation. |
+| J1-S4, J1-S5, J2-S1–J2-S6 | Typed plan and requirement result presentation, plan state across turns, refinement, uncertainty, and deterministic validation. |
 | J3-S3, J3-S4 | Visible advising handoff, bounded supportive result presentation, and safe partial/error outcomes. |
 
 ## Approved Contracts and Boundaries
@@ -56,7 +60,7 @@ Approved by the user on 2026-12-12. This plan covers replacing the superseded St
 - [x] **Step 5 — Implement quiz and assessment routes.** Added panel sequence/term quiz generation and conversational quiz packet handling. The full quiz/key/rubric/sequence/answers stay server-side; the browser receives only questions/choices and safe readiness criteria/score bands. Complete answers are validated and assessed through Unit 3's deterministic interface. Later chat responses omit a quiz after answers have been submitted; a newly generated quiz is returned normally.
 - [x] **Step 6 — Build the Class Roster shell.** Added the Fall 2026 page with the masthead and right-side filters, assistant in the main Browse area, independently scrolling transcript, and visible composer. Decorative roster controls remain inert.
 - [x] **Step 7 — Build the Programs of Study shell.** Added the registrar header and left navigation decoration, with the shared chat experience in the primary content area. Decorative navigation remains inert.
-- [x] **Step 8 — Implement shared browser behavior and presentation.** Added Web Crypto 32-byte per-tab token generation, same-origin API calls, visible busy/error state and duplicate-submit disablement, transcript/result/citation rendering, chat and panel quiz flows, source issues, separately labeled deterministic/advisory plan results, reset/pagehide cleanup, and safe `textContent` insertion. Added stable `data-testid` attributes. Applied the user's review refinements: safe Markdown rendering, no student-facing activity area or progress labels, collapsed source disclosures, bounded scrolling quiz panel, and a modern local visual layer.
+- [x] **Step 8 — Implement shared browser behavior and presentation.** Added Web Crypto 32-byte per-tab token generation, same-origin API calls, animated task-specific progress and duplicate-submit disablement, transcript/result/citation rendering, chat and panel quiz flows, source issues, deterministic plan results, reset/pagehide cleanup, and safe `textContent` insertion. Added stable `data-testid` attributes. Applied the user's review refinements: safe Markdown rendering, collapsed source disclosures, collapsed work details with elapsed time, bounded scrolling quiz panel, and a modern local visual layer.
 - [x] **Step 9 — Apply approved web security and accessibility design.** Added CSP, HSTS, nosniff, frame, and referrer headers; no remote assets or Cornell browser requests; citation host validation; semantic labeled controls and keyboard access; bounded generic errors and no content logging.
 - [x] **Step 10 — Replace the Streamlit launch/dependency path.** Modified both launch modules for one-worker Uvicorn at `127.0.0.1:8765` and browser launch. Pinned FastAPI `0.167.0` and Uvicorn `0.56.0`, removed Streamlit, regenerated `uv.lock`, and retired the superseded Streamlit app/shell modules after checking imports.
 - [x] **Step 11 — Update user launch/configuration documentation.** Replaced the README's Streamlit run command with both `uv run --env-file .env python -m ...` commands; retained `.env.example` and server-side `OLLAMA_API_KEY` setup; documented one-demo-at-a-time port use.

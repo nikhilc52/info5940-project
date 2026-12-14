@@ -9,7 +9,7 @@ This plan is revised on 2026-12-12 after the user selected FastAPI and supplied 
 - **Unit:** Unit 4 — Local FastAPI Web UI and Session Integration.
 - **Scope:** Two separately launched fixed-size decorative shells, common chat/session presentation, quiz form, result rendering, and session reset.
 - **Dependencies:** Unit 3 local agent; shared typed response/session/quiz contracts; FastAPI/Uvicorn and a transient in-memory session store.
-- **Approved NFR context:** local UI/session handling with task-relevant hosted inference; no student-content persistence/logging; content-free operational metadata only if logged; native accessible widgets; full transcript with no duplicate submission; all-at-once quiz; expandable citations; visible and separate deterministic/advisory results; hosted-processing disclosure; bounded transparent error display.
+- **Approved NFR context:** local UI/session handling with task-relevant hosted inference; no student-content persistence/logging; content-free operational metadata only if logged; native accessible widgets; full transcript with no duplicate submission; all-at-once quiz; expandable citations; deterministic validation results in collapsed work details; hosted-processing disclosure; bounded transparent error display.
 
 ## Execution Steps
 

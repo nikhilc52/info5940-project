@@ -21,7 +21,7 @@
 2. The browser loads local static assets, creates a fresh 256-bit base64url token with `crypto.getRandomValues` for this page instance, and registers it through `POST /api/session/start`. It holds the token only in JavaScript memory; a reload starts a clean session.
 3. A chat request is bounded and validated, checked for same-origin Host/Origin, and admitted only if no other agent call is active in the process.
 4. The handler obtains the session snapshot and invokes Unit 3 once for the new message; hidden quiz key/rubric remain server-side.
-5. Typed results return to the browser, which renders safe text, citations, source limitations, and separate deterministic/advisory sections.
+5. Typed results return to the browser, which renders safe text, citations, source limitations, and collapsed deterministic work details.
 6. Reset deletes the session; idle cleanup deletes sessions after 30 minutes; process exit clears all state.
 
 ## Security and Operational Boundaries

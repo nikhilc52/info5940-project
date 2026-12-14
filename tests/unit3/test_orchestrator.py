@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 import pytest
 from pydantic import BaseModel
 
-from aidvisor.agent.contracts import ConversationTurnRequest, ToolCallResult
+from aidvisor.agent.contracts import ConversationTurnRequest, ToolCallRequest, ToolCallResult
 from aidvisor.agent.ollama_client import OllamaError
-from aidvisor.agent.orchestrator import ConversationOrchestrator
+from aidvisor.agent.orchestrator import ConversationOrchestrator, _tool_progress
 from aidvisor.agent.tool_registry import FixedToolRegistry, ToolDefinition
 from aidvisor.planning.contracts import (
     PlanValidationFinding, PlanValidationResult, PlanningResult,
@@ -74,7 +74,18 @@ def test_no_tool_call_returns_model_answer_and_reports_progress():
         FixedToolRegistry(),
     ).run(ConversationTurnRequest(message="Hello"), on_progress=lambda *event: events.append(event)))
     assert result.status == "completed" and result.response == "Hello."
-    assert events == [("status", "Reviewing your request")]
+    assert events == [("status", "Finding relevant course and program sources…")]
+
+
+@pytest.mark.parametrize(("name", "arguments", "expected"), [
+    ("search_curated_programs", {"query": "CS minor"}, "Checking the Cornell program catalog…"),
+    ("search_courses", {"term": "FA25", "subject": "CS"}, "Searching courses in Fall 2025…"),
+    ("search_courses", {"term": "FA25", "subject": "CS", "number": "2110"}, "Searching for CS 2110 in Fall 2025…"),
+    ("get_course_reviews", {"subject": "CS", "number": "2110"}, "Getting reviews for CS 2110…"),
+    ("get_course_reviews", {"subject": "<script>", "number": "2110"}, "Getting course reviews…"),
+])
+def test_tool_progress_describes_only_validated_identifiers(name, arguments, expected):
+    assert _tool_progress(ToolCallRequest(name=name, arguments=arguments)) == expected
 
 
 def test_model_follow_up_short_circuits_tool_dispatch():
@@ -163,6 +174,40 @@ def test_full_plan_invalid_tool_call_and_non_text_follow_up_are_rejected():
         ScriptedModel(full_plan_response(follow_up=42)), FixedToolRegistry(),
     ).run(ConversationTurnRequest(message="Continue", operation="full_plan")))
     assert bad_follow_up.status == "unavailable" and "non-text `follow_up`" in bad_follow_up.response
+
+
+@pytest.mark.parametrize("tool_calls", [None, {}])
+def test_full_plan_still_rejects_missing_or_non_list_tool_calls(tool_calls):
+    reply = full_plan_response(follow_up=None)
+    if tool_calls is None:
+        del reply["tool_calls"]
+    else:
+        reply["tool_calls"] = tool_calls
+    result = asyncio.run(ConversationOrchestrator(
+        ScriptedModel(reply), FixedToolRegistry(),
+    ).run(ConversationTurnRequest(message="Create plan", operation="full_plan")))
+    assert result.status == "unavailable"
+    assert "missing or non-list `tool_calls`" in result.response
+
+
+@pytest.mark.parametrize("operation", ["quick_lookup", "full_plan"])
+def test_more_than_100_valid_tool_calls_remain_within_deadline(operation):
+    class Arguments(BaseModel):
+        query: str
+
+    calls = [{"name": "lookup", "arguments": {"query": str(index)}} for index in range(101)]
+    if operation == "full_plan":
+        first = full_plan_response(follow_up=None, response="Working", tool_calls=calls)
+        second = full_plan_response(follow_up=None, response="Evidence gathered.")
+    else:
+        first = {"response": "Working", "tool_calls": calls, "follow_up": None}
+        second = {"response": "Evidence gathered.", "tool_calls": [], "follow_up": None}
+    registry = FixedToolRegistry((ToolDefinition("lookup", Arguments, lambda args: {"query": args.query}),))
+    result = asyncio.run(ConversationOrchestrator(ScriptedModel(first, second), registry).run(
+        ConversationTurnRequest(message="Gather evidence", operation=operation)))
+    assert result.status == "completed"
+    assert result.response == "Evidence gathered."
+    assert len(result.tool_results) == 101
 
 
 def test_full_plan_rejects_repeated_call_then_returns_partial_result():

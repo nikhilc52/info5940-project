@@ -27,7 +27,7 @@
 
 1. Render the conversational response first. Place citations, source issues, and detailed supporting provenance in an expandable section beneath the answer to reduce visual clutter. Render each citation as a descriptive clickable link from the typed citation URL; do not rely on model-authored bracketed source labels or inline URLs.
 2. Preserve citations, uncertainty, missing-data notes, and partial-result issues supplied by typed results. Never introduce unsourced course/requirement/rating facts in the UI.
-3. Render deterministic plan validation and advisory Plan Evidence Review results in separate labeled sections. Show unavailable or inconclusive review status explicitly. Advisory findings never change deterministic status.
+3. Render deterministic plan validation as the plan status. Put detailed tool and plan metadata in a collapsed work-details section labeled with measured elapsed time; keep specific uncertainty visible outside it.
 4. Display a clear, visible Cornell academic advising handoff when returned, with the boundary explanation and link together.
 5. For failures/timeouts, preserve and show completed typed results; communicate bounded error/uncertainty and allow the user to continue or retry in a later turn without forcing session reset.
 

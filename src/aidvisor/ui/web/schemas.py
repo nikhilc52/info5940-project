@@ -118,10 +118,11 @@ class SafeToolResult(WebModel):
 
 class AssistantPayload(WebModel):
     status: Literal["completed", "partial", "follow_up", "unavailable"]
+    work_duration_seconds: float | None = Field(default=None, ge=0)
     citations: tuple[SourceCitation, ...] = Field(default=(), max_length=1000)
     issues: tuple[SourceIssue, ...] = Field(default=(), max_length=500)
     uncertainty: tuple[str, ...] = Field(default=(), max_length=100)
-    tool_results: tuple[SafeToolResult, ...] = Field(default=(), max_length=100)
+    tool_results: tuple[SafeToolResult, ...] = Field(default=())
 
 
 class TranscriptEntry(WebModel):
@@ -135,6 +136,10 @@ class ChatResponse(WebModel):
     transcript: tuple[TranscriptEntry, ...] = Field(default=(), max_length=1000)
     result: AssistantPayload
     quiz: QuizView | None = None
+
+
+class ChatProgressResponse(WebModel):
+    status: str | None = Field(default=None, max_length=120)
 
 
 class QuizStartResponse(WebModel):

@@ -94,7 +94,7 @@ Only these local components and external endpoints may be used without approval.
 
 | Service | Approved Use Cases | Constraints |
 |---------|-------------------|-------------|
-| Ollama Cloud API | Hosted `gemma4:31b` for conversation, tool selection, quiz generation, and advisory review | HTTPS to `ollama.com`; API key is server-side only; task-relevant student context may be transmitted |
+| Ollama Cloud API | Hosted `gemma4:31b` for conversation, tool selection, quiz generation, and plan explanation | HTTPS to `ollama.com`; API key is server-side only; task-relevant student context may be transmitted |
 | FastAPI/Uvicorn (local server) | Serve two demo pages and typed chat/quiz endpoints | Bind only to `127.0.0.1`; start from one of two clearly labeled commands; do not enable CORS or expose the server to the LAN |
 | Cornell Class Roster API | Live course data | Public, read-only, no login. Respect rate limits |
 | CU Reviews endpoints (`get-by-info`, `get-reviews`) | Course and instructor ratings and reviews | Public, read-only, no login. |
@@ -173,7 +173,7 @@ Only these local components and external endpoints may be used without approval.
 - **Data-testid Requirements**: Stable selectors on the chat, reset, quiz, and submit controls support browser automation.
 
 ### LLM Evaluation Testing Standards
-- **Scenario inventory**: The current 19-case checklist is in `tests/unit3/test_local_model_scenarios.py`. Ordinary pytest checks that at least 15 descriptions exist and that quiz-evidence and advisory non-interference topics are represented; it does not call Ollama.
+- **Scenario inventory**: The current 19-case checklist is in `tests/unit3/test_local_model_scenarios.py`. Ordinary pytest checks that at least 15 descriptions exist and that quiz-evidence and deterministic-validation topics are represented; it does not call Ollama.
 - **Evaluation status**: There is no hosted-model evaluator, structured per-scenario prompt/expected-result dataset, or automated metric scoring in the repository. Targeted live-model smoke checks are documented in the integration instructions and reported as passing by the user. They verify expected behavior but do not establish measured answer-quality rates; limiting live calls reflects the project's API budget and output variability.
 
 ### Security Testing Standards
@@ -203,7 +203,7 @@ The repository is the source of truth for implementation details. The current pr
 |---|---|
 | Shared contracts and public-source adapters | `src/shared_contracts_and_public_data_foundations/` |
 | Deterministic planning, requirement mapping, validation, placement scoring, and review sentiment | `src/aidvisor/planning/` |
-| Hosted Ollama Cloud client, typed fixed-tool registry, orchestration, quiz generation, and advisory plan review | `src/aidvisor/agent/` |
+| Hosted Ollama Cloud client, typed fixed-tool registry, orchestration, and quiz generation | `src/aidvisor/agent/` |
 | Local FastAPI server, transient session store, static browser shells, and launch modules | `src/aidvisor/ui/web/`, `src/aidvisor/ui/class_roster_demo.py`, and `src/aidvisor/ui/programs_of_study_demo.py` |
 | Automated tests and public-source fixtures | `tests/unit1/` through `tests/unit4/` and `tests/fixtures/public_sources/` |
 
@@ -290,7 +290,7 @@ def check_supplied_plan(payload: dict) -> PlanValidationResult:
     return validate_plan(request)
 ```
 
-The payload contains the planned courses and any supplied prerequisite, forbidden-overlap, structured requirement, and catalog-coverage evidence. The validator returns `failed` for a known violation, `indeterminate` when required evidence is missing or only prose is available, and `passed` when its supplied checks establish no violation or uncertainty. A prerequisite must be completed already or in an earlier semester. The separate hosted Plan Evidence Review Agent cannot overwrite this deterministic result. Generated plans additionally require roster records matching their scheduled terms.
+The payload contains the planned courses and any supplied prerequisite, forbidden-overlap, structured requirement, and catalog-coverage evidence. The validator returns `failed` for a known violation, `indeterminate` when required evidence is missing or only prose is available, and `passed` when its supplied checks establish no violation or uncertainty. A prerequisite must be completed already or in an earlier semester. Model narration cannot overwrite this deterministic result. Generated plans additionally require roster records matching their scheduled terms.
 
 ### 4. Typical Hosted Call: Server Configuration and Prompted JSON
 

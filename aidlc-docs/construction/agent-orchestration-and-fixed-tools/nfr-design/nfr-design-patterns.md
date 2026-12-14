@@ -9,8 +9,7 @@ These patterns realize the Unit 3 NFR Requirements and Functional Design as revi
 ## End-to-End Budget and Deadline Propagation
 
 - Start one monotonic deadline for each timed operation. Use 30 seconds end-to-end for quick lookups and 180 seconds for full-plan turns. Placement quiz generation and packet validation receive 30 seconds after required course-sequence evidence is available; student quiz-taking is excluded.
-- Propagate remaining time through every Unit 3 orchestration step and Unit 1/2 call. Set each call timeout to no more than the remaining parent budget. Do not impose a numeric tool-call count cap; all calls consume the same applicable budget.
-- A Plan Evidence Review call gets a sub-deadline of at most 30 seconds and never extends the enclosing 180-second deadline.
+- Propagate remaining time through every Unit 3 orchestration step and Unit 1/2 call. Set each call timeout to no more than the remaining parent budget. Do not impose a numeric limit on `tool_calls` entries or accumulated tool results; all calls consume the same applicable budget.
 - At deadline expiry, stop waiting for the in-flight call, request cancellation/connection close when supported, start no further calls, and ignore late results after finalizing the response. Preserve completed supported results and disclose incomplete operations. Do not claim the underlying model computation was forcibly terminated if the client cannot guarantee cancellation.
 - Include result assembly in the parent deadline; do not restart the timer between model calls, tools, or response formatting.
 
@@ -25,7 +24,7 @@ These patterns realize the Unit 3 NFR Requirements and Functional Design as revi
 - Expose only registered Unit 1/2 capabilities through a fixed dispatcher. Validate every model-proposed tool name and payload against bounded Pydantic contracts.
 - The model cannot set destination URLs/hosts, execute arbitrary Python/shell, or bypass Unit 1 adapters. Unit 1 alone accesses its approved public HTTPS hosts.
 - Preserve source citations, issues, uncertainty, and partial status through response assembly. Only returned Unit 1/2 evidence supports factual course, requirement, or rating claims.
-- Keep Unit 2 deterministic validation independent of the Plan Evidence Review result; reviewer output is typed and advisory and cannot alter deterministic status.
+- Keep Unit 2 deterministic validation authoritative; model explanations cannot alter its status.
 
 ## Evidence-Grounded Quiz Generation
 
@@ -34,16 +33,14 @@ These patterns realize the Unit 3 NFR Requirements and Functional Design as revi
 - Validate count, bounds, unique question/choice IDs, key references, rubric coverage, sequence course targets, and citations before delivery to Unit 4. Keep the key/rubric hidden from the student. On incomplete, invalid, unsupported, or late output, deliver no partial quiz and disclose unavailability.
 - Unit 4 renders questions and owns active quiz/answer state. Unit 3 submits the completed packet, answers, and sequence evidence to Unit 2 for deterministic scoring. Structural validation does not prove academic correctness. The maintained scenario checklist records grounding and key/rubric topics, but current automated tests do not run hosted evaluations or score these behaviors; manual smoke results are reported separately.
 
-## Plan Evidence Review
+## Plan Validation
 
-- Invoke the logical reviewer once after Unit 2 deterministic plan validation. Its input is limited to the plan, deterministic findings, and relevant supplied roster/catalog evidence; it has no tools or network access.
-- Use a sub-deadline of `min(30 seconds, remaining full-plan budget)`. Do not retry or select another model.
-- Convert output to typed, evidence-linked advisory findings or explicit uncertainty. On timeout, failure, malformed output, or inconclusive review, disclose its status and retain deterministic results. Ignore results arriving after finalization.
+- Unit 2 returns passed, failed, or indeterminate validation with evidence and uncertainty. Unit 3 preserves these results in the response.
 
 ## Failure Mapping and Data Handling
 
 - Map timeout, hosted Ollama Cloud `gemma4:31b` unavailability, malformed tool/model output, invalid calls, and insufficient evidence to explicit typed issues/statuses. User-facing errors omit stack traces, local paths, prompts, and internal details.
-- Preserve completed results when later work fails. A failed quiz generation returns no partial packet; reviewer failure leaves deterministic plan findings intact; source results may remain partial when their contracts allow it.
+- Preserve completed results when later work fails. A failed quiz generation returns no partial packet; deterministic plan findings remain intact; source results may remain partial when their contracts allow it.
 - Keep student messages, profile, plans, quiz/key/rubric/answers, student-bearing tool payloads, and model prompts/results out of persistence and logs. Active session state stays in local memory; only task-relevant context is transmitted to Ollama Cloud. Only non-sensitive status/timing metadata may be logged.
 
 ## Scalability and Availability Applicability

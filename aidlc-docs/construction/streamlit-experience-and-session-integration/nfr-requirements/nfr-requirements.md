@@ -6,7 +6,7 @@ These requirements revise Unit 4's previously approved Streamlit implementation 
 
 ## Performance and Interaction
 
-- No separate UI-rendering latency target is imposed. Preserve the existing Unit 3 budgets: quick lookup and quiz generation under 30 seconds, full plan under 180 seconds, and the approved reviewer sub-budget.
+- No separate UI-rendering latency target is imposed. Preserve the existing Unit 3 budgets: quick lookup and quiz generation under 30 seconds and full plan under 180 seconds.
 - Permit at most one active agent request per FastAPI process. Disable the active submit control while pending; reject any duplicate or concurrent request safely. Show a visible busy state.
 - Submit each new message once with the minimum required typed session context. Keep the full visible transcript in the active in-memory session; pass only the bounded context required by Unit 3.
 - Keep the chat composer visible while the transcript scrolls independently. The Class Roster chat replaces the three notice boxes and fills the Browse area in the main content column; the term/search/filter sidebar remains visible and inert.
@@ -31,10 +31,10 @@ These requirements revise Unit 4's previously approved Streamlit implementation 
 ## Usability and Typed Result Presentation
 
 - Preserve the project acceptance target: at least four of five teammates or test students complete a full advising session without help.
-- Use clear labels, keyboard-operable controls, readable hierarchy, and visible waiting, submitted, validation, and error feedback.
+- Use clear labels, keyboard-operable controls, readable hierarchy, and visible waiting, submitted, validation, and error feedback. During chat requests, show concise task-specific progress based on approved fixed-tool activity, with only validated term/course identifiers and no hidden reasoning or raw tool arguments.
 - Show a clear hosted-processing disclosure before the first model-powered interaction, identifying Ollama Cloud `gemma4:31b` and stating that only task-relevant academic context is sent for inference.
 - Display all quiz questions in one form and allow answers in any order. Never expose the answer key/rubric.
-- Place citations/source issues in a compact expandable section below the main response. Show deterministic validation and advisory review in separate labeled sections; preserve uncertainty and typed partial results.
+- Place citations in a compact expandable section below the main response. Put tool and plan metadata in a separate collapsed work-details disclosure labeled with measured elapsed work time; keep specific uncertainty visible outside it. Show deterministic validation inside the work details and preserve typed partial results.
 - Keep Unit 3 integration in-process through its typed `AgentApplication` facade. Unit 4's HTTP routes do not construct source/planning tools or make Cornell requests.
 
 ## Maintainability and Dependencies

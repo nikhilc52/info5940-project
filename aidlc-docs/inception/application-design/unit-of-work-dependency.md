@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Unit 1: Shared Contracts and Public Data Foundations | Pydantic, fixed approved source configuration, Cornell/CU Reviews/catalog public sources | Typed models, validated course and review records, structured curated requirements, provenance, source issues, coverage reports | Direct Python interfaces; read-only HTTPS at adapters only |
 | Unit 2: Deterministic Planning and Review Analysis | Unit 1 contracts, roster/review records, curated requirement repository | Requirement mappings, plan validation findings, assembled/refined plans, derived sentiment results | Direct typed Python calls |
-| Unit 3: Agent Orchestration and Fixed Tools | Unit 1 course-sequence evidence and contracts; Unit 2 placement evaluator and planning services; hosted Ollama Cloud `gemma4:31b` client | Evidence-grounded placement quiz and key/rubric, validated fixed tool calls, conversation responses with citations and uncertainty, separate advisory plan evidence review | Direct typed Python calls; Ollama Cloud over HTTPS |
+| Unit 3: Agent Orchestration and Fixed Tools | Unit 1 course-sequence evidence and contracts; Unit 2 placement evaluator and planning services; hosted Ollama Cloud `gemma4:31b` client | Evidence-grounded placement quiz and key/rubric, validated fixed tool calls, conversation responses with citations, deterministic plan findings, and uncertainty | Direct typed Python calls; Ollama Cloud over HTTPS |
 | Unit 4: Local FastAPI Web UI and Session Integration | Unit 3 agent interface and shared response/session models from Unit 1 | Student chat workflow, active session state, rendered results and handoffs | Browser-to-Unit 4 same-origin loopback API; direct typed Python calls from Unit 4 to Unit 3 in-process |
 
 ## Capability-Level Dependencies
@@ -15,9 +15,9 @@
 - Unit 1 is complete: its source adapters, typed query/result contracts, validated records, and curated repository are the available capabilities. Unit 3 owns selecting and registering the task-appropriate Unit 1/2 functions as fixed tools for the agent; a single cross-capability retrieval facade is not a Unit 1 deliverable.
 - Unit 2 consumes validated source data and catalog records. Its mapping, validation, and sentiment results are deterministic or locally derived and preserve source evidence.
 - Unit 3 invokes approved services through fixed tools; it does not bypass adapters or replace deterministic findings. For placement, it sends supplied Unit 1 course-sequence evidence and minimum generation context to hosted Ollama Cloud `gemma4:31b`, validates the bounded quiz/key/rubric, then sends completed answers and the packet to Unit 2 for deterministic evaluation.
-- For proposed plans, Unit 3 invokes its dedicated Plan Evidence Review Agent through hosted Ollama Cloud `gemma4:31b` using only the plan, Unit 2 deterministic findings, and relevant Unit 1 roster/catalog evidence. Advisory concerns are returned separately; deterministic results remain authoritative for machine-checkable rules.
+- For proposed plans, Unit 3 preserves Unit 2 deterministic findings and relevant Unit 1 roster/catalog evidence while explaining the plan. It cannot turn an indeterminate mapping into confirmed coverage.
 - Unit 4 calls Unit 3 and renders returned evidence. For placement quizzes, it renders Unit 3-generated questions/choices and holds the quiz packet and answers (not shown to the student) in active session memory; Unit 3 owns quiz generation and orchestration, Unit 2 owns scoring, and Unit 4 owns rendering/session state. Unit 4 does not send that state to public endpoints.
-- Unit 4 presents deterministic validation and advisory review findings separately and clearly labels unavailable or inconclusive advisory review.
+- Unit 4 presents deterministic validation status, findings, and unavailable evidence clearly.
 
 ## Integration Sequence
 

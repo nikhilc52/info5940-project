@@ -28,7 +28,7 @@ The team plans two fixed-size, purely local decorative front-end variants for fi
 - [x] Create the Unit 4 Functional Design plan and dedicated multiple-choice clarification file with `[Answer]:` tags and final Other option.
 - [x] Collect all Unit 4 question answers and check for ambiguity or contradictions; add a clarification file if required. All 13 answers are complete and consistent. Question 4 reset behavior and Question 13 separate launches are reconciled as clearing on end/reset and starting a fresh independent session per launch.
 - [x] Define student interaction flows, rendering behavior, and state transitions, including reset and session-end behavior.
-- [x] Define presentation rules for citations, source limitations, deterministic findings, advisory findings/status, placement outcomes, uncertainty, and handoffs.
+- [x] Define presentation rules for citations, source limitations, deterministic findings, placement outcomes, uncertainty, and handoffs.
 - [x] Define typed Unit 3 integration, error and partial-result behavior, and privacy boundaries without duplicating upstream domain logic.
 - [x] Create `business-logic-model.md`, `business-rules.md`, `domain-entities.md`, and `frontend-components.md` under `aidlc-docs/construction/streamlit-experience-and-session-integration/functional-design/`.
 - [x] Reconcile artifacts with all 16 stories and Unit 1–3 contracts; document extension applicability and validate content.

@@ -15,7 +15,7 @@ from aidvisor.ui.web.app import create_app
 @pytest.mark.performance
 def test_local_chat_boundary_latency(monkeypatch, record_property):
     class ImmediateAgent:
-        async def respond(self, snapshot, message):
+        async def respond(self, snapshot, message, *, on_progress=None):
             return ConversationTurnResult(status="completed", response="Synthetic response")
 
     monkeypatch.setattr("aidvisor.ui.web.app.create_agent_application", ImmediateAgent)

@@ -2,7 +2,7 @@
 
 ## Plan Status
 
-Part 1 — Planning approved by the team on 2026-12-11. The proposed requirements/story revisions and corresponding Unit 2 Functional Design revision for advisory plan review were explicitly approved by the team on 2026-12-11. This document is the single source of truth for Unit 2 Code Generation.
+Part 1 — Planning approved by the team on 2026-12-11. The team retired the secondary reviewer on 2026-12-14; the current Unit 2 scope uses deterministic validation as the sole plan check. This document tracks Unit 2 Code Generation.
 
 ## Unit Context
 
@@ -13,12 +13,12 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 - **Documentation location:** `aidlc-docs/construction/deterministic-planning-and-review-analysis/code/` (Markdown only).
 - **Unit 2 responsibility:** Placement answer evaluation, requirement mapping, deterministic prerequisite/overlap/structured-rule validation, bounded plan assembly/refinement, and local review sentiment.
 - **Stories:** J1-S2, J1-S3, J1-S4, J1-S5, J2-S1 through J2-S6, and J3-S1, as applicable to Unit 2's capability boundary.
-- **Dependencies:** Unit 1 Pydantic contracts, citations, course/review/requirement records, source result states, and read-only active catalog repository. Unit 3 owns conversation/tool orchestration and the hosted Ollama Cloud `gemma4:31b` Plan Evidence Review Agent. Unit 4 owns UI and active session state.
+- **Dependencies:** Unit 1 Pydantic contracts, citations, course/review/requirement records, source result states, and read-only active catalog repository. Unit 3 owns conversation/tool orchestration. Unit 4 owns UI and active session state.
 - **Integration:** Direct typed Python calls in one process. No REST/API layer, database, new source adapter, or separate deployment is part of Unit 2.
 - **Approved stack:** Python 3.12+, Pydantic 2.12, pytest 9.2, uv, and existing Hypothesis 6.148.2 development dependency. Do not add dependencies.
-- **NFR constraints:** Placement evaluation under 5 seconds after answers/evidence are available; complete multi-semester planning under 180 seconds including applicable retrieval and the provisional reviewer call. Reviewer call is Unit 3 scope, invoked once automatically per completed plan review, with no retry and a maximum of 30 seconds within the overall budget. Preserve deterministic results if review is inconclusive/unavailable. No student-content persistence or logging; only non-sensitive status/timing metadata may be logged.
+- **NFR constraints:** Placement evaluation under 5 seconds after answers/evidence are available; complete multi-semester planning under 180 seconds including applicable retrieval and deterministic validation. Preserve deterministic results if later model work is incomplete. No student-content persistence or logging; only non-sensitive status/timing metadata may be logged.
 - **Partial horizon:** If an eight-semester request exceeds feasible bounded work, return a labeled partial plan and explain unprocessed semesters and reasons. Validate only the returned portion; do not imply that the complete requested horizon was validated.
-- **Scope approval:** Requirements/story and Unit 2 Functional Design revisions separating deterministic checks from advisory review were explicitly approved on 2026-12-11. Unit 2 implements the typed `AdvisoryPlanReviewResult` boundary only; Unit 3 implements the Ollama reviewer and Unit 4 presents the result.
+- **Scope approval:** Requirements/story and Unit 2 Functional Design revisions were approved on 2026-12-11. The team's 2026-12-14 decision removed the secondary review boundary and retained Unit 2 deterministic validation.
 
 ## Story Traceability
 
@@ -40,17 +40,17 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 
 ### Step 1 — Confirm Approved Scope and Extend the Existing Package Configuration
 
-- [x] Confirm explicit approval of the proposed requirements/story revision and Unit 2 Functional Design revision for deterministic checks plus advisory review on 2026-12-11.
+- [x] Confirm requirements/story and Unit 2 Functional Design approval on 2026-12-11; reconcile the later deterministic-only decision on 2026-12-14.
 - [x] Add `src/aidvisor/__init__.py` and `src/aidvisor/planning/__init__.py` as the Unit 2 capability package, retaining all Unit 1 files in place.
 - [x] Update `pyproject.toml` package inclusion so both the existing Unit 1 package and the new `aidvisor` package are included; add no dependency.
 - [x] Keep application code in `src/`, tests in `tests/`, and summaries in the Unit 2 `code/` documentation directory.
 
 ### Step 2 — Generate Bounded Unit 2 Contracts
 
-- [x] Create `src/aidvisor/planning/contracts.py` with immutable Pydantic request/result and finding types for mapping, plan validation/assembly/refinement, sentiment, placement assessment, and the separate advisory result.
+- [x] Create `src/aidvisor/planning/contracts.py` with immutable Pydantic request/result and finding types for mapping, plan validation/assembly/refinement, sentiment, and placement assessment.
 - [x] Reuse and type against Unit 1 `CourseRecord`, `ReviewRecord`, `ProgramRequirementRecord`/`RequirementGroup`, `SourceCitation`, `SourceIssue`, and source completeness rather than copying those models.
 - [x] Include explicit status and uncertainty/finding states, citations/provenance, user-entered versus roster-confirmed facts, and bounded inputs/results.
-- [x] Include the separate typed `AdvisoryPlanReviewResult` boundary approved in Unit 2 Functional Design. Do not implement the Unit 3 hosted model reviewer in Unit 2.
+- [x] Retire the separate advisory result type under the 2026-12-14 decision; retain the typed deterministic validation boundary in Unit 2.
 
 ### Step 3 — Implement Deterministic Requirement Mapping
 
@@ -62,7 +62,7 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 
 - [x] Create `src/aidvisor/planning/validation.py` for explicit known prerequisites, forbidden overlaps, and supported structured constraints.
 - [x] Return passed, failed, or indeterminate with exact affected course/rule references and evidence; known unresolved violations cannot pass.
-- [x] Keep semantic prose interpretation outside deterministic validation. Ensure the separate advisory result cannot change deterministic status or make an uncertain match satisfied.
+- [x] Keep semantic prose interpretation outside deterministic validation. Ensure explanations cannot change deterministic status or make an uncertain match satisfied.
 
 ### Step 5 — Implement Bounded Plan Assembly and Refinement
 
@@ -87,7 +87,7 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 ### Step 8 — Generate Selected Property Strategies and Contract Tests
 
 - [x] Create `tests/unit2/strategies.py` with domain-valid Hypothesis strategies for selected pure mapping, validation, placement, planning, and sentiment invariants.
-- [x] Create `tests/unit2/test_contracts.py` for immutable/bounded models, status semantics, provenance, citations, partial-plan disclosure, and deterministic/advisory result separation as approved.
+- [x] Create `tests/unit2/test_contracts.py` for immutable/bounded models, status semantics, provenance, citations, and partial-plan disclosure.
 - [x] Preserve Hypothesis shrinking and reproducible seeds/failure reporting with deterministic strategies; no CI workflow currently exists, so selected CI integration is deferred to Build and Test.
 
 ### Step 9 — Generate Mapping and Validation Tests
@@ -106,22 +106,22 @@ Part 1 — Planning approved by the team on 2026-12-11. The proposed requirement
 
 - [x] Create `aidlc-docs/construction/deterministic-planning-and-review-analysis/code/code-generation-summary.md` describing modules, contracts, deterministic rules, story traceability, privacy/performance constraints, and known limitations.
 - [x] Document direct Unit 1 interface reuse and Unit 3/Unit 4 boundaries. State explicitly that Unit 2 does not implement hosted Ollama orchestration or UI rendering.
-- [x] Describe how partial horizons, unknown evidence, sentiment sample size, placement uncertainty, and any approved advisory result status are exposed.
+- [x] Describe how partial horizons, unknown evidence, sentiment sample size, placement uncertainty, and deterministic result status are exposed.
 
 ### Step 12 — Review Generated Deliverables Against the Approved Plan
 
 - [x] Check each planned file exists at its exact path and no duplicate/renamed copy of a Unit 1 file was created.
-- [x] Review interfaces against approved Functional/NFR Design, story traceability, evidence provenance, deterministic/advisory separation, bounds, privacy, and extension constraints.
-- [x] Confirm no new package, public endpoint, persistent student-data store, content logging, networked reviewer, or Unit 2 UI was added.
+- [x] Review interfaces against approved Functional/NFR Design, story traceability, evidence provenance, deterministic-result preservation, bounds, privacy, and extension constraints.
+- [x] Confirm no new package, public endpoint, persistent student-data store, content logging, or Unit 2 UI was added.
 - [x] Do not execute tests during Code Generation; test execution/build verification belongs to Build and Test.
 - [x] Update plan checkboxes immediately as each generation step is completed and update `aidlc-docs/aidlc-state.md`.
 
 ## Explicit Exclusions
 
 - Unit 1 public-source adapters and curated catalog repository (already generated).
-- Unit 3 conversation/tools and hosted Ollama reviewer call/prompt; Unit 4 UI and session ownership (the original Streamlit decision is superseded by the current FastAPI revision).
+- Unit 3 conversation/tools; Unit 4 UI and session ownership (the original Streamlit decision is superseded by the current FastAPI revision).
 - Public source access, hosted services, database/persistence layer, REST API, production deployment, live-source tests, and running tests during Code Generation.
-- Unit 2 implements the approved typed advisory-result boundary only; all Ollama reviewer orchestration, prompts, and UI presentation remain in Unit 3/Unit 4.
+- Unit 2 implements deterministic validation; Unit 3 explains it and Unit 4 presents it.
 
 ## Approval Gate
 

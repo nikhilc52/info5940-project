@@ -29,6 +29,7 @@ class ActiveSession:
     quiz: PlacementQuiz | None = None
     course_sequence: tuple[CourseRecord, ...] = ()
     answers: tuple[PlacementAnswer, ...] = ()
+    progress_status: str | None = None
     last_activity: float = field(default_factory=time.monotonic)
 
 

@@ -1,5 +1,7 @@
 # Unit 3 Functional Design Questions
 
+> **Historical answers:** Questions and answers about the secondary plan reviewer below record the 2026-12-11 discussion. The team's 2026-12-14 decision supersedes those answers. Deterministic validation is the sole plan check; no reviewer is invoked.
+
 > **Model-change update (2026-12-12):** References below to a local Ollama model describe the former implementation. Current behavior uses hosted Ollama Cloud `gemma4:31b`; bounded failure, retry, tool, and evidence rules remain applicable.
 
 Please answer each question by entering the option letter after `[Answer]:`. Choose X and describe a different preference if needed.

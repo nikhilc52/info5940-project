@@ -11,7 +11,7 @@ The NFR requirements and tech-stack decisions were explicitly approved by the te
 ## Unit Context
 
 - **Unit:** Unit 3 — Agent Orchestration and Fixed Tools.
-- **Scope:** Conversation orchestration, fixed tool dispatch, evidence-grounded placement quiz/key/rubric generation, and the dedicated advisory Plan Evidence Review Agent. The plan's local Ollama assumption is superseded by hosted Ollama Cloud `gemma4:31b`.
+- **Scope:** Conversation orchestration, fixed tool dispatch, and evidence-grounded placement quiz/key/rubric generation. The plan's local Ollama assumption is superseded by hosted Ollama Cloud `gemma4:31b`; deterministic validation is the sole plan check.
 - **Dependencies:** Unit 1 source records/interfaces; Unit 2 typed planning and placement evaluation contracts; Unit 4 conversation/session interface; hosted Ollama Cloud `gemma4:31b` (superseding the original local model assumption).
 - **Approved cross-unit targets at plan time:** Simple lookups under 30 seconds and complete multi-semester plans under 180 seconds on a typical team laptop; one plan-review call with a maximum 30-second timeout inside the overall plan budget; citation and tool-selection quality targets; at least 15 model-quality scenario topics; privacy and no student-content logging/persistence; deterministic code coverage targets. The later hosted Gemma decision supersedes the original local-model assumption. The current 19-item artifact is an inventory checklist, not an executable evaluation suite or scored result set.
 
@@ -30,4 +30,4 @@ The NFR requirements and tech-stack decisions were explicitly approved by the te
 
 - **Security Baseline (limited prototype scope):** Applies to fixed tools, local-only model/source boundaries, data minimization, untrusted text, failure disclosure, and safe logging.
 - **Resiliency Baseline:** N/A; disabled by the team's recorded decision.
-- **Property-Based Testing (partial):** PBT-09 is relevant to framework reuse; selected orchestration invariants may guide tests later. Model-generated quiz/reviewer quality is evaluated with scenarios, not treated as a deterministic property oracle.
+- **Property-Based Testing (partial):** PBT-09 is relevant to framework reuse; selected orchestration invariants may guide tests later. Model-generated quiz quality is evaluated with scenarios, not treated as a deterministic property oracle.

@@ -43,10 +43,6 @@ Contains per-program coverage status; deterministic satisfied, remaining, uncert
 
 Contains deterministic status (`passed`, `failed`, or `indeterminate`) for machine-checkable prerequisite, overlap, and explicit structured requirement rules; affected course/requirement locators; and evidence citations. It does not claim to verify semantic fit to prose-based requirements. A known violation cannot coexist with a passing status.
 
-### `AdvisoryPlanReviewResult`
-
-Contains reviewer status (`completed`, `inconclusive`, or `unavailable`), possible semantic requirement-fit concerns, unsupported plan claims, evidence gaps, references to the supplied roster/catalog evidence, and a clear advisory designation. It is returned separately from `PlanValidationResult`; it cannot override deterministic status or establish validation.
-
 ### `PlanningResult`
 
 Contains a proposed bounded semester plan, per-course rationale factors, assumptions (including future offering assumptions), mapping and validation results, constraints met/unsupported, source issues, and a complete/partial/indeterminate result status. It does not claim official approval or feasibility beyond the evidence checked.
@@ -68,12 +64,11 @@ Identifies a bounded finding category (such as unmatched course, remaining requi
 - A mapping request selects zero or more catalog programs; each mapping finding refers to one program/group or user-entered course where applicable.
 - A plan contains courses grouped by semester; each planned course refers to a roster record for confirmed course identity and term, or is marked user-proposed/assumed/unverified.
 - Deterministic validation findings refer to the exact course pair, prerequisite fact, structured requirement rule, or missing source evidence that caused them.
-- Advisory reviewer findings refer only to supplied plan context and evidence, carry citations/evidence references or an uncertainty label, and remain distinct from deterministic findings.
 - A sentiment result derives from a bounded set of review records and preserves all contributing review citations.
 - A placement result derives from the submitted quiz answers and the associated assessment key/rubric and sequence evidence; it retains citations for factual course-sequence claims.
 - Unknown/uncertain catalog evidence is never counted as definitively satisfied.
 - Plans with known unresolved prerequisite or overlap violations are never marked validated.
-- Advisory review cannot erase deterministic failures or independently mark a plan validated.
+- Model narration cannot erase deterministic failures or independently mark a plan validated.
 - Derived sentiment is never represented as a source-provided CU Reviews rating.
 - Quiz answers and results remain transient and never enter source adapters, logs, or persistent stores.
 - Placement results are suggestions only and cannot grant prerequisite clearance or official academic placement.

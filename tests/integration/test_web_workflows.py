@@ -58,7 +58,7 @@ class FakeAgent:
         self.snapshots = []
         self.fail = False
 
-    async def respond(self, snapshot, message):
+    async def respond(self, snapshot, message, *, on_progress=None):
         self.snapshots.append(snapshot)
         if self.fail:
             raise RuntimeError("private-model-output")
@@ -92,6 +92,8 @@ def test_session_multiturn_reset_and_error_boundary(monkeypatch, shell):
             second = await client.post("/api/chat", json={"message": "What about prerequisites?"}, headers=headers)
             assert first.status_code == second.status_code == 200
             assert [entry["role"] for entry in second.json()["transcript"]] == ["user", "assistant", "user", "assistant"]
+            assert first.json()["result"]["work_duration_seconds"] >= 0
+            assert first.json()["transcript"][-1]["result"]["work_duration_seconds"] == first.json()["result"]["work_duration_seconds"]
             assert agent.snapshots[1].context["conversation_history"][0]["content"] == "Find INFO courses"
             assert agent.snapshots[1].operation == "quick_lookup"
             agent.fail = True
@@ -99,10 +101,48 @@ def test_session_multiturn_reset_and_error_boundary(monkeypatch, shell):
             assert failure.status_code == 502
             assert "private-model-output" not in failure.text
             assert app.state.sessions.get(TOKEN).transcript[-1].content == "Third turn"
+            assert (await client.get("/api/chat/progress", headers=headers)).json() == {"status": None}
             assert (await client.post("/api/session/end", headers=headers)).status_code == 200
             assert (await client.post("/api/chat", json={"message": "After reset"}, headers=headers)).status_code == 401
             assert (await client.post("/api/session/start", json={"session_token": TOKEN})).status_code == 200
             assert app.state.sessions.get(TOKEN).transcript == []
+
+    asyncio.run(check())
+
+
+def test_progress_is_live_and_scoped_to_request_session(monkeypatch):
+    class ProgressAgent(FakeAgent):
+        def __init__(self):
+            super().__init__()
+            self.started = asyncio.Event()
+            self.finish = asyncio.Event()
+
+        async def respond(self, snapshot, message, *, on_progress=None):
+            on_progress("status", "Searching courses in Fall 2025…")
+            self.started.set()
+            await self.finish.wait()
+            return ConversationTurnResult(status="completed", response="Courses found.")
+
+    agent = ProgressAgent()
+    monkeypatch.setattr("aidvisor.ui.web.app.create_agent_application", lambda: agent)
+    app = create_app("class-roster")
+    other_token = base64.urlsafe_b64encode(b"j" * 32).rstrip(b"=").decode("ascii")
+
+    async def check():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8765") as client:
+            for token in (TOKEN, other_token):
+                assert (await client.post("/api/session/start", json={"session_token": token})).status_code == 200
+            chat = asyncio.create_task(client.post("/api/chat", json={"message": "Find CS courses"}, headers={"X-Aidvisor-Session": TOKEN}))
+            await asyncio.wait_for(agent.started.wait(), timeout=2)
+            own = await client.get("/api/chat/progress", headers={"X-Aidvisor-Session": TOKEN})
+            other = await client.get("/api/chat/progress", headers={"X-Aidvisor-Session": other_token})
+            assert own.json() == {"status": "Searching courses in Fall 2025…"}
+            assert own.headers["cache-control"] == "no-store"
+            assert other.json() == {"status": None}
+            assert (await client.get("/api/chat/progress")).status_code == 401
+            agent.finish.set()
+            assert (await chat).status_code == 200
+            assert (await client.get("/api/chat/progress", headers={"X-Aidvisor-Session": TOKEN})).json() == {"status": None}
 
     asyncio.run(check())
 

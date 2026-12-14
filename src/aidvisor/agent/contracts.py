@@ -6,9 +6,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from aidvisor.planning.contracts import (
-    AdvisoryPlanReviewResult, PlacementQuiz, PlanValidationResult,
-)
+from aidvisor.planning.contracts import PlacementQuiz
 from shared_contracts_and_public_data_foundations.course_models import CourseRecord
 from shared_contracts_and_public_data_foundations.contracts import SourceCitation, SourceIssue
 
@@ -55,7 +53,7 @@ class ConversationTurnRequest(AgentModel):
 class ConversationTurnResult(AgentModel):
     status: Literal["completed", "partial", "follow_up", "unavailable"]
     response: str = Field(min_length=1, max_length=8000)
-    tool_results: tuple[ToolCallResult, ...] = Field(default=(), max_length=100)
+    tool_results: tuple[ToolCallResult, ...] = Field(default=())
     citations: tuple[SourceCitation, ...] = Field(default=(), max_length=1000)
     follow_up: str | None = Field(default=None, max_length=1000)
     uncertainty: tuple[str, ...] = Field(default=(), max_length=100)
@@ -84,12 +82,6 @@ class ConversationQuizResult(AgentModel):
     course_sequence: tuple[CourseRecord, ...] = Field(default=(), max_length=30)
     quiz: PlacementQuiz | None = None
     message: str = Field(min_length=1, max_length=500)
-
-
-class PlanReviewOutcome(AgentModel):
-    deterministic: PlanValidationResult
-    review: AdvisoryPlanReviewResult
-    advisory: Literal[True] = True
 
 
 FailureCategory = Literal["timeout", "unavailable", "malformed", "invalid_call", "insufficient_evidence"]

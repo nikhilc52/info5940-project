@@ -2,7 +2,7 @@
 
 ## Purpose and Boundary
 
-Unit 3 turns a student's active-session message into a grounded conversation using fixed capabilities in Units 1 and 2. It owns generation of evidence-grounded placement quiz questions and their key/rubric, multi-turn quiz orchestration, follow-up questions, validated tool calls, hosted model responses, and a separate advisory plan review. Unit 4 owns the UI and active session state. Unit 3 does not own source adapters, deterministic mapping or planning rules, persistent student data, arbitrary network access, or official academic decisions.
+Unit 3 turns a student's active-session message into a grounded conversation using fixed capabilities in Units 1 and 2. It owns generation of evidence-grounded placement quiz questions and their key/rubric, multi-turn quiz orchestration, follow-up questions, validated tool calls, and hosted model responses. Unit 2 owns deterministic plan validation. Unit 4 owns the UI and active session state. Unit 3 does not own source adapters, deterministic mapping or planning rules, persistent student data, arbitrary network access, or official academic decisions.
 
 ## Placement Quiz Generation and Delivery
 
@@ -22,7 +22,7 @@ Unit 3 turns a student's active-session message into a grounded conversation usi
 4. Call a fixed Unit 1 or Unit 2 capability when a request needs sourced facts, requirement mapping, deterministic placement answer evaluation, plan generation/refinement, or review sentiment. For quiz generation, Unit 3 uses the hosted model with retrieved Unit 1 sequence evidence; it does not delegate question/key generation to Unit 2. Tool use is eager when it provides required evidence or capability; the model may answer directly for conversational follow-up, clarification, or general bounded explanations that require no new facts.
 5. Validate each requested tool name and arguments against its registered typed contract before dispatch. Dispatch only to fixed in-process Unit 1/2 interfaces; validate Unit 3-generated quiz packets against the shared typed contract before delivery. Do not permit the model to select a URL, network host, Python function, or arbitrary code.
 6. Pass typed tool results, citations, source issues, uncertainty, and deterministic findings back to the conversation model as data. The model may explain results but cannot alter deterministic results or invent evidence.
-7. Return a user-facing answer that separates supported facts, deterministic findings, assumptions, advisory findings, and missing/unavailable data. Every factual course, requirement, or rating claim must cite its supplied evidence. If a capability or evidence is insufficient, say so and offer a supported next action or advising handoff.
+7. Return a user-facing answer that separates supported facts, deterministic findings, assumptions, and missing/unavailable data. Every factual course, requirement, or rating claim must cite its supplied evidence. If a capability or evidence is insufficient, say so and offer a supported next action or advising handoff.
 
 There is no fixed numeric cap on ordinary fixed-tool calls per student request. Calls must be relevant to completing the request. If the task cannot be completed with registered capabilities or available evidence, disclose that limitation instead of implying success. Calls do not authorize repeating a failed operation indefinitely; a subsequent student retry is a new turn.
 
@@ -34,25 +34,20 @@ For each model-proposed call, reject unknown names and malformed, missing, out-o
 
 A tool result may be complete, partial, unavailable, invalid, or indeterminate according to its typed contract. Preserve all usable records, citations, and issues. Explain incomplete coverage and do not treat absent records as proof of nonexistence. Continue with a grounded partial answer when useful; otherwise explain why no conclusion is supported.
 
-## Plan Evidence Review
+## Plan Validation
 
-1. After each completed proposed or revised plan has Unit 2 deterministic findings and relevant Unit 1 roster/catalog evidence assembled, invoke the dedicated Plan Evidence Review Agent once automatically.
-2. Pass only the proposed plan, deterministic validation findings, and relevant retrieved/curated roster and catalog evidence. Exclude names, NetIDs, unrelated conversation history, student profile, placement answers, and unrelated review text.
-3. The reviewer has no fixed-tool dispatch authority and no network access. It examines supplied evidence for possible semantic requirement-fit concerns, unsupported plan claims, and evidence gaps.
-4. Each finding is typed and bounded, points to supplied evidence/citations or explicitly states that the concern is uncertain, and remains advisory. It cannot override deterministic violations, make an uncertain mapping satisfied, or establish validated status.
-5. Return advisory findings separately to the original conversation agent. The agent informs the student and explains the concern without silently changing the plan. If the student agrees to address a concern, the agent may call the appropriate Unit 2 planning/refinement capability in a subsequent tool sequence; the revised plan gets fresh deterministic validation and one fresh reviewer invocation.
-6. If hosted Ollama Cloud `gemma4:31b` fails, times out, or returns malformed/unusable review output, preserve deterministic results and mark the review unavailable or inconclusive. Explain the limitation and allow the student to retry in a later turn. Do not end the conversation or fabricate a reviewer conclusion.
+Completed proposed and revised plans use Unit 2 deterministic findings. Unit 3 explains passed, failed, or indeterminate outcomes with their evidence and uncertainty. A requested revision produces a new plan and fresh deterministic validation. No secondary plan-review operation is required.
 
 ## hosted model Failure and Recovery
 
-A hosted Ollama Cloud `gemma4:31b` conversation failure must not erase completed fixed-tool results. Return a concise deterministic/typed summary where the application can do so safely; identify the conversational explanation as unavailable if needed. A reviewer-only failure leaves the conversation able to explain the deterministic result and disclose that advisory review did not complete. Do not automatically loop on a failed model call. The active conversation remains available; a student may retry or continue, and Unit 4 controls normal session end/reset behavior.
+A hosted Ollama Cloud `gemma4:31b` conversation failure must not erase completed fixed-tool results. Return a concise deterministic/typed summary where the application can do so safely; identify the conversational explanation as unavailable if needed. Do not automatically loop on a failed model call. The active conversation remains available; a student may retry or continue, and Unit 4 controls normal session end/reset behavior.
 
 ## Testable Properties
 
 - **Invariant:** Only a registered tool name with arguments valid for its typed contract reaches dispatch.
 - **Invariant:** Response evidence references are drawn from supplied tool results; partial issues and uncertainty survive response assembly.
-- **Invariant:** Advisory reviewer results cannot mutate deterministic findings or plan validity.
-- **Invariant:** Model/reviewer failure preserves completed typed results and never yields a fabricated success status.
+- **Invariant:** Model explanations cannot mutate deterministic findings or plan validity.
+- **Invariant:** Model failure preserves completed typed results and never yields a fabricated success status.
 - **State invariant:** A failed call leaves the active session available for a student retry; a retry is a new operation.
 - **No round-trip property identified:** No inverse or serialization pair is introduced by this functional design.
 - **No commutativity/idempotence/induction property identified:** The orchestration operations are ordered model/tool exchanges; no such algebraic property is specified. Unit 2 deterministic algorithms remain outside this unit.

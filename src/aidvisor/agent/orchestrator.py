@@ -18,6 +18,40 @@ from .tool_registry import FixedToolRegistry
 
 ACADEMIC_ADVISING_URL = "https://undergrad.cornell.edu/students/advising/college-academic-advising"
 
+_TERM_NAMES = {"FA": "Fall", "WI": "Winter", "SP": "Spring", "SU": "Summer"}
+
+
+def _tool_progress(call: ToolCallRequest) -> str:
+    """Describe a fixed tool without exposing free-form model arguments."""
+    arguments = call.arguments
+    term = arguments.get("term")
+    term_label = f"{_TERM_NAMES[term[:2]]} 20{term[2:]}" if isinstance(term, str) and re.fullmatch(r"(?:FA|WI|SP|SU)\d{2}", term) else None
+    subject = arguments.get("subject")
+    number = arguments.get("number")
+    code = (
+        f"{subject.upper()} {number}"
+        if isinstance(subject, str) and re.fullmatch(r"[A-Za-z]{2,6}", subject)
+        and isinstance(number, str) and re.fullmatch(r"\d{4}[A-Za-z]?", number)
+        else None
+    )
+    if call.name == "search_courses":
+        if code and term_label:
+            return f"Searching for {code} in {term_label}…"
+        if term_label:
+            return f"Searching courses in {term_label}…"
+        return "Searching the course roster…"
+    if call.name == "get_course_reviews":
+        return f"Getting reviews for {code}…" if code else "Getting course reviews…"
+    return {
+        "search_curated_programs": "Checking the Cornell program catalog…",
+        "get_curated_program": "Reading program requirements…",
+        "map_requirement_progress": "Comparing courses with program requirements…",
+        "validate_plan": "Checking plan requirements…",
+        "build_or_refine_plan": "Building your course plan…",
+        "assess_placement": "Scoring your placement answers…",
+        "generate_placement_quiz": "Preparing your placement quiz…",
+    }.get(call.name, "Checking available information…")
+
 
 def _requires_advising_handoff(message: str) -> bool:
     """Recognize requests the fixed public-data tools cannot decide or perform."""
@@ -161,7 +195,7 @@ class ConversationOrchestrator:
             "full_plan": 180.0,
         }[request.operation]
         deadline = time.monotonic() + budget
-        report("status", "Reviewing your request")
+        report("status", "Finding relevant course and program sources…")
         response_schema = {
             "type": "object",
             "required": ["response", "tool_calls", "follow_up"],
@@ -217,7 +251,7 @@ class ConversationOrchestrator:
             if not isinstance(proposed, dict) or not isinstance(proposed.get("response"), str):
                 raise ValueError
             calls = proposed.get("tool_calls", [])
-            if not isinstance(calls, list) or len(calls) > 100:
+            if not isinstance(calls, list):
                 raise ValueError
             follow_up = proposed.get("follow_up")
             if follow_up:
@@ -262,6 +296,7 @@ class ConversationOrchestrator:
                 partial = True
                 continue
             report("tool_started", typed_call.name)
+            report("status", _tool_progress(typed_call))
             try:
                 result = await asyncio.wait_for(asyncio.to_thread(self._tools.dispatch, typed_call), timeout=remaining)
             except asyncio.TimeoutError:
@@ -296,7 +331,7 @@ class ConversationOrchestrator:
                 if course_response is not None:
                     response = course_response
                 elif remaining > 0:
-                    report("status", "Summarizing retrieved information")
+                    report("status", "Putting the course information together…")
                     synthesis = json.dumps({
                         "task": "Answer the student's question directly in natural language using only the supplied typed tool results; do not dump raw roster records. For course prerequisite questions, interpret the course description and explicit prerequisites together to explain the course and prior preparation. Treat only the prerequisites field as an explicit requirement; do not infer mandatory prerequisites from the description. If the prerequisites field is empty, say the roster does not list them. Do not include inline source labels, bracketed source tokens, or source URLs; the UI presents clickable citations and source issues below the answer. Keep uncertainty visible and do not infer missing facts.",
                         "student_message": request.message,
@@ -394,8 +429,8 @@ class ConversationOrchestrator:
             except (ValueError, TypeError, json.JSONDecodeError):
                 response = "Gemma's planning reply did not contain a parseable JSON object matching the required response format. No response content was logged."
                 return self._plan_result(response, results, bool(results))
-            if not isinstance(proposed.get("tool_calls"), list) or len(proposed["tool_calls"]) > 100:
-                response = "Gemma's planning JSON has a missing, non-list, or oversized `tool_calls` field. No response content was logged."
+            if not isinstance(proposed.get("tool_calls"), list):
+                response = "Gemma's planning JSON has a missing or non-list `tool_calls` field. No response content was logged."
                 return self._plan_result(response, results, bool(results))
             try:
                 calls = [ToolCallRequest.model_validate(call) for call in proposed["tool_calls"]]
@@ -490,6 +525,7 @@ class ConversationOrchestrator:
                     continue
                 seen_calls.add(fingerprint)
                 report("tool_started", typed_call.name)
+                report("status", _tool_progress(typed_call))
                 try:
                     result = await asyncio.wait_for(
                         asyncio.to_thread(self._tools.dispatch, typed_call), timeout=remaining
@@ -505,6 +541,7 @@ class ConversationOrchestrator:
 
             base_prompt["tool_results"] = [item.model_dump(mode="json") for item in results]
             base_prompt["workflow_state"] = workflow_state.model_dump(mode="json") if workflow_state else None
+            report("status", "Reviewing the retrieved results and choosing the next step…")
             if partial:
                 rejected_plan = any(
                     item.name == "build_or_refine_plan" and item.status == "rejected"

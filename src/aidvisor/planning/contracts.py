@@ -279,28 +279,6 @@ class PlanValidationResult(PlanningModel):
         return self
 
 
-class AdvisoryPlanReviewFinding(PlanningModel):
-    code: Literal["possible_semantic_mismatch", "unsupported_claim", "evidence_gap"]
-    message: str = Field(min_length=1, max_length=1000)
-    course_codes: tuple[str, ...] = Field(default=(), max_length=50)
-    program_id: str | None = Field(default=None, max_length=120)
-    group_id: str | None = Field(default=None, max_length=160)
-    citations: tuple[SourceCitation, ...] = Field(default=(), max_length=20)
-    uncertainty: bool = False
-
-    @model_validator(mode="after")
-    def grounded_or_uncertain(self) -> AdvisoryPlanReviewFinding:
-        if not self.citations and not self.uncertainty:
-            raise ValueError("advisory findings need supplied evidence or explicit uncertainty")
-        return self
-
-
-class AdvisoryPlanReviewResult(PlanningModel):
-    status: Literal["completed", "inconclusive", "unavailable"]
-    findings: tuple[AdvisoryPlanReviewFinding, ...] = Field(default=(), max_length=100)
-    advisory: Literal[True] = True
-
-
 class CourseOption(PlanningModel):
     """A plan alternative with deterministic comparison evidence."""
 

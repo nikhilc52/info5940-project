@@ -2,7 +2,7 @@
 
 ## Applicability
 
-No load-test harness or numeric UI/API throughput target is defined for this local prototype. The approved model-operation budgets remain under 30 seconds for quick lookup and quiz generation, under 180 seconds for a full plan, and the separately approved reviewer sub-budget. Those budgets include hosted inference/source work and should not be interpreted as local HTTP-only targets.
+No load-test harness or numeric UI/API throughput target is defined for this local prototype. The approved model-operation budgets remain under 30 seconds for quick lookup and quiz generation and under 180 seconds for a full plan. Those budgets include hosted inference/source work and should not be interpreted as local HTTP-only targets.
 
 ## Automated Local Measurement
 

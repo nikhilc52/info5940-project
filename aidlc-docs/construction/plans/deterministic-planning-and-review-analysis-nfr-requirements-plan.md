@@ -2,7 +2,7 @@
 
 ## Scope
 
-Define Unit 2 performance, privacy/security, maintainability, and testability requirements for placement-answer evaluation, requirement mapping, plan validation/assembly, and local review sentiment. Reuse approved project-wide targets and the established Python stack unless a verified gap requires a question. The team also requested a separate Unit 3 advisory plan review; its scenario checklist must distinguish review topics from deterministic validation, without implying an executed evaluator.
+Define Unit 2 performance, privacy/security, maintainability, and testability requirements for placement-answer evaluation, requirement mapping, plan validation/assembly, and local review sentiment. Reuse approved project-wide targets and the established Python stack unless a verified gap requires a question. Deterministic validation is the sole plan check.
 
 ## Plan
 
@@ -15,4 +15,4 @@ Define Unit 2 performance, privacy/security, maintainability, and testability re
 - [x] Generate Unit 2 `nfr-requirements.md` and `tech-stack-decisions.md`.
 - [x] Validate consistency, content, and extension compliance; present artifacts for explicit review approval.
 - [x] Receive explicit team approval of the Unit 2 NFR Requirements artifacts on 2026-12-11; record approval and advance to NFR Design.
-> **Model-change update (2026-12-12):** The local-only processing and no-student-data-transfer assumptions recorded below predate the selected hosted Ollama Cloud `gemma4:31b` reviewer. Unit 2 remains deterministic and makes no model call; Unit 3 may send task-relevant context to the hosted model under the current requirements.
+> **Model-change update (2026-12-14):** Unit 2 remains deterministic and makes no model call; Unit 3 may send task-relevant context to hosted Ollama Cloud `gemma4:31b` for conversation and quiz generation. The secondary plan reviewer was retired.

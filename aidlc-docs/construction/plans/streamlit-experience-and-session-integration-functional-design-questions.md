@@ -1,5 +1,7 @@
 # Unit 4 Functional Design Questions
 
+> **Historical answers:** Any secondary reviewer presentation question below is superseded by the team's 2026-12-14 decision. The UI presents deterministic validation as the plan result.
+
 > **Model-change update (2026-12-12):** The local-model references below are superseded by hosted Ollama Cloud `gemma4:31b`; the layout, interaction, and local session answers remain applicable.
 
 > **Superseding design input (2026-12-12):** The user's FastAPI selection and new Class Roster screenshot supersede Streamlit-specific answers below. The chatbot replaces the three notice boxes and fills the Browse area; the banner and right-side term/search/filter panel remain. See the revised Unit 4 Functional Design artifacts. Prior answers remain in this file as historical team input.

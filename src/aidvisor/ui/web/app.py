@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Literal
@@ -23,7 +24,7 @@ from shared_contracts_and_public_data_foundations.contracts import SourceIssue
 
 from .schemas import (
     AssessmentResponse, AssessmentSubmitRequest, AssessmentView,
-    AssistantPayload, ChatRequest, ChatResponse, ChoiceView,
+    AssistantPayload, ChatProgressResponse, ChatRequest, ChatResponse, ChoiceView,
     PlanCourseView, PlanFindingView, PlanView, QuestionView, QuizCourseView, ScoreBandView,
     QuizStartRequest, QuizStartResponse, QuizView, SafeToolResult,
     SessionEndResponse, SessionStartRequest, SessionStartResponse, TranscriptEntry,
@@ -33,6 +34,7 @@ from .sessions import ActiveSession, InMemorySessionStore, SessionNotFound
 
 _ROOT = Path(__file__).parent
 _ALLOWED_HOSTS = {"127.0.0.1:8765", "localhost:8765", "[::1]:8765"}
+_ALLOWED_ORIGINS = {f"http://{host}" for host in _ALLOWED_HOSTS}
 _SAFE_TOOL_LABELS = {
     "search_courses": "Search Courses",
     "get_course_reviews": "Get Course Reviews",
@@ -83,7 +85,7 @@ def create_app(shell_id: Literal["class-roster", "programs-of-study"]) -> FastAP
             return rejection(400, "Request host is not allowed.")
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
             origin = request.headers.get("origin")
-            if origin and origin not in {"http://127.0.0.1:8765", "http://localhost:8765", "http://[::1]:8765"}:
+            if origin and origin not in _ALLOWED_ORIGINS:
                 return rejection(403, "Request origin is not allowed.")
             length = request.headers.get("content-length")
             if length:
@@ -152,7 +154,7 @@ def create_app(shell_id: Literal["class-roster", "programs-of-study"]) -> FastAP
             ) for band in (quiz.rubric.score_bands if quiz.rubric else ())),
         )
 
-    def serialize_turn_result(result) -> AssistantPayload:
+    def serialize_turn_result(result, work_duration_seconds: float) -> AssistantPayload:
         safe_results: list[SafeToolResult] = []
         result_issues: list[SourceIssue] = []
         for item in result.tool_results:
@@ -199,6 +201,7 @@ def create_app(shell_id: Literal["class-roster", "programs-of-study"]) -> FastAP
             ))
         return AssistantPayload(
             status=result.status,
+            work_duration_seconds=work_duration_seconds,
             citations=tuple(_trusted_citations(result.citations)),
             issues=tuple(result_issues[:500]),
             uncertainty=tuple(result.uncertainty),
@@ -247,14 +250,26 @@ def create_app(shell_id: Literal["class-roster", "programs-of-study"]) -> FastAP
             session.context.pop("active_workflow", None)
         context["conversation_history"] = previous
         session.transcript.append(TranscriptEntry(role="user", content=payload.message))
+        session.progress_status = "Finding relevant course and program sources…"
+        work_started = time.monotonic()
+
+        def update_progress(event: str, detail: str) -> None:
+            if event == "status":
+                session.progress_status = detail[:120]
+
         try:
             async with agent_lock:
                 turn = await application.respond(
                     ConversationSnapshot(context=context, operation="full_plan" if context.get("active_workflow") == "course_plan" else "quick_lookup"),
                     payload.message,
+                    on_progress=update_progress,
                 )
         except Exception:
             raise HTTPException(502, "The assistant could not complete this request. The conversation is still available.") from None
+        finally:
+            session.progress_status = None
+
+        work_duration_seconds = time.monotonic() - work_started
 
         try:
             session = store.get(token)
@@ -275,14 +290,20 @@ def create_app(shell_id: Literal["class-roster", "programs-of-study"]) -> FastAP
                 session.quiz = item.data.quiz
                 session.course_sequence = item.data.course_sequence
                 session.answers = ()
+        assistant_result = serialize_turn_result(turn, work_duration_seconds)
         session.transcript.append(TranscriptEntry(
             role="assistant", content=turn.response,
-            result=serialize_turn_result(turn),
+            result=assistant_result,
         ))
         # Return only an unsubmitted quiz. Once answers are recorded, later chat
         # turns must not re-render or reopen the completed placement panel.
         quiz_view = serialize_quiz(session.quiz, session.course_sequence) if session.quiz and not session.answers else None
-        return ChatResponse(response=turn.response, transcript=tuple(session.transcript[-1000:]), result=serialize_turn_result(turn), quiz=quiz_view)
+        return ChatResponse(response=turn.response, transcript=tuple(session.transcript[-1000:]), result=assistant_result, quiz=quiz_view)
+
+    @app.get("/api/chat/progress", response_model=ChatProgressResponse)
+    async def chat_progress(x_aidvisor_session: str | None = Header(default=None, alias="X-Aidvisor-Session")):
+        _, session = current_session(x_aidvisor_session)
+        return ChatProgressResponse(status=session.progress_status)
 
     @app.post("/api/quiz/start", response_model=QuizStartResponse)
     async def quiz_start(payload: QuizStartRequest, x_aidvisor_session: str | None = Header(default=None, alias="X-Aidvisor-Session")):

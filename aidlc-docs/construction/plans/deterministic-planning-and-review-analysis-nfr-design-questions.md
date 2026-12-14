@@ -1,6 +1,8 @@
 # Unit 2 NFR Design Questions
 
-> **Model-change update (2026-12-12):** The reviewer call described below now targets hosted Ollama Cloud `gemma4:31b` through Unit 3; the no-retry choice and deterministic-result preservation still apply.
+> **Historical answers:** Reviewer-related questions below record earlier decisions and are superseded by the team's 2026-12-14 decision. Deterministic validation is the sole plan check; the reviewer timeout and invocation requirements no longer apply.
+
+> **Current interpretation (2026-12-14):** The questions below preserve the earlier discussion. The secondary reviewer is retired; deterministic validation is the sole plan check.
 
 Please answer each question by entering the option letter after `[Answer]:`. Choose X and describe another preference if none of the options fit.
 

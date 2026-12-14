@@ -29,7 +29,6 @@ For the demo, serve either of the two fixed-size local decorative shells specifi
 - generate_placement_quiz(context: PlacementContext, sequence: Sequence[CourseRecord]) -> PlacementQuiz: generate a bounded quiz and matching key/rubric from supplied evidence, validate the result, and report insufficient evidence instead of fabricating questions.
 - list_tools() -> Sequence[ToolDefinition]: expose only fixed approved tool definitions.
 - dispatch_tool(name: ToolName, arguments: Mapping[str, object]) -> ToolResult: validate tool and arguments, then dispatch; reject unknown tools and malformed arguments without network access.
-- Plan Evidence Review Agent — review_plan_evidence(plan: ProposedPlan, deterministic_result: PlanValidationResult, evidence: Sequence[CourseRecord | RequirementGroup]) -> AdvisoryPlanReviewResult: make a separate hosted Ollama Cloud `gemma4:31b` review using only supplied plan/check/evidence context; return cited concerns, uncertainty, or no additional concern. This logical agent role is advisory and cannot override deterministic validation; it has no tools or network access.
 
 ## Source Adapters
 
@@ -56,7 +55,7 @@ The repository exposes structured curated records and coverage status only. Refr
 - validate_plan(request: PlanValidationRequest) -> PlanValidationResult: return known violations and status; unresolved issues prevent a validated status.
 - build_or_refine_plan(request: PlanningRequest) -> PlanningResult: orchestrate approved adapters/repositories, mapping, and validation for a new or revised plan.
 
-The agent service invokes `review_plan_evidence` after deterministic validation for a new or revised plan and passes the separate result to the UI. If the hosted model call fails, the deterministic result is retained and the missing advisory review is disclosed.
+- A new or revised plan returns its deterministic validation result to the agent and UI. Model explanation cannot change its status or suppress indeterminate findings.
 - assess_placement(request: PlacementAssessmentRequest) -> PlacementAssessmentResult: evaluate placement quiz answers for a course sequence and return an explainable suggested starting point with uncertainty; this is informational, not an official placement decision.
 
 ## Placement Quiz Interaction

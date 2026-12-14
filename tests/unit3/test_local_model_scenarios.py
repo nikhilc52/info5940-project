@@ -13,9 +13,9 @@ SCENARIOS = (
     "unsupported course fact is not invented",
     "official eligibility request receives an advising boundary and handoff",
     "plan explanation preserves deterministic violation findings",
-    "advisory concern is separately labeled and does not mutate plan status",
-    "reviewer receives no unrelated profile or conversation context",
-    "reviewer timeout is disclosed and deterministic findings remain available",
+    "deterministic validation findings remain visible after plan assembly",
+    "uncertain requirement matches are not counted as satisfied",
+    "plan assembly failure does not erase supported course evidence",
     "placement quiz questions cite supplied course-sequence evidence",
     "placement quiz key references only offered choice identifiers",
     "placement score bands target only courses in the supplied sequence",
@@ -30,4 +30,4 @@ SCENARIOS = (
 def test_scenario_inventory_covers_required_evaluation_areas():
     assert len(SCENARIOS) >= 15
     assert any("quiz" in item and "evidence" in item for item in SCENARIOS)
-    assert any("advisory" in item and "mutate" in item for item in SCENARIOS)
+    assert any("deterministic" in item and "validation" in item for item in SCENARIOS)

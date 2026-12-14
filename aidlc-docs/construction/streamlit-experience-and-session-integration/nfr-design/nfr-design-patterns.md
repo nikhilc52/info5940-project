@@ -13,7 +13,7 @@
 
 - Same-origin `POST /api/chat`, placement, and session-end routes use bounded Pydantic request/response contracts. No CORS policy is enabled; the Host and Origin are checked before state-changing actions.
 - `POST /api/session/start` registers a fresh 256-bit base64url token generated with `crypto.getRandomValues`. Route handlers validate the token in the `X-Aidvisor-Session` request header and retrieve in-memory state. The token is held only in that page instance's JavaScript memory, never in a cookie, URL, or browser persistence. The session store retains transcript, profile/context, plan, quiz packet/key/rubric, and answers only for the active local session.
-- The chat endpoint calls `AgentApplication.respond(snapshot, message)` once per new message. Unit 3 remains an in-process typed boundary and continues to own the hosted model and fixed tools.
+- The chat endpoint calls `AgentApplication.respond(snapshot, message)` once per new message and receives status callbacks from fixed-tool activity. A token-scoped, no-store progress route returns the latest short label from the active in-memory session; the browser polls it only while the chat request is pending. Unit 3 remains an in-process typed boundary and continues to own the hosted model and fixed tools.
 - A process-wide async lock permits one active agent call. The frontend disables submit while pending; the server rejects overlapping requests. Busy state clears on all success and failure paths.
 - End/reset deletes server-side state immediately. A `pagehide` handler attempts a same-origin session-end request; an idle cleanup expires sessions after 30 minutes and process exit clears all remaining state. No content or session token is persisted to disk, browser storage, logs, or telemetry.
 
@@ -27,8 +27,8 @@
 ## Performance and Accessibility
 
 - Add no separate UI response target; preserve Unit 3's approved response budgets.
-- Use stable element IDs, explicit labels, keyboard access, visible busy/validation/error feedback, and a transcript region with accessible scrolling.
-- Keep citation/source issues in a disclosure below the response, and deterministic/advisory plan results in separately labeled blocks.
+- Use stable element IDs, explicit labels, keyboard access, visible busy/validation/error feedback, and a transcript region with accessible scrolling. The waiting label may name a validated roster term or course code when the matching fixed tool starts; it uses a subtle opacity animation and respects reduced-motion settings. It contains no raw tool arguments, model reasoning, or session identifiers.
+- Keep source links in their own disclosure below the response. Put fixed-tool and deterministic plan metadata in a separate collapsed native `details` control with a measured `Worked for Xm XXs` summary. Store the duration in the safe assistant result so it survives transcript redraw; leave specific uncertainty visible outside the disclosure.
 
 ## Extension Compliance
 
@@ -37,7 +37,7 @@
 | Security Baseline (limited) | Compliant by design | Loopback-only service, same-origin typed API, request bounds, safe text rendering, restrictive headers, ephemeral session memory, and content-free logs. |
 | Resiliency Baseline | N/A | Disabled by the recorded team decision. |
 | Partial PBT PBT-02 | N/A | No inverse/round-trip operation is introduced. |
-| Partial PBT PBT-03 | Applicable later | Session clearing, expiry, one-active-request, and deterministic/advisory separation are candidates for selective properties if authorized. |
+| Partial PBT PBT-03 | Applicable later | Session clearing, expiry, one-active-request, and deterministic-result preservation are candidates for selective properties if authorized. |
 | Partial PBT PBT-07 | Applicable later | Selected properties use valid session/result generators. |
 | Partial PBT PBT-08 | Applicable later | Selected properties use deterministic Hypothesis settings. |
 | Partial PBT PBT-09 | Compliant | Reuse the existing pinned Hypothesis dependency if selected. |
