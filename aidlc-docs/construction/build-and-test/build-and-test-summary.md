@@ -2,11 +2,11 @@
 
 ## Current Results
 
-Measured with the full seeded suite and branch coverage on 2026-12-14 after the UI, tool-call, and plan-validation reconciliation:
+Remeasured with the full seeded suite and branch coverage on 2026-12-14 during the final cross-document review after the UI, tool-call, and plan-validation reconciliation:
 
 | Check | Result |
 |---|---|
-| Full automated suite | **174 passed, 0 failed**, including 4 browser tests |
+| Full automated suite | **174 passed, 0 failed**, including all 4 Chromium browser tests |
 | Unit 1 | **88.66% line / 70.56% branch — pass** |
 | Unit 2 | **91.99% line / 76.04% branch — pass** |
 | Unit 3 | **84.95% line / 71.85% branch — pass** |
@@ -28,6 +28,7 @@ uv build
 - Automated tests use synthetic data and mocked model/source responses so CI remains deterministic and inexpensive. The browser suite checks both real page shells with a fake agent. Live-model checks are limited to separate, targeted manual runs because each call consumes the project's limited API budget and model outputs can vary. The automated suite does not establish live-model answer quality; live public-source retrieval, hosted-model timing, and penetration testing were not measured in this run.
 - Documented manual browser and hosted-model smoke tests check expected behavior and were reported as passing by the user. No per-scenario evidence or elapsed-time measurements were supplied, so these reports are separate from the automated results above and do not establish model-quality rates.
 - Package build and the coverage gate passed on 2026-12-14. Locked dependency sync and `pip-audit` passed in the earlier Playwright run; they were not repeated for this source-only change. The local project package is skipped by pip-audit because it is not published on PyPI.
+- The README launcher modules resolve to the current FastAPI demo entry points. The automated Chromium workflows exercised both page shells against an isolated local server. A live Ollama Cloud session was not rerun in this review, so the browser results do not establish hosted inference quality.
 
 ## Extension Compliance
 

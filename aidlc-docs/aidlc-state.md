@@ -5,7 +5,7 @@
 - Project: info5940-project
 - Project type: Greenfield
 - Current stage: Build and Test is complete and approved; hosted Unit 3 NFR revision approvals are reconciled; Operations is intentionally not started at the user's direction
-- Current testing update: automated integration, local performance, security, and Chromium browser suites are present; the 166-test seeded suite and Unit 1–3 coverage gate passed on 2026-12-13. Operations remains unstarted.
+- Current testing update: the full 174-test seeded suite, including all four Chromium browser workflows, the Unit 1–3 coverage gate, and the package build passed on 2026-12-14. Operations remains unstarted.
 - Scope: Develop a locally run Course AIdvisor as defined in the approved requirements and execution plan.
 - Rule details resolved to: aidlc-rules/aws-aidlc-rule-details/ (standard paths absent).
 
@@ -55,6 +55,18 @@
 - [x] Code Generation — Unit 4 FastAPI: all 13 steps completed and generated code explicitly approved; the original Streamlit implementation is superseded.
 - [x] Build and Test: completed and approved; final results and user-reported checks are summarized below and in the build summary.
 
+### Current Construction Stage Matrix
+
+| Unit | Functional Design | NFR Requirements | NFR Design | Infrastructure Design | Code Generation |
+|---|---|---|---|---|---|
+| 1 — Shared contracts and public data | Complete | Complete | Complete | Skipped: local prototype | Complete |
+| 2 — Deterministic planning and review analysis | Complete | Complete | Complete | Skipped: local prototype | Complete |
+| 3 — Agent orchestration and fixed tools | Complete | Complete, including hosted revision | Complete, including hosted revision | Skipped: local prototype | Complete |
+| 4 — Browser experience and session integration | Complete | Complete, including FastAPI revision | Complete, including FastAPI revision | Skipped: local prototype | Complete; FastAPI supersedes Streamlit |
+
+- [x] Build and Test — all units; 174 tests, coverage gate, and package build passed on 2026-12-14.
+- [ ] Operations — placeholder; not started.
+
 ## Document Setup Plan
 
 - [x] Locate and read common AI-DLC rules and extension opt-in prompts.
@@ -84,7 +96,7 @@
 
 ## Next Step
 
-The approved requirements set minimums of 80% line and 70% branch coverage for deterministic code in Units 1–3. The current 166-test seeded suite passes. Current coverage: Unit 1 88.66% line / 70.56% branch, Unit 2 92.21% / 76.29%, and Unit 3 84.91% / 70.94%; all pass. Build and Test is complete and approved. Operations has not started, per the user's explicit instruction. The hosted Unit 3 NFR revision approval item is resolved by the team’s confirmation of prior approval and current explicit reaffirmation on 2026-12-12.
+The approved requirements set minimums of 80% line and 70% branch coverage for deterministic code in Units 1–3. The current 174-test seeded suite passes, including all four Chromium browser workflows. Current coverage: Unit 1 88.66% line / 70.56% branch, Unit 2 91.99% / 76.04%, and Unit 3 84.95% / 71.85%; all pass. The wheel and source distribution build. Build and Test is complete and approved. Operations has not started, per the user's explicit instruction. The hosted Unit 3 NFR revision approval item is resolved by the team’s confirmation of prior approval and current explicit reaffirmation on 2026-12-12.
 ## Workflow Planning Summary
 
 - **Stages recommended to execute**: User Stories, Workflow Planning, Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, Code Generation, Build and Test.
