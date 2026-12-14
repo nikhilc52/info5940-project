@@ -2,6 +2,7 @@ import asyncio
 import json
 from datetime import datetime, timezone
 
+import pytest
 from pydantic import BaseModel
 
 from aidvisor.agent.contracts import ConversationTurnRequest, ToolCallResult
@@ -40,6 +41,30 @@ class ScriptedModel:
         if isinstance(response, Exception):
             raise response
         return json.dumps(response) if isinstance(response, dict) else response
+
+
+@pytest.mark.parametrize("message", [
+    "Am I officially eligible to graduate?",
+    "Can you approve an exception to my major requirement?",
+    "Show me the syllabus for CS 1110.",
+    "Enroll me in CS 1110.",
+    "Are there open seats in CS 1110?",
+])
+def test_unsupported_request_receives_fixed_cornell_advising_link(message):
+    result = asyncio.run(ConversationOrchestrator(ScriptedModel(), FixedToolRegistry()).run(
+        ConversationTurnRequest(message=message)))
+    assert result.status == "completed"
+    assert "can't verify or perform" in result.response
+    assert "https://undergrad.cornell.edu/students/advising/college-academic-advising" in result.response
+    assert not result.tool_results
+
+
+def test_supported_requirement_question_still_uses_model():
+    result = asyncio.run(ConversationOrchestrator(
+        ScriptedModel({"response": "I can look that up.", "tool_calls": [], "follow_up": None}),
+        FixedToolRegistry(),
+    ).run(ConversationTurnRequest(message="What are the Economics major requirements?")))
+    assert result.response == "I can look that up."
 
 
 def test_no_tool_call_returns_model_answer_and_reports_progress():

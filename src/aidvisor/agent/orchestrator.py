@@ -16,6 +16,21 @@ from .ollama_client import OllamaClient, OllamaError
 from .tool_registry import FixedToolRegistry
 
 
+ACADEMIC_ADVISING_URL = "https://undergrad.cornell.edu/students/advising/college-academic-advising"
+
+
+def _requires_advising_handoff(message: str) -> bool:
+    """Recognize requests the fixed public-data tools cannot decide or perform."""
+    return any(re.search(pattern, message, re.IGNORECASE) for pattern in (
+        r"\bsyllab(?:us|i)\b",
+        r"\bdegree audit\b",
+        r"\bofficial(?:ly)?\b.{0,80}\b(?:eligib(?:le|ility)|approv(?:e|al|ed)|degree|graduat(?:e|ion)|major|minor|exception|waiv(?:e|er))\b",
+        r"\b(?:approve|approval|exception|waiv(?:e|er)|substitut(?:e|ion))\b.{0,80}\b(?:course|credit|requirement|major|minor|graduat(?:e|ion))\b",
+        r"\b(?:enroll|register)\s+(?:me|us)\b",
+        r"\b(?:open|available)\s+seats?\b|\b(?:live|real[- ]time|current)\s+seat\s+availability\b",
+    ))
+
+
 def _parse_json_object(raw: str) -> dict:
     """Parse a JSON object even when the model adds surrounding prose or fences."""
     decoder = json.JSONDecoder()
@@ -126,6 +141,16 @@ class ConversationOrchestrator:
         *,
         on_progress: Callable[[str, str], None] | None = None,
     ) -> ConversationTurnResult:
+        if _requires_advising_handoff(request.message):
+            return ConversationTurnResult(
+                status="completed",
+                response=(
+                    "I can't verify or perform that request with this app's approved sources and tools. "
+                    "For an official answer, use [Cornell College Academic Advising]"
+                    f"({ACADEMIC_ADVISING_URL})."
+                ),
+            )
+
         def report(event: str, detail: str) -> None:
             if on_progress is not None:
                 on_progress(event, detail)
@@ -173,6 +198,8 @@ class ConversationOrchestrator:
         prompt = json.dumps({
             "task": (
                 "Answer the student. Use only registered tools when current supported facts are needed. "
+                "For other out-of-scope requests, state the limitation and direct the student to "
+                f"Cornell College Academic Advising at {ACADEMIC_ADVISING_URL}. "
                 "For placement quiz requests, call generate_placement_quiz only after you have an exact sequence label, "
                 "Cornell roster term, and explicit ordered course codes, with prerequisite course(s) first and the target course last. "
                 "If any are missing, ask one focused follow-up instead of guessing. Do not claim a quiz is ready unless the tool succeeds. "

@@ -65,6 +65,11 @@ class BrowserAgent:
         self.snapshots.append(snapshot)
         if message == "Trigger bounded error":
             raise RuntimeError("private-model-detail")
+        if message == "Show advising link":
+            return ConversationTurnResult(
+                status="completed",
+                response="See [Cornell College Academic Advising](https://undergrad.cornell.edu/students/advising/college-academic-advising).",
+            )
         return ConversationTurnResult(
             status="completed", response=f"Synthetic answer: {message}", citations=(_citation(),),
         )
@@ -137,6 +142,13 @@ def test_chat_citations_reset_and_bounded_error_in_both_shells(browser, served_a
         page.get_by_test_id("send-message").click()
         expect(page.locator("#transcript article.assistant")).to_have_count(2)
         assert served_app.snapshots[1].context["conversation_history"][0]["content"] == "Find INFO courses"
+
+        page.locator("#message").fill("Show advising link")
+        page.get_by_test_id("send-message").click()
+        advising = page.locator("#transcript article.assistant a[href*='college-academic-advising']")
+        expect(advising).to_have_attribute(
+            "href", "https://undergrad.cornell.edu/students/advising/college-academic-advising",
+        )
 
         page.locator("#message").fill("Trigger bounded error")
         page.get_by_test_id("send-message").click()

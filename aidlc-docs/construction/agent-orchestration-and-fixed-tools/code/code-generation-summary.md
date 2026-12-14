@@ -38,7 +38,7 @@ If Gemma's final planning JSON lacks a usable response after `build_or_refine_pl
 
 ## Tests and Evaluation
 
-Focused tests were generated for bounded contracts, fixed dispatch, unknown-call rejection, quiz insufficiency, deterministic/advisory separation, and the scenario inventory. A reproducible Hypothesis property checks that generated unknown tool names are never dispatched. The hosted-model inventory contains 19 cases covering citations, unsupported requests, quiz grounding/key alignment, insufficiency, review boundaries, and privacy. Ordinary tests do not call Ollama. Tests were not run during this unit's code-generation stage; subsequent Build and Test completed with 148 passing tests. See `../build-and-test/build-and-test-summary.md` for final project results.
+Focused tests were generated for bounded contracts, fixed dispatch, unknown-call rejection, quiz insufficiency, deterministic/advisory separation, and the scenario inventory. A reproducible Hypothesis property checks that generated unknown tool names are never dispatched. The hosted-model inventory contains 19 cases covering citations, unsupported requests, quiz grounding/key alignment, insufficiency, review boundaries, and privacy. Ordinary tests do not call Ollama. Tests were not run during this unit's code-generation stage; a later Build and Test run reached 148 passing tests. See the [current Build and Test Summary](../../build-and-test/build-and-test-summary.md) for current project results.
 
 ## Security and Extension Compliance
 

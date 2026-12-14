@@ -16,7 +16,7 @@
 
 | Language | Version | Purpose | Rationale |
 |----------|---------|---------|-----------|
-| Python | 3.12+ | FastAPI app/server, agent loop, tool wrappers for roster, CU Reviews, and catalog APIs, requirements encoding, and tests | Team expertise and existing Python services keep backend development consistent |
+| Python | 3.12.x | FastAPI app/server, agent loop, tool wrappers for roster, CU Reviews, and catalog APIs, requirements encoding, and tests | Team expertise and existing Python services keep backend development consistent |
 
 ### Permitted Languages
 

@@ -5,14 +5,14 @@
 - Project: info5940-project
 - Project type: Greenfield
 - Current stage: Build and Test is complete and approved; hosted Unit 3 NFR revision approvals are reconciled; Operations is intentionally not started at the user's direction
-- Current testing update: automated integration, local performance, and security suites added on 2026-12-13; Operations remains unstarted.
+- Current testing update: automated integration, local performance, security, and Chromium browser suites are present; the 166-test seeded suite and Unit 1–3 coverage gate passed on 2026-12-13. Operations remains unstarted.
 - Scope: Develop a locally run Course AIdvisor as defined in the approved requirements and execution plan.
 - Rule details resolved to: aidlc-rules/aws-aidlc-rule-details/ (standard paths absent).
 
 ## Workspace State
 
-- Existing application code: Yes (Unit 1 generation)
-- Programming languages and build system: Python 3.12+, uv, Pydantic, httpx, curl-cffi, pytest
+- Existing application code: Yes (all four units generated; current Unit 4 interface is FastAPI)
+- Programming languages and build system: Python 3.12.x, uv, Pydantic, httpx, curl-cffi, pytest
 - Reverse engineering needed: No
 - Workspace root: C:/Users/nikhi/OneDrive/Documents/GitHub/info5940-project
 
@@ -84,7 +84,7 @@
 
 ## Next Step
 
-The approved requirements set minimums of 80% line and 70% branch coverage for deterministic code in Units 1–3. The initial coverage measurement below target was superseded after test expansion. Final results: Unit 1 88.66% line / 70.56% branch, Unit 2 92.21% / 76.29%, and Unit 3 84.68% / 70.69%; all pass. Build and Test is complete and approved. Operations has not started, per the user's explicit instruction. The hosted Unit 3 NFR revision approval item is resolved by the team’s confirmation of prior approval and current explicit reaffirmation on 2026-12-12.
+The approved requirements set minimums of 80% line and 70% branch coverage for deterministic code in Units 1–3. The current 166-test seeded suite passes. Current coverage: Unit 1 88.66% line / 70.56% branch, Unit 2 92.21% / 76.29%, and Unit 3 84.91% / 70.94%; all pass. Build and Test is complete and approved. Operations has not started, per the user's explicit instruction. The hosted Unit 3 NFR revision approval item is resolved by the team’s confirmation of prior approval and current explicit reaffirmation on 2026-12-12.
 ## Workflow Planning Summary
 
 - **Stages recommended to execute**: User Stories, Workflow Planning, Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, Code Generation, Build and Test.
@@ -93,7 +93,7 @@ The approved requirements set minimums of 80% line and 70% branch coverage for d
 
 ## Unit 4 FastAPI and Build/Test Completion
 
-Unit 1–3 are complete. Unit 4 FastAPI Functional Design, NFR Requirements, NFR Design, Code Generation Plan, and generated code were explicitly approved on 2026-12-12. The initial Build and Test run passed its package build, 70-test suite, and dependency audit; coverage was initially short of target. After additional tests, the full 148-test suite passes and all three units meet coverage targets. The user approved Build and Test on 2026-12-12. Operations is intentionally not started.
+Unit 1–3 are complete. Unit 4 FastAPI Functional Design, NFR Requirements, NFR Design, Code Generation Plan, and generated code were explicitly approved on 2026-12-12. The initial Build and Test run passed its package build, 70-test suite, and dependency audit; coverage was initially short of target. Later test expansion brought the suite to 148 passing tests and met all three coverage targets at that stage. The current result is recorded under Academic Advising Handoff below. The user approved Build and Test on 2026-12-12. Operations is intentionally not started.
 
 - [x] NFR Requirements — Unit 4: artifacts explicitly approved by the user on 2026-12-11.
 - [x] NFR Design — Unit 4: artifacts explicitly approved by the user on 2026-12-11.
@@ -103,7 +103,7 @@ Unit 1–3 are complete. Unit 4 FastAPI Functional Design, NFR Requirements, NFR
 - [x] Unit 4 NFR Design revision — FastAPI session/API/security patterns: artifacts explicitly approved by the user on 2026-12-12.
 - [x] Unit 4 Code Generation Planning revision — FastAPI implementation: detailed plan explicitly approved by the user on 2026-12-12.
 - [x] Unit 4 Code Generation — FastAPI version: all 13 plan steps and requested UI refinements are complete; explicitly approved by the user on 2026-12-12.
-- [x] Build and Test: package build and dependency audit pass; the expanded full suite has 148 passing tests. All Units 1–3 meet approved 80% line / 70% branch targets (U1 88.66% / 70.56%; U2 92.21% / 76.29%; U3 84.68% / 70.69%). The user reports the GitHub Actions workflow passed. Automated load testing was omitted per the Technical Environment's single-local-user rationale; manual timing checks were reported passing. Operations is intentionally not started.
+- [x] Build and Test: package build and dependency audit passed at this stage; the then-current expanded suite had 148 passing tests. All Units 1–3 met approved 80% line / 70% branch targets (U1 88.66% / 70.56%; U2 92.21% / 76.29%; U3 84.68% / 70.69%). The user reported the GitHub Actions workflow passed. Automated load testing was omitted per the Technical Environment's single-local-user rationale; manual timing checks were reported passing. Later test results are recorded below. Operations is intentionally not started.
 ## Hosted Gemma Documentation Reconciliation
 
 - [x] Inventory current model assumptions and distinguish active documents from historical decisions/plans.
@@ -114,7 +114,7 @@ Unit 1–3 are complete. Unit 4 FastAPI Functional Design, NFR Requirements, NFR
 - [x] Preserve `audit.md` as append-only and record this reconciliation.
 - [x] Complete final stale-reference and whitespace review.
 
-Current decision: hosted Ollama Cloud `gemma4:31b` is the only supported model. The student-facing app has no login; the developer configures `OLLAMA_API_KEY` server-side. Only task-relevant academic context is sent to the fixed Ollama API host. Unit 2 remains deterministic. The current Unit 3 client already targets this hosted API. No tests were added or run during Unit 4 FastAPI code generation. The initial Build and Test run added five Unit 4 checks and passed 70 tests; later coverage work expanded the full suite to 148 passing tests and all unit targets pass. The dependency audit passes after the lxml 6.1.0 update. The user approved Build and Test; Operations remains unstarted by explicit request.
+Current decision: hosted Ollama Cloud `gemma4:31b` is the only supported model. The student-facing app has no login; the developer configures `OLLAMA_API_KEY` server-side. Only task-relevant academic context is sent to the fixed Ollama API host. Unit 2 remains deterministic. The current Unit 3 client already targets this hosted API. No tests were added or run during Unit 4 FastAPI code generation. The initial Build and Test run added five Unit 4 checks and passed 70 tests; later coverage work expanded the suite to 148 passing tests at that stage, and all unit targets passed. The dependency audit passed after the lxml 6.1.0 update. The user approved Build and Test; Operations remains unstarted by explicit request.
 
 ## Design-to-Upstream Reconciliation (2026-12-12)
 
@@ -150,7 +150,7 @@ Current reconciliation outcome: the design review and upstream edits are complet
 - [x] Distinguish hosted planning response-contract failures with bounded diagnostics that omit raw model output and rejected values; validate tool calls before dispatch.
 - [x] Preserve and display a typed plan result when only Gemma's final narration fails contract validation; keep indeterminate validation explicit.
 - [x] Suppress individual prerequisite/catalog indeterminate findings in the plan display while retaining the overall status.
-- [x] Unit 4 FastAPI generated code was explicitly approved on 2026-12-12. The earlier Build and Test snapshot recorded 70 passing tests; superseded final results are 148 passing tests, all three coverage targets met, successful package build, clean dependency audit, and manual checks reported passing by the user. Build and Test was approved; Operations is intentionally not started.
+- [x] Unit 4 FastAPI generated code was explicitly approved on 2026-12-12. The earlier Build and Test snapshot recorded 70 passing tests; the later 148-test result also preceded subsequent 160- and 166-test suites. All three coverage targets, package build, and dependency audit passed at that stage; manual checks were reported passing by the user. Build and Test was approved; Operations is intentionally not started.
 
 ## Testing Procedure Reconciliation (2026-12-12)
 
@@ -194,7 +194,7 @@ The user-reported GitHub Actions and manual browser/model/security/timing result
 - [x] Add a local ASGI performance measurement with median and p95 reporting; no hosted timing assertion or concurrent load test.
 - [x] Update test instructions, run focused and full suites, and check the diff.
 
-Final focused result: 9 passed. Final full result: 157 passed with `--hypothesis-seed=20261212`. The final local performance sample reported median 3.21 ms and p95 5.45 ms across 30 in-process chat requests; these are observations, not an approved target. No browser end-to-end, hosted-model, live public-source, or penetration tests were run. Operations remains unstarted.
+At this stage, 9 focused tests and 157 full-suite tests passed with `--hypothesis-seed=20261212`. The local performance sample reported median 3.21 ms and p95 5.45 ms across 30 in-process chat requests; these are observations, not an approved target. Browser end-to-end tests were added later; no hosted-model, live public-source, or penetration tests were run at this stage. Operations remains unstarted.
 
 ## Final Coverage Summary — 2026-12-13
 
@@ -221,3 +221,30 @@ Operations remains unstarted.
 - [x] Verified three browser tests, the 160-test seeded full suite, coverage gate, locked dependency sync, package build, dependency audit, and whitespace.
 
 Current measured coverage: Unit 1 88.66% line / 70.56% branch; Unit 2 92.21% / 76.29%; Unit 3 84.81% / 70.69%. All three pass. Live-model answer quality remains outside the automated suite. Operations remains unstarted.
+
+## Project Consistency Review — 2026-12-13
+
+- [x] Resumed existing AI-DLC state and assessed the review at minimal requirements and workflow-planning depth.
+- [x] Ran the full seeded 160-test suite and coverage gate; all tests and Unit 1–3 targets pass.
+- [x] Reconciled the current state with dated 148- and 157-test milestones and corrected a code-summary path to the current Build and Test Summary.
+- [x] Checked relative Markdown links and `git diff --check`; no broken links or whitespace errors found.
+
+Security Baseline: compliant at the selected limited scope because test and security claims remain accurately bounded. Property-Based Testing: compliant for this review because the existing generated tests passed; no new pure function or serialization behavior was introduced. Resiliency Baseline: disabled, so skipped. No application code changed. Operations remains unstarted.
+
+## Expanded Quality Review — 2026-12-13
+
+- [x] Rechecked the full seeded 160-test suite and Unit 1–3 coverage gate; all pass at the previously recorded percentages.
+- [x] Corrected stale README implementation and scope claims, the Python 3.12 version wording, the workspace-state summary, and the package description.
+- [x] Verified `uv lock --check`, package build, relative Markdown links, and diff whitespace.
+
+No required artifact was missing: Reverse Engineering was skipped at the greenfield start, and Operations remains intentionally unstarted. Security Baseline is compliant at the selected prototype scope for these documentation and metadata changes; Property-Based Testing is N/A because no application logic was changed; Resiliency Baseline is disabled.
+
+README follow-up: The team requested its original project-description wording be retained. The README edit from this review was reverted; potential stale wording was reported for the team to revise. Other verified corrections remain.
+
+## Academic Advising Handoff — 2026-12-13
+
+- [x] Confirmed FR-20 and story J3-S3 require a Cornell advising link; no committed source implementation of the provided URL was found.
+- [x] Added a fixed Unit 3 handoff for known official-decision and unsupported-source requests, plus a model instruction for other out-of-scope questions.
+- [x] Verified 22 focused orchestrator tests, the 166-test seeded full suite including both browser page shells' clickable-link check, and the Unit 1–3 coverage gate.
+
+Current Unit 3 coverage is 84.91% line / 70.94% branch; Units 1 and 2 remain 88.66% / 70.56% and 92.21% / 76.29%. All pass. The fixed link is rendered by the existing Cornell-allow-listed Markdown link path. Security Baseline is compliant at the selected prototype scope; Property-Based Testing is N/A to this bounded routing change under partial enforcement; Resiliency Baseline is disabled. Operations remains unstarted.

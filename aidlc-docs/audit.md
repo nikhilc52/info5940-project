@@ -2168,3 +2168,55 @@ We want to be clear that our lack of automated tests is not a lack of care, more
 **Context**: User authorized automated browser end-to-end coverage after discussing the fake-agent approach. The tests use synthetic data and bind the app to loopback. Security Baseline: no credential use or external source calls, safe bounded response handling retained. Property-Based Testing: N/A for fixed browser workflow examples; the full seeded suite passed. Resiliency Baseline: disabled. The CI workflow is configured but was not run remotely in this turn. `git diff --check` passed. Operations remains unstarted.
 
 ---
+## Project Consistency Review — Workspace Detection
+**Timestamp**: 2026-12-14T00:07:00Z
+**User Input**: "Please verify if there are any inconsistencies in this project. If there are, please let me know, and fix them."
+**AI Response**: "Resumed the existing AI-DLC project and began checking code, tests, workflow state, and current documentation for verifiable inconsistencies."
+**Context**: Existing Python/FastAPI project. Security Baseline limited; Property-Based Testing partial; Resiliency Baseline disabled. Previous Build and Test approval remains recorded.
+
+---
+## Project Consistency Review — Completion
+**Timestamp**: 2026-12-14T00:09:36Z
+**AI Response**: "Found and corrected stale current-result wording in the AI-DLC state and a stale relative summary path. The 148- and 157-test counts are now explicitly historical; the current suite has 160 passing tests, including three browser tests. The seeded coverage gate passes Unit 1 at 88.66% line / 70.56% branch, Unit 2 at 92.21% / 76.29%, and Unit 3 at 84.81% / 70.69%. No application code changed."
+**Context**: Minimal Requirements Analysis and Workflow Planning for consistency correction; no new user stories, design, or infrastructure changes. Full seeded pytest run passed; existing coverage gate passed; relative Markdown link scan found zero broken links; git diff --check passed. Security Baseline limited and compliant for accurate claims; Property-Based Testing partial and exercised by existing tests; Resiliency Baseline disabled. Operations remains unstarted.
+
+---
+
+## Expanded Quality Review
+**Timestamp**: 2026-12-14T00:14:19Z
+**User Input**: "Please verify if there are any inconsistencies, stale notes, missing artifacts, or low-quality items in this project. If there are, please let me know, and fix them."
+**AI Response**: "Rechecked the full 160-test suite and Unit 1–3 coverage gate, corrected stale README product claims, aligned Python version wording with the package constraint, updated the workspace-state description, and corrected the stale package description. Verified locked resolution, package build, relative Markdown links, and diff whitespace."
+**Context**: Existing AI-DLC project; minimal Requirements Analysis and Workflow Planning for a quality review. The earlier uncommitted consistency-review changes were preserved. Reverse Engineering is absent because the project began greenfield; Operations is intentionally unstarted. Security Baseline is compliant at the selected prototype scope for these documentation and metadata edits; Property-Based Testing is N/A to unchanged application logic, though existing generated tests passed; Resiliency Baseline is disabled. No application code or tests changed.
+
+---
+
+## README Wording Follow-Up
+**Timestamp**: 2026-12-14T00:16:30Z
+**User Input**: "Can you revert the README changes? Our team wants them as is, for our project description. Instead, can you let us know what wording is stale so we can correct it?"
+**AI Response**: "Restored README.md exactly to its committed wording and identified proposal-tense and absolute-behavior claims for the team to review. No other review corrections were reverted."
+**Context**: README change reverted at the team's direction. The original prose is retained for team editing; the remaining project state and metadata corrections still apply. Operations remains unstarted.
+
+---
+
+## README Wording Recheck
+**Timestamp**: 2026-12-14T00:20:56Z
+**User Input**: "Can you check the wording now, see if anything is still stale."
+**AI Response**: "Reviewed the team's updated README without editing it. The future-tense claims were mostly changed, but the advising-resource link claim is not supported by the app, the citation guarantee remains too absolute, and two revised sentences have grammar errors."
+**Context**: Read-only wording review against the current source and project records. No code, tests, or README content changed. Operations remains unstarted.
+
+---
+
+## Academic Advising Handoff — Start
+**Timestamp**: 2026-12-14T00:25:27Z
+**User Input**: "We thought there was a link to [https://undergrad.cornell.edu/students/advising/college-academic-advising](https://undergrad.cornell.edu/students/advising/college-academic-advising) in our code? Was this removed? If so, can you add it where it's meant to be?"
+**AI Response**: "Checked current source and Git history; no committed implementation of the URL was found. Verified Cornell's advising destination and prepared an isolated Unit 3 handoff correction for the approved out-of-scope requirement."
+**Context**: User authorized adding the missing advising link. Requirements FR-20 and story J3-S3 specify a Cornell advising link for unsupported decisions. Security Baseline uses a fixed Cornell URL; Property-Based Testing is partial and not applicable to this bounded classification; Resiliency Baseline is disabled.
+
+---
+
+## Academic Advising Handoff — Completion
+**Timestamp**: 2026-12-14T00:28:54Z
+**AI Response**: "Added a deterministic Cornell College Academic Advising handoff for known official-decision and unsupported-source requests, a prompt instruction for other out-of-scope requests, and tests for the fixed response and clickable browser rendering. Focused orchestrator tests: 22 passed. Full seeded suite: 166 passed. Unit 1–3 coverage gate passed at 88.66% / 70.56%, 92.21% / 76.29%, and 84.91% / 70.94% line / branch."
+**Context**: The provided Cornell page was verified live. The browser's existing Cornell-host allow-list renders the fixed Markdown URL. No README change was made; the team's current edits there remain untouched. The initial sandboxed coverage-check rerun hit uv interpreter-cache permissions, and the approved escalated rerun passed. Security Baseline is compliant at the selected prototype scope; partial Property-Based Testing adds no new blocking obligation for this bounded routing change; Resiliency Baseline is disabled. Operations remains unstarted.
+
+---
