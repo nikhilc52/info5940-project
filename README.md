@@ -44,6 +44,12 @@ Copy `.env.example` to `.env`, then replace the placeholder with your Ollama Clo
 Copy-Item .env.example .env
 ```
 
+On macOS, use this command in Terminal instead:
+
+```sh
+cp .env.example .env
+```
+
 The configured model is Ollama Cloud `gemma4:31b`; no local model download is needed. The app reads `OLLAMA_API_KEY` on the server. Each demo binds to `127.0.0.1:8765`, so run only one at a time.
 
 ## Run the app

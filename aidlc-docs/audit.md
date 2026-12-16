@@ -2335,3 +2335,11 @@ Specifically, verify the following:
 **Context**: Final read-only cross-artifact review with state and summary corrections. Security Baseline remains compliant at the selected local-prototype scope; seeded Property-Based Testing checks passed under partial enforcement; Resiliency Baseline is disabled. Operations remains unstarted.
 
 ---
+
+## README macOS setup note
+**Timestamp**: 2026-12-16T03:54:00Z
+**User Input**: "Can you add a note about that Copy-Item step to have a Mac option as well?"
+**AI Response**: "Added a macOS Terminal alternative, `cp .env.example .env`, immediately after the existing PowerShell command. Validated the Markdown change with `git diff --check`; no application tests were needed for the documentation-only edit."
+**Context**: Small README documentation update. Security Baseline and Property-Based Testing are N/A because no application behavior or tests changed; Resiliency Baseline is disabled.
+
+---
